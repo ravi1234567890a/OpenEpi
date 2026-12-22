@@ -90,6 +90,26 @@ def markdown(e: dict) -> str:
             ["R0 (average definition)", _n(t["r0_average"])],
             ["R0 (eigenvalue definition)", _n(t["r0_eigenvalue"])]])
         out += _table(["Country", "Deaths"], [[w["name"], _n(w["deaths"])] for w in r["worst"][:8]])
+    elif e["kind"] == "scenarios":
+        out += [f"{r['disease']['name']} in {r['country_name']}, {r['samples']} draws of the uncertain "
+                "inputs. Every scenario uses the same draws as the baseline, so the differences "
+                "below are not blurred by unrelated uncertainty. Ranges are the median with the "
+                "95% interval of the draws.", ""]
+        def rng(d):
+            return f"{_n(d['median'])} ({_n(d['lo'])} to {_n(d['hi'])})"
+        out += _table(["Scenario", "Infections", "Deaths", "Peak hospital demand"],
+                      [[s["name"], rng(s["summary"]["infections"]), rng(s["summary"]["deaths"]),
+                        rng(s["summary"]["peak_hospital"])] for s in r["scenarios"]])
+        rows = [[s["name"], rng(s["versus_baseline"]["deaths_averted"]),
+                 f"{s['versus_baseline']['deaths_averted']['probability_positive']:.0%}"]
+                for s in r["scenarios"] if "versus_baseline" in s]
+        if rows:
+            out += _table(["Scenario", "Deaths averted vs baseline", "Share of draws with a benefit"], rows)
+        if r.get("capacity"):
+            out += [f"Hospital capacity {_n(r['capacity'])} beds. " + "; ".join(
+                f"{s['name']}: demand exceeds it in {s['probability_capacity_exceeded']:.0%} of draws"
+                for s in r["scenarios"]) + ".", ""]
+        out += [f"**Assumption:** {r['assumptions']['note']}", ""]
     elif e["kind"] == "rt":
         k = max(range(len(r["median"])), key=lambda i: r["median"][i])
         out += [f"R was highest in the window ending {r['dates'][k]}: {_n(r['median'][k])} "

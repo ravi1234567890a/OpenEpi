@@ -11,12 +11,26 @@ import Simulate from './pages/Simulate'
 import WorldPage from './pages/World'
 
 const StudyPage = lazy(() => import('./pages/Study'))
-const PAGES: [string, string, ComponentType<{ query: URLSearchParams }>][] = [
-  ['', 'World', WorldPage], ['pandemic', 'Pandemic', Pandemic], ['population', 'Population', Population],
-  ['diseases', 'Diseases', DiseasesPage], ['simulate', 'Models', Simulate], ['networks', 'Networks', Networks],
-  ['data', 'Data', DataPage], ['fit', 'Fit', Fit], ['rt', 'Transmission', RtPage],
-  ['forecast', 'Forecast', Forecast], ['experiments', 'Experiments', Experiments],
-  ['study', 'Findings', StudyPage],
+const Investigate = lazy(() => import('./pages/Investigate'))
+const Tables = lazy(() => import('./pages/Tables'))
+const Surveillance = lazy(() => import('./pages/Surveillance'))
+const Growth = lazy(() => import('./pages/Growth'))
+const Scenarios = lazy(() => import('./pages/Scenarios'))
+const Calculators = lazy(() => import('./pages/Calculators'))
+
+type Q = { query: URLSearchParams }
+const GROUPS: { name: string; pages: [string, string, ComponentType<Q>][] }[] = [
+  { name: 'Simulate', pages: [
+    ['', 'World', WorldPage], ['pandemic', 'Pandemic', Pandemic], ['scenarios', 'Scenarios', Scenarios],
+    ['population', 'Population', Population], ['simulate', 'Models', Simulate], ['networks', 'Networks', Networks]] },
+  { name: 'Investigate', pages: [
+    ['investigate', 'Outbreak', Investigate], ['tables', 'Tables', Tables],
+    ['surveillance', 'Surveillance', Surveillance], ['calculators', 'Calculators', Calculators]] },
+  { name: 'Analyse', pages: [
+    ['data', 'Data', DataPage], ['fit', 'Fit', Fit], ['rt', 'Transmission', RtPage],
+    ['growth', 'Growth', Growth], ['forecast', 'Forecast', Forecast]] },
+  { name: 'Reference', pages: [
+    ['diseases', 'Diseases', DiseasesPage], ['experiments', 'Experiments', Experiments], ['study', 'Findings', StudyPage]] },
 ]
 const read = () => window.location.hash.replace(/^#\/?/, '')
 
@@ -29,13 +43,17 @@ export default function App() {
     return () => window.removeEventListener('hashchange', f)
   }, [])
   const [path, q] = hash.split('?')
-  const page = PAGES.find((p) => p[0] === path)
+  const group = GROUPS.find((g) => g.pages.some((p) => p[0] === path))
+  const page = group?.pages.find((p) => p[0] === path)
   useEffect(() => { document.title = page && page[0] ? `${page[1]} – Epiloom` : 'Epiloom' }, [page])
   const Page = page?.[2]
   return (
     <>
       <a className="skip" href="#main" onClick={(e) => { e.preventDefault(); main.current?.focus() }}>Skip to content</a>
-      <nav aria-label="Main"><a className="brand" href="#/">Epiloom</a>{PAGES.map(([k, n]) => <a key={k} href={`#/${k}`} aria-current={k === path ? 'page' : undefined}>{n}</a>)}</nav>
+      <nav className="groups" aria-label="Main"><a className="brand" href="#/">Epiloom</a>
+        {GROUPS.map((g) => <a key={g.name} className="group" href={`#/${g.pages[0][0]}`} aria-current={g === group ? 'true' : undefined}>{g.name}</a>)}</nav>
+      {group && <nav className="sub" aria-label={group.name}>
+        {group.pages.map(([k, n]) => <a key={k} href={`#/${k}`} aria-current={k === path ? 'page' : undefined}>{n}</a>)}</nav>}
       <main ref={main} id="main" tabIndex={-1} className={path ? '' : 'full'}>
         <Suspense fallback={<p>Loading…</p>}>{Page ? <Page key={hash} query={new URLSearchParams(q)} /> : <><h1>Page not found</h1><p><a href="#/">Go to the start page</a></p></>}</Suspense>
       </main>

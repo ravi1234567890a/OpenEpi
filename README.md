@@ -33,6 +33,12 @@ There are no user accounts, so do not put it on the open internet as it is.
 | World | Three years of reported COVID-19 cases on a globe |
 | Pandemic | A new outbreak spreading across 196 countries along real flight routes, from any start date up to 2080 |
 | Population | Up to millions of people followed one by one, in real households, classrooms, workplaces and neighbourhoods |
+| Scenarios | Compare responses (closures, contact cuts, vaccination order and uptake) over hundreds of draws of the disease's uncertain numbers, with hospital demand against capacity, deaths averted with intervals, and which input matters most |
+| Outbreak | Line list in, epidemic curve, attack rates, every exposure tested against illness, incubation period, and stratified (Mantel-Haenszel) comparison. Four real line lists are bundled, including the 1940 Oswego outbreak |
+| Tables | 2x2 and stratified tables: risk and odds ratios, exact and mid-p tests, vaccine effectiveness, Mantel-Haenszel with a homogeneity test |
+| Surveillance | Aberration detection (EARS C1 to C3, CUSUM, a Farrington-style regression) with a simulator that measures each method's false alarm rate and detection delay on your own series |
+| Growth | Growth rate and R from a growth rate (gamma and SEIR forms), delay distributions fitted to interval-censored data, and nowcasts for reporting delay |
+| Calculators | Sample size, herd immunity and final size, screening tests and Rogan-Gladen correction, age-standardised rates (direct and indirect) |
 | Diseases | 45 diseases, every value with its source and all of them editable |
 | Models | Eight compartmental models (SIR, SEIR, SEIRD, SEIAR, SIRS, SIS, births and deaths, two activity groups), with control measures and random runs |
 | Networks | Spread on random, small-world and hub-dominated contact networks, with targeted vaccination |
@@ -46,6 +52,16 @@ There are no user accounts, so do not put it on the open internet as it is.
 ![Fitting a model to the 1978 school influenza outbreak](docs/images/fit.jpg)
 
 Results are always labelled as simulated or based on real data.
+
+### What Epiloom is and is not
+
+It is a free, inspectable toolkit that puts the routine methods of field epidemiology and scenario
+modelling in one place, with every number tied to a source or labelled as an assumption. It is not
+validated for operational decisions, and it does not claim to beat tools such as Epi Info, EpiEstim,
+or the surveillance packages that were built over many years. The methods are tested against known
+results (the Berkeley admissions Mantel-Haenszel example, simulated growth with a known R, coverage of
+the confidence intervals), and [docs/METHODS.md](docs/METHODS.md) lists where each one falls short.
+Hospital fraction, delay and stay in Scenarios are assumptions you set; the catalogue has no values for them.
 
 ## Scale
 

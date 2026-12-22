@@ -8,6 +8,7 @@ from dataclasses import asdict
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Request, Response
+from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
@@ -19,6 +20,7 @@ from ..experiments.report import markdown
 from ..experiments.run import to_json
 from ..models import MODELS
 from ..stats.fitting import EXTRAS
+from .epi import router as epi_router
 from .extra import router as extra_router
 
 MAX_UPLOAD = 2_000_000
@@ -66,11 +68,18 @@ def create_app(database_url: str | None = None, frontend: Path | None = None) ->
             msg = str(e)
         return JSONResponse({"detail": msg.replace("Value error, ", "")}, status_code=422)
 
+    @app.exception_handler(RequestValidationError)
+    def bad_request(_: Request, e: RequestValidationError):
+        msg = "; ".join(f"{'.'.join(str(p) for p in x['loc'] if p != 'body') or 'request'}: "
+                        f"{x['msg']}" for x in e.errors())
+        return JSONResponse({"detail": msg}, status_code=422)
+
     @app.exception_handler(RuntimeError)
     def failed(_: Request, e: RuntimeError):
         return JSONResponse({"detail": str(e)}, status_code=422)
 
     app.include_router(extra_router)
+    app.include_router(epi_router)
 
     @app.get("/api/health")
     def health():

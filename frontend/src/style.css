@@ -71,7 +71,7 @@ pre { overflow: auto; background: var(--surface); padding: 1rem; font-size: .85r
 summary { cursor: pointer; font-weight: 550; color: var(--accent) } details ul { padding: .5rem 0 0 1.2rem; font-size: .9rem }
 .empty { color: var(--soft) }
 
-.world { display: grid; grid-template-columns: minmax(0, 1fr) 24rem; height: calc(100dvh - 3.1rem); min-height: 34rem }
+.world { display: grid; grid-template-columns: minmax(0, 1fr) 24rem; height: calc(100dvh - 5.8rem); min-height: 34rem }
 .globe { position: relative; background: #02060a; color: #fff; overflow: hidden } .globe-canvas { position: absolute; inset: 0 }
 .globe .title { position: absolute; top: 1.75rem; left: 2rem; max-width: 21rem; pointer-events: none; text-shadow: 0 1px 10px #000 } .globe .title h1 { font-size: 3.1rem; font-weight: 800; letter-spacing: -.035em } .globe .title p { margin-top: .5rem }
 .time { position: absolute; inset: auto 0 0; display: grid; grid-template-columns: auto 1fr 13.5rem; gap: 1rem; align-items: center; padding: 1rem 2rem; background: rgba(2, 10, 14, .78) }
@@ -103,3 +103,22 @@ td.source { font-size: .82rem; color: var(--soft); min-width: 18rem }
 .spread .globe.small { position: relative; height: 32rem; border-radius: 2px }
 .spread .time { padding: .6rem 1rem }
 @media (max-width: 860px) { .spread .globe.small { height: 24rem } }
+
+/* Navigation in groups, and the pages of the epidemiologist's tools */
+nav.groups { flex-wrap: wrap; gap: 0 .15rem; overflow: visible }
+nav.groups a.group { font-weight: 650 }
+nav.sub { background: var(--page); padding: 0 1.25rem; font-size: .93rem }
+nav.sub a { padding: .5rem .65rem .4rem }
+.panel { display: grid; gap: .9rem; border-top: 1px solid var(--line); padding-top: 1.25rem; min-width: 0 } .panel:first-child { border-top: 0; padding-top: 0 }
+.panel > .controls { max-width: 34rem }
+textarea { font: inherit; font-size: .9rem; color: inherit; background: var(--surface); border: 1px solid var(--soft); border-radius: 3px; padding: .45rem .5rem; width: 100%; min-width: 0; font-family: ui-monospace, monospace; display: block; margin-top: .2rem }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); gap: .75rem 1.25rem }
+.num { text-align: right; font-variant-numeric: tabular-nums } th.num { text-align: right }
+tr.hit td, tr.hit th { background: color-mix(in srgb, var(--accent) 12%, transparent) }
+.pill { font-size: .78rem; padding: .05rem .4rem; border: 1px solid var(--line); border-radius: 99px; white-space: nowrap }
+.tabs { display: flex; flex-wrap: wrap; gap: .25rem; border-bottom: 1px solid var(--line) }
+.tabs button { border: 0; border-bottom: 3px solid transparent; border-radius: 0; background: none; padding: .45rem .8rem; color: var(--soft) }
+.tabs button[aria-pressed=true] { color: var(--ink); border-color: var(--accent) }
+.scenario { border: 1px solid var(--line); background: var(--surface); padding: .75rem; display: grid; gap: .6rem } .scenario .row { align-items: center }
+.stack { display: grid; gap: 1.25rem }
+@media (max-width: 860px) { nav.sub { padding: 0 .5rem } }

@@ -4,6 +4,7 @@ import { day, num, pct, word } from './format'
 import { band, Plot } from './Plot'
 import { type Colors, colors, fade, methodColor, stateColor, useDark } from './theme'
 import type { FitResult, ForecastResult, NetResult, PandemicResult, PopulationResult, Result, RtResult, SimResult } from './types'
+import { ScenarioView } from './ScenarioView'
 import { Facts, Problem } from './ui'
 
 const line = (x: unknown[], y: unknown[], name: string, color: string, extra: object = {}) =>
@@ -344,6 +345,7 @@ export function ResultView({ r }: { r: Result }) {
   if (r.kind === 'rt') return <Rt r={r} />
   if (r.kind === 'population') return <Pop r={r} />
   if (r.kind === 'pandemic') return <Pan r={r} />
+  if (r.kind === 'scenarios') return <ScenarioView r={r} />
   return <Problem>This result type is not supported by this version.</Problem>
 }
 
@@ -356,6 +358,7 @@ export function headline(r: Result): [string, string][] {
     case 'forecast': return [['Data', r.dataset.name], ...r.scores.map((s) => [`${word(s.method)} error`, num(s.wis)] as [string, string])]
     case 'rt': return [['Data', r.dataset.name], ['Highest R', num(Math.max(...r.median))], ['Period', `${day(r.dates[0])} to ${day(r.dates[r.dates.length - 1])}`]]
     case 'population': return [['Disease', r.disease.name], ['People', num(r.totals.people)], ['Ever infected', pct(r.totals.attack_rate, 1)], ['Deaths', num(r.totals.deaths)], ['Peak day', num(r.totals.peak_day)]]
+    case 'scenarios': return [['Disease', r.disease.name], ['Country', r.country_name], ['Scenarios', num(r.scenarios.length - 1)], ['Draws', num(r.samples)]]
     case 'pandemic': return [['Disease', r.disease.name], ['Deaths', num(r.totals.deaths)], ['Infections per person', num(r.totals.infections_per_person)], ['Countries reached', num(r.totals.countries_reached)], ['Peak day', num(r.totals.peak_day)]]
   }
 }

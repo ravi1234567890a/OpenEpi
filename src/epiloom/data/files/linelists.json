@@ -1,0 +1,123 @@
+[
+ {
+  "key": "oswego_1940",
+  "rows": 75,
+  "name": "Gastroenteritis after a church supper, Oswego County, 1940",
+  "disease": "Staphylococcal food poisoning",
+  "design": "cohort",
+  "case": "ill",
+  "positive": "Yes",
+  "onset": "onset",
+  "age": "age",
+  "sex": "sex",
+  "exposures": [
+   "baked_ham",
+   "spinach",
+   "mashed_potato",
+   "cabbage_salad",
+   "jello",
+   "rolls",
+   "brown_bread",
+   "milk",
+   "coffee",
+   "water",
+   "cakes",
+   "vanilla_ice_cream",
+   "chocolate_ice_cream",
+   "fruit_salad"
+  ],
+  "exposure_time": "supper_time",
+  "citation": "CDC Epidemic Intelligence Service case study 401-303 (public domain); Gross M (1996) Public Health Rep 111:1, for the later history.",
+  "notes": "75 of the 80 people at the supper were interviewed; 46 were ill. Supper time was recorded for about half of those who were ill and many of the well, so incubation periods use only the rows that have it.",
+  "source": {
+   "url": "https://raw.githubusercontent.com/taragonmd/data/2c0f56768a502ec753b6322a75cdcde78a92f1c6/oswego.txt",
+   "sha256": "19efec461d8c96d3fc224eef7914171c9873af0f5e9c43366c9b78c5cb546542",
+   "license": "Public domain (US Government work)"
+  }
+ },
+ {
+  "key": "hagelloch_1861",
+  "rows": 188,
+  "name": "Measles in Hagelloch, Germany, 1861",
+  "disease": "Measles",
+  "design": "cohort",
+  "case": null,
+  "onset": "prodrome",
+  "age": "age",
+  "sex": "sex",
+  "infector": "infector",
+  "group": "household",
+  "outcome": "died",
+  "positive": "Yes",
+  "exposures": [],
+  "stratifiers": [
+   "school_class",
+   "sex"
+  ],
+  "citation": "Pfeilsticker (1863); Oesterle (1992); Neal & Roberts (2004), Biostatistics 5:249.",
+  "notes": "Only children who caught measles are listed, so there is no uninfected comparison group. The infector column is the likely source named by the original investigators.",
+  "source": {
+   "url": "https://raw.githubusercontent.com/reconverse/outbreaks/master/data/measles_hagelloch_1861.RData",
+   "sha256": "96bee14f621ce18c490e0c4c9f8b6c00c6f3e55c31105e3bcb868adddebaee04",
+   "license": "MIT (reconverse/outbreaks R package)"
+  }
+ },
+ {
+  "key": "mers_korea_2015",
+  "rows": 162,
+  "name": "MERS-CoV in South Korea, 2015",
+  "disease": "MERS",
+  "design": "cohort",
+  "case": null,
+  "onset": "onset",
+  "age": "age",
+  "sex": "sex",
+  "infector": "infector",
+  "group": "hospital",
+  "outcome": "died",
+  "positive": "Yes",
+  "report": "reported",
+  "exposure_start": "exposure_start",
+  "exposure_end": "exposure_end",
+  "exposures": [],
+  "stratifiers": [
+   "sex",
+   "where_infected"
+  ],
+  "citation": "Korea Centers for Disease Control and Prevention; compiled in the outbreaks R package.",
+  "notes": "Only confirmed cases are listed. One infector (case 14) is the source of 37 cases, which is what makes this outbreak a standard example of superspreading.",
+  "source": {
+   "url": "https://raw.githubusercontent.com/reconverse/outbreaks/master/data/mers_korea_2015.RData",
+   "sha256": "2a08976a01d41ca6c4e800684c3606813dcadbac6e633483ef513b3f9f182b88",
+   "license": "MIT (reconverse/outbreaks R package)"
+  }
+ },
+ {
+  "key": "h7n9_china_2013",
+  "rows": 136,
+  "name": "Avian influenza A(H7N9) in China, 2013",
+  "disease": "Influenza A(H7N9)",
+  "design": "cohort",
+  "case": null,
+  "onset": "onset",
+  "age": "age",
+  "sex": "sex",
+  "group": "province",
+  "outcome": "died",
+  "positive": "Yes",
+  "report": "hospitalised",
+  "outcome_date": "outcome_date",
+  "exposures": [],
+  "stratifiers": [
+   "sex",
+   "province"
+  ],
+  "citation": "Kucharski et al. (2014) PLoS Currents Outbreaks, from public reports.",
+  "notes": "136 laboratory-confirmed cases to the end of the first wave. 57 had no recorded outcome when the data were compiled, so a naive case fatality is too low.",
+  "source": {
+   "url": "https://raw.githubusercontent.com/reconverse/outbreaks/master/data/fluH7N9_china_2013.RData",
+   "sha256": "985b0bc7ab295cad644b0170562e9568b4e0469431e5ff5f4f88d30ceadcf6b1",
+   "license": "MIT (reconverse/outbreaks R package)"
+  }
+ }
+]

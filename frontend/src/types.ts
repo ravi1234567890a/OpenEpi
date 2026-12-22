@@ -1,5 +1,5 @@
 export type Num = number | null
-export type Kind = 'simulate' | 'fit' | 'network' | 'forecast' | 'rt' | 'population' | 'pandemic'
+export type Kind = 'simulate' | 'fit' | 'network' | 'forecast' | 'rt' | 'population' | 'pandemic' | 'scenarios'
 export interface Parameter { name: string; default: number; low: number; high: number; description: string; unit: string }
 export interface Model {
   key: string; name: string; description: string; compartments: string[]; assumptions: string[]
@@ -54,7 +54,7 @@ export interface RtResult {
   kind: 'rt'; dataset: DatasetInfo; dates: string[]; observed: Num[]; observed_dates: string[]
   low: number[]; median: number[]; high: number[]
 }
-export type Result = SimResult | FitResult | NetResult | ForecastResult | RtResult | PopulationResult | PandemicResult
+export type Result = SimResult | FitResult | NetResult | ForecastResult | RtResult | PopulationResult | PandemicResult | ScenarioResult
 export interface ExperimentInfo {
   id: string; name: string; notes: string; kind: Kind; spec: Record<string, unknown>
   fingerprint: string; environment: Record<string, string>; created: string
@@ -114,4 +114,30 @@ export interface PandemicResult {
   countries: PandemicCountry[]; worst: { code: string; name: string; deaths: number }[]
   arrival_day: number[]; infections_by_age: number[]; deaths_by_age: number[]
   daily_by_country: Record<string, number[]>; measures_on: number[]; immune_share: number[]; note: string
+}
+
+interface Range { median: number; lo: number; hi: number; q25: number; q75: number; mean: number }
+interface Series { p025: number[]; p25: number[]; median: number[]; p75: number[]; p975: number[] }
+export interface ScenarioOutcome {
+  name: string
+  summary: Record<string, Range>
+  series: { infections: Series; deaths: Series; hospital: Series }
+  deaths_by_age: number[]; infections_by_age: number[]
+  probability_capacity_exceeded?: number
+  doses_given?: Range
+  versus_baseline?: Record<string, Range & { probability_positive: number; percent_median: number }>
+}
+export interface ScenarioResult {
+  kind: 'scenarios'; country: string; country_name: string; dates: string[]; population: number; samples: number
+  capacity: number | null
+  disease: { key: string; name: string; values: Record<string, number | null>; changed: string[]; evidence: Record<string, string> }
+  ranges: Record<string, [number, number]>
+  scenarios: ScenarioOutcome[]
+  assumptions: { hospital: { fraction: number; delay_days: number; stay_days: number; beds_per_100k: number | null }; note: string; paired: string }
+  inputs: Record<string, Range>
+  sensitivity?: {
+    inputs: string[]; prcc?: Record<string, Record<string, number>>
+    tornado?: { deaths_at_most_likely: number; infections_at_most_likely: number
+      rows: { input: string; most_likely: number; low: { value: number; deaths: number; infections: number }; high: { value: number; deaths: number; infections: number } }[] }
+  }
 }

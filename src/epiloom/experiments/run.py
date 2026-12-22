@@ -34,6 +34,7 @@ from .specs import (
     PandemicSpec,
     PopulationSpec,
     RtSpec,
+    ScenarioSpec,
     SimulateSpec,
 )
 
@@ -378,8 +379,57 @@ def run_pandemic(s: PandemicSpec, _load) -> dict:
     }
 
 
+def run_scenarios(s: ScenarioSpec, _load) -> dict:
+    from ..data.world import countries as all_countries
+    from ..diseases.catalog import FIELDS
+    from ..models import scenarios as sc
+    disease, values, changed = _disease_values(s.disease, s.overrides)
+    if not disease.person_to_person:
+        raise ValueError(f"{disease.name} does not spread from person to person in the way these "
+                         "models assume, so a scenario comparison would be misleading.")
+    code = s.country.upper()
+    if code not in all_countries():
+        raise ValueError(f"Unknown country code '{s.country}'. Use a three-letter code such as USA.")
+    ranges = {}
+    for k in sc.UNCERTAIN:
+        p = disease.parameters.get(k, {})
+        lo, hi = p.get("low"), p.get("high")
+        if k in s.ranges:
+            lo, hi = s.ranges[k]
+        if values.get(k) is not None and lo is not None and hi is not None:
+            if k in s.overrides and k not in s.ranges:  # a new most likely value keeps its range if it fits
+                lo, hi = min(lo, values[k]), max(hi, values[k])
+            ranges[k] = (float(lo), float(hi))
+            if not lo <= values[k] <= hi:
+                raise ValueError(f"The most likely {k} ({values[k]}) is outside its range "
+                                 f"{lo} to {hi}.")
+    for k, (lo, hi) in ranges.items():
+        flo, fhi, _ = FIELDS[k]
+        if lo < flo or hi > fhi:
+            raise ValueError(f"The range for '{k}' must stay between {flo} and {fhi}.")
+    fatality = disease.age_fatality(np.arange(0, 105, 5), values["cfr"])
+    scenarios = [sc.Scenario(
+        x.name, [sc.Measure(m.start, m.end, m.household, m.classroom, m.workplace,
+                            m.neighbourhood, m.other) for m in x.measures],
+        sc.Vaccination(**x.vaccination.model_dump()) if x.vaccination else None) for x in s.scenarios]
+    year = int(s.start[:4])
+    res = sc.run_scenarios(
+        code, values, ranges, fatality, scenarios, year=year, start=s.start, days=s.days,
+        samples=s.samples, seed=s.seed, seed_infections=s.seed_infections,
+        seasonality=s.seasonality, hospital=sc.Hospital(**s.hospital.model_dump()),
+        vary=list(s.vary), sensitivity=s.sensitivity,
+        relative_infectiousness=s.relative_infectiousness)
+    return {"kind": "scenarios", "simulated": True, "country": code,
+            "country_name": all_countries()[code]["name"],
+            "disease": {"key": disease.key, "name": disease.name, "values": values,
+                        "changed": changed,
+                        "evidence": {k: disease.parameters[k]["evidence"] for k in sc.UNCERTAIN
+                                     if k in disease.parameters}},
+            "ranges": {k: list(v) for k, v in ranges.items()}, **res}
+
+
 _RUN = {"simulate": run_simulate, "population": run_population, "pandemic": run_pandemic, "fit": run_fit, "network": run_network,
-        "forecast": run_forecast, "rt": run_rt}
+        "forecast": run_forecast, "rt": run_rt, "scenarios": run_scenarios}
 KINDS = tuple(_RUN)
 
 

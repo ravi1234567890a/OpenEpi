@@ -110,6 +110,31 @@ runs the world model under three different Python hash seeds to keep it that way
 capped (chains x iterations at most 96,000) because a Bayesian fit of a model with a latent stage to a
 long series already takes several minutes at the default size.
 
+## Epidemiologist toolkit
+
+- **Line lists.** Illness is any yes/no column; each exposure gets a 2x2 table, risk ratio (Katz), odds
+  ratio (Woolf and exact conditional) and Fisher p. The page says how many exposures were compared,
+  because the smallest p-value among many is expected to be small. Stratified analysis uses
+  Mantel-Haenszel with the Robins-Breslow-Greenland variance and the Breslow-Day-Tarone test.
+  Checked on the Berkeley admissions data (MH OR 0.905) and Oswego (vanilla ice cream, RR 5.6).
+- **Growth and R.** The growth rate comes from a quasi-Poisson log-linear fit (hand-written IRLS; its
+  interval covered about 87 to 95% in simulation, so slightly liberal). R follows Wallinga and Lipsitch
+  for gamma and SEIR generation times; on a continuous SEIR with R 2.5 it returned 2.48.
+- **Delays.** Lognormal, gamma and Weibull fitted by maximum likelihood to interval-censored values
+  (a reported day means the delay lies in an interval of the stated width), bootstrap intervals, AIC.
+- **Surveillance.** EARS C1 to C3 and CUSUM are standard. The Farrington-style method is a
+  regression with an estimation-variance term, not the exact published algorithm. Its false alarm
+  rate in simulation was 2.5% (Poisson) to 6.7% (heavy overdispersion) against a nominal 1%, which is
+  why the evaluator exists: judge a method on your series, not on its name.
+- **Standardisation.** Direct (Fay-Feuer interval; coverage 95.2% in simulation) and indirect (SMR with
+  exact Poisson interval). Only the Segi 1960 standard and weights you supply are offered; WHO weights
+  were left out because they could not be verified here.
+- **Scenarios.** All scenarios share the same Latin-hypercube draws of the uncertain inputs (triangular
+  between the published low and high), so differences are paired. Sensitivity is PRCC plus a
+  one-at-a-time tornado. A one-draw run reproduces the country model exactly. Seasonality uses the
+  calendar day (peak mid-January); earlier versions put the peak 15 days after the chosen start,
+  which shifted default-start results slightly.
+
 ## Known limits
 
 - The person-by-person model has no travel inside a country, no hospitals, and no behaviour that
@@ -120,6 +145,8 @@ long series already takes several minutes at the default size.
 - The compartmental models on the Models page still have no age structure.
 - Exponential stage durations. Real infectious periods vary less, which affects R0 estimates.
 - Case counts are treated as independent given the model; real errors persist from week to week.
+- Scenarios assume homogeneous response within a setting; hospital figures are user assumptions.
+- Farrington-style detection and quasi-Poisson growth intervals are approximations, as noted above.
 - There are no user accounts. Run it for yourself or a trusted group, not on the open internet.
 
 ## References

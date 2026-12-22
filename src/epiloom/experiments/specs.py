@@ -231,3 +231,88 @@ class PandemicSpec(Spec):
 
 SPECS["population"] = PopulationSpec
 SPECS["pandemic"] = PandemicSpec
+
+
+class MeasureSpec(Spec):
+    """A period of reduced contact. Each number multiplies that setting's contacts (1 = unchanged)."""
+
+    start: int = Field(0, ge=0, le=3650)
+    end: int | None = Field(None, ge=1, le=3650)
+    household: float = Field(1, ge=0, le=1.5)
+    classroom: float = Field(1, ge=0, le=1)
+    workplace: float = Field(1, ge=0, le=1)
+    neighbourhood: float = Field(1, ge=0, le=1)
+    other: float = Field(1, ge=0, le=1)
+
+    @model_validator(mode="after")
+    def _order(self):
+        if self.end is not None and self.end <= self.start:
+            raise ValueError("A measure must end after it starts.")
+        return self
+
+
+class ScenarioVaccinationSpec(Spec):
+    start: int = Field(0, ge=0, le=3650)
+    #: Share of the whole population offered a dose each day.
+    doses_per_day: float = Field(0.002, gt=0, le=0.05)
+    efficacy: float = Field(0.8, ge=0, le=1)
+    order: Literal["oldest_first", "youngest_first", "adults_first", "everyone"] = "oldest_first"
+    uptake: float = Field(0.8, gt=0, le=1)
+
+
+class ScenarioItem(Spec):
+    name: str = Field(min_length=1, max_length=80)
+    measures: list[MeasureSpec] = Field([], max_length=12)
+    vaccination: ScenarioVaccinationSpec | None = None
+
+
+class HospitalSpec(Spec):
+    fraction: float = Field(0.04, ge=0, le=1)
+    delay: int = Field(7, ge=0, le=60)
+    stay: int = Field(7, ge=1, le=90)
+    beds_per_100k: float | None = Field(None, gt=0, le=5000)
+
+
+class ScenarioSpec(Spec):
+    """Compare ways of responding to an outbreak, with uncertain inputs drawn from their ranges."""
+
+    disease: str = "covid_ancestral"
+    #: Most likely values, replacing the catalogue's.
+    overrides: dict[str, float | None] = {}
+    #: A (low, high) range replacing the catalogue's, per quantity.
+    ranges: dict[str, tuple[float, float]] = {}
+    #: Quantities to draw from their ranges; the rest stay at their most likely value.
+    vary: list[Literal["r0", "latent_period", "infectious_period", "asymptomatic_fraction",
+                       "immunity_years", "cfr"]] = ["r0", "latent_period", "infectious_period",
+                                                     "asymptomatic_fraction", "immunity_years", "cfr"]
+    country: str = "USA"
+    start: str = "2027-01-15"
+    days: int = Field(365, ge=30, le=1500)
+    samples: int = Field(300, ge=1, le=2000)
+    seed_infections: float = Field(50, gt=0, le=1e7)
+    seasonality: float = Field(0.15, ge=0, le=0.9)
+    relative_infectiousness: float = Field(0.5, ge=0, le=1)
+    hospital: HospitalSpec = HospitalSpec()
+    scenarios: list[ScenarioItem] = Field(min_length=1, max_length=8)
+    sensitivity: bool = True
+    seed: int = Field(1, ge=0, lt=2**32)
+
+    @model_validator(mode="after")
+    def _checks(self):
+        from datetime import date
+        try:
+            date.fromisoformat(self.start)
+        except ValueError:
+            raise ValueError("The start date must be written as YYYY-MM-DD.") from None
+        names = [x.name for x in self.scenarios]
+        if len(set(names)) != len(names):
+            raise ValueError("Give each scenario its own name.")
+        if any(n.startswith("Baseline") for n in names):
+            raise ValueError("The baseline is added for you; pick another name.")
+        for k, (lo, hi) in self.ranges.items():
+            if lo > hi:
+                raise ValueError(f"The range for '{k}' has its low value above its high value.")
+        return self
+
+
+SPECS["scenarios"] = ScenarioSpec

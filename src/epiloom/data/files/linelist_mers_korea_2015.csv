@@ -1,0 +1,163 @@
+id,age,sex,where_infected,hospital,onset,reported,exposure_start,exposure_end,diagnosed,died,death_date,infector
+SK_1,68,Male,Middle East,"Pyeongtaek St. Mary, Hospital, Pyeongtaek, Gyeonggi",2015-05-11,2015-05-19,2015-04-18,2015-05-04,2015-05-20,No,,
+SK_2,63,Female,Outside Middle East,"Pyeongtaek St. Mary, Hospital, Pyeongtaek, Gyeonggi",2015-05-18,2015-05-20,2015-05-15,2015-05-20,2015-05-20,No,,SK_1
+SK_3,76,Male,Outside Middle East,"Pyeongtaek St. Mary, Hospital, Pyeongtaek, Gyeonggi",2015-05-20,2015-05-20,2015-05-16,2015-05-16,2015-05-21,Yes,2015-06-04,SK_1
+SK_4,46,Female,Outside Middle East,"Pyeongtaek St. Mary, Hospital, Pyeongtaek, Gyeonggi",2015-05-25,2015-05-26,2015-05-16,2015-05-20,2015-05-26,No,,SK_1
+SK_5,50,Male,Outside Middle East,"365 Yeollin Clinic, Seoul",2015-05-25,2015-05-27,2015-05-17,2015-05-17,2015-05-26,No,,SK_1
+SK_6,71,Male,Outside Middle East,"Pyeongtaek St. Mary, Hospital, Pyeongtaek, Gyeonggi",2015-05-24,2015-05-28,2015-05-15,2015-05-17,2015-05-28,Yes,2015-06-01,SK_1
+SK_7,28,Female,Outside Middle East,"Pyeongtaek St. Mary, Hospital, Pyeongtaek, Gyeonggi",2015-05-21,2015-05-28,2015-05-16,2015-05-17,2015-05-28,No,,SK_1
+SK_8,46,Female,Outside Middle East,"Seoul Clinic, Asan, Chungcheongnam",2015-05-26,2015-05-29,2015-05-15,2015-05-15,2015-05-29,No,,SK_1
+SK_9,56,Male,Outside Middle East,"Pyeongtaek St. Mary, Hospital, Pyeongtaek, Gyeonggi",,2015-05-29,2015-05-15,2015-05-17,2015-05-29,No,,
+SK_10,44,Male,Outside Middle East,"Pyeongtaek St. Mary, Hospital, Pyeongtaek, Gyeonggi",2015-05-21,2015-05-29,2015-05-16,2015-05-16,2015-05-29,No,,SK_1
+SK_11,79,Female,Outside Middle East,"Pyeongtaek St. Mary, Hospital, Pyeongtaek, Gyeonggi",2015-05-20,2015-05-29,2015-05-15,2015-05-17,2015-05-29,No,,SK_1
+SK_12,49,Female,Outside Middle East,"Pyeongtaek St. Mary, Hospital, Pyeongtaek, Gyeonggi",2015-05-21,2015-05-29,2015-05-15,2015-05-17,2015-05-29,No,,SK_1
+SK_13,49,Male,Outside Middle East,"Pyeongtaek St. Mary, Hospital, Pyeongtaek, Gyeonggi",2015-05-21,2015-05-30,2015-05-15,2015-05-17,2015-05-29,No,,SK_1
+SK_14,35,Male,Outside Middle East,"Pyeongtaek St. Mary, Hospital, Pyeongtaek, Gyeonggi",2015-05-17,2015-05-31,2015-05-15,2015-05-17,2015-05-30,No,,SK_1
+SK_15,35,Male,Outside Middle East,"Pyeongtaek St. Mary, Hospital, Pyeongtaek, Gyeonggi",2015-05-24,2015-05-31,2015-05-15,2015-05-17,2015-05-30,No,,SK_1
+SK_16,40,Male,Outside Middle East,"Pyeongtaek St. Mary, Hospital, Pyeongtaek, Gyeonggi",2015-05-20,2015-06-01,2015-05-15,2015-05-17,2015-05-31,No,,SK_1
+SK_17,45,Male,Outside Middle East,"Pyeongtaek St. Mary, Hospital, Pyeongtaek, Gyeonggi",2015-05-22,2015-06-01,2015-05-15,2015-05-16,2015-05-31,No,,SK_1
+SK_18,77,Female,Outside Middle East,"Pyeongtaek St. Mary, Hospital, Pyeongtaek, Gyeonggi",2015-05-20,2015-06-01,2015-05-15,2015-05-16,2015-05-31,No,,SK_1
+SK_19,60,Male,Outside Middle East,"Pyeongtaek St. Mary, Hospital, Pyeongtaek, Gyeonggi",2015-05-28,2015-06-02,2015-05-16,2015-05-17,2015-06-01,No,,SK_1
+SK_20,40,Male,Outside Middle East,"Pyeongtaek St. Mary, Hospital, Pyeongtaek, Gyeonggi",2015-05-23,2015-06-02,2015-05-15,2015-05-17,2015-06-01,No,,SK_1
+SK_21,59,Female,Outside Middle East,"Pyeongtaek St. Mary, Hospital, Pyeongtaek, Gyeonggi",2015-05-23,2015-06-02,2015-05-15,2015-05-17,2015-06-01,No,,SK_1
+SK_22,39,Female,Outside Middle East,"Pyeongtaek St. Mary, Hospital, Pyeongtaek, Gyeonggi",2015-05-27,2015-06-02,2015-05-15,2015-05-17,2015-06-01,No,,SK_1
+SK_23,73,Male,Outside Middle East,"Konyang University Hospital, Daejeon",2015-05-31,2015-06-02,2015-05-28,2015-05-30,2015-06-01,Yes,,SK_16
+SK_24,78,Male,Outside Middle East,"Konyang University Hospital, Daejeon",2015-05-31,2015-06-02,2015-05-28,2015-05-30,2015-06-01,Yes,,SK_16
+SK_25,57,Female,Outside Middle East,"Pyeongtaek St. Mary, Hospital, Pyeongtaek, Gyeonggi",,2015-06-03,2015-05-15,2015-05-17,2015-06-01,Yes,2015-06-01,
+SK_26,43,Male,Outside Middle East,"Pyeongtaek St. Mary, Hospital, Pyeongtaek, Gyeonggi",2015-05-21,2015-06-03,2015-05-15,2015-05-17,2015-06-02,No,,SK_1
+SK_27,55,Male,Outside Middle East,"Pyeongtaek St. Mary, Hospital, Pyeongtaek, Gyeonggi",2015-06-01,2015-06-03,2015-05-15,2015-05-17,2015-06-02,No,,SK_1
+SK_28,58,Male,Outside Middle East,"Pyeongtaek St. Mary, Hospital, Pyeongtaek, Gyeonggi",2015-05-29,2015-06-03,2015-05-15,2015-05-17,2015-06-02,Yes,,SK_1
+SK_29,77,Female,Outside Middle East,"Pyeongtaek St. Mary, Hospital, Pyeongtaek, Gyeonggi",,2015-06-03,2015-05-15,2015-05-17,2015-06-02,No,,
+SK_30,60,Male,Outside Middle East,"Dae Cheong Hospital, Daejeon",2015-05-30,2015-06-03,2015-05-22,2015-05-28,2015-06-02,No,,SK_16
+SK_31,69,Male,Outside Middle East,"Konyang University Hospital, Daejeon",2015-06-01,2015-06-03,2015-05-28,2015-05-30,2015-06-04,No,,SK_16
+SK_32,54,Male,Outside Middle East,"Pyeongtaek St. Mary, Hospital, Pyeongtaek, Gyeonggi",2015-05-23,2015-06-03,2015-05-15,2015-05-15,2015-06-04,No,,SK_1
+SK_33,47,Male,Outside Middle East,"Pyeongtaek St. Mary, Hospital, Pyeongtaek, Gyeonggi",2015-05-21,2015-06-03,2015-05-15,2015-05-15,2015-06-04,No,,SK_1
+SK_34,25,Female,Outside Middle East,"Pyeongtaek St. Mary, Hospital, Pyeongtaek, Gyeonggi",2015-05-20,2015-06-03,2015-05-15,2015-05-17,2015-06-04,No,,SK_1
+SK_35,38,Male,Outside Middle East,"Samsung Medical Center, Seoul",2015-05-31,2015-06-03,2015-05-27,2015-05-27,2015-06-04,No,,SK_14
+SK_36,82,Male,Outside Middle East,"Konyang University Hospital, Daejeon",,2015-06-04,2015-05-28,2015-05-28,2015-06-04,Yes,2015-06-03,
+SK_37,45,Male,Outside Middle East,"Pyeongtaek St. Mary, Hospital, Pyeongtaek, Gyeonggi",,2015-06-05,2015-05-14,2015-05-27,2015-06-05,No,,
+SK_38,49,Male,Outside Middle East,"Dae Cheong Hospital, Daejeon",2015-05-23,2015-06-05,2015-05-14,2015-05-31,2015-06-05,Yes,,SK_16
+SK_39,62,Male,Outside Middle East,"Pyeongtaek St. Mary, Hospital, Pyeongtaek, Gyeonggi",2015-06-02,2015-06-05,2015-05-20,2015-05-28,2015-06-05,No,,SK_14
+SK_40,24,Male,Outside Middle East,"Pyeongtaek St. Mary, Hospital, Pyeongtaek, Gyeonggi",2015-05-22,2015-06-05,2015-05-22,2015-05-28,2015-06-05,No,,SK_14
+SK_41,70,Female,Outside Middle East,"Samsung Medical Center, Seoul",2015-05-31,2015-06-05,2015-05-27,2015-05-27,2015-06-05,No,,SK_14
+SK_42,54,Female,Outside Middle East,"Pyeongtaek St. Mary, Hospital, Pyeongtaek, Gyeonggi",2015-05-25,2015-06-05,2015-05-19,2015-05-20,2015-06-05,No,,
+SK_43,24,Female,Outside Middle East,"Pyeongtaek St. Mary, Hospital, Pyeongtaek, Gyeonggi",2015-05-29,2015-06-06,,,2015-06-06,No,,
+SK_44,51,Female,Outside Middle East,"Pyeongtaek St. Mary, Hospital, Pyeongtaek, Gyeonggi",2015-06-01,2015-06-06,2015-05-18,2015-05-28,2015-06-06,No,,
+SK_45,65,Male,Outside Middle East,"Konyang University Hospital, Daejeon",2015-06-01,2015-06-06,2015-05-28,2015-05-30,2015-06-06,No,,SK_16
+SK_46,56,Male,Outside Middle East,"Samsung Medical Center, Seoul",,2015-06-06,2015-05-27,2015-05-27,2015-06-06,No,,
+SK_47,68,Female,Outside Middle East,"Samsung Medical Center, Seoul",2015-06-02,2015-06-06,2015-05-27,2015-05-27,2015-06-06,Yes,2015-06-08,SK_14
+SK_48,39,Male,Outside Middle East,"Samsung Medical Center, Seoul",2015-05-31,2015-06-06,2015-05-28,2015-05-28,2015-06-06,No,,SK_14
+SK_49,75,Male,Outside Middle East,"Samsung Medical Center, Seoul",,2015-06-06,2015-05-27,2015-05-27,2015-06-06,No,,
+SK_50,81,Female,Outside Middle East,"Samsung Medical Center, Seoul",,2015-06-06,2015-05-27,2015-05-27,2015-06-06,No,,
+SK_51,72,Female,Outside Middle East,"Pyeongtaek St. Mary, Hospital, Pyeongtaek, Gyeonggi",2015-06-02,2015-06-06,2015-05-12,2015-05-21,2015-06-06,Yes,,
+SK_52,54,Female,Outside Middle East,"Pyeongtaek St. Mary, Hospital, Pyeongtaek, Gyeonggi",2015-05-31,2015-06-06,2015-05-23,2015-05-28,2015-06-06,No,,
+SK_53,51,Male,Outside Middle East,"Pyeongtaek St. Mary, Hospital, Pyeongtaek, Gyeonggi",2015-05-29,2015-06-06,2015-05-26,2015-05-28,2015-06-06,No,,
+SK_54,63,Female,Outside Middle East,"Dae Cheong Hospital, Daejeon",2015-06-03,2015-06-06,2015-05-22,2015-05-28,2015-06-06,No,,SK_16
+SK_55,36,Male,Outside Middle East,"Samsung Medical Center, Seoul",2015-05-30,2015-06-06,2015-05-26,2015-05-28,2015-06-06,No,,
+SK_56,45,Male,Outside Middle East,"Samsung Medical Center, Seoul",2015-06-02,2015-06-06,2015-05-26,2015-06-01,2015-06-06,No,,
+SK_57,57,Male,Outside Middle East,"Samsung Medical Center, Seoul",2015-06-03,2015-06-06,2015-05-27,2015-05-27,2015-06-06,No,,
+SK_58,55,Male,Outside Middle East,"Samsung Medical Center, Seoul",2015-06-02,2015-06-06,2015-05-27,2015-05-27,2015-06-06,No,,
+SK_59,44,Male,Outside Middle East,"Samsung Medical Center, Seoul",2015-06-05,2015-06-06,2015-05-27,2015-05-27,2015-06-06,No,,
+SK_60,37,Female,Outside Middle East,"Samsung Medical Center, Seoul",2015-06-01,2015-06-06,2015-05-27,2015-05-27,2015-06-06,No,,
+SK_61,55,Male,Outside Middle East,"Samsung Medical Center, Seoul",2015-06-02,2015-06-06,2015-05-27,2015-05-28,2015-06-06,No,,
+SK_62,32,Male,Outside Middle East,"Samsung Medical Center, Seoul",2015-05-30,2015-06-06,2015-05-27,2015-05-28,2015-06-06,No,,
+SK_63,58,Female,Outside Middle East,"Samsung Medical Center, Seoul",2015-06-03,2015-06-06,2015-05-28,2015-05-29,2015-06-06,No,,
+SK_64,75,Male,Outside Middle East,"Samsung Medical Center, Seoul",2015-06-04,2015-06-06,2015-05-27,2015-05-29,2015-06-06,Yes,2015-06-05,
+SK_65,55,Female,Outside Middle East,"Samsung Medical Center, Seoul",2015-06-01,2015-06-07,2015-05-27,2015-05-27,2015-06-07,No,,
+SK_66,42,Female,Outside Middle East,"Samsung Medical Center, Seoul",,2015-06-07,2015-05-27,2015-05-30,2015-06-07,No,,
+SK_67,16,Male,Outside Middle East,"Samsung Medical Center, Seoul",2015-05-31,2015-06-07,2015-05-27,2015-05-27,2015-06-07,No,,
+SK_68,55,Female,Outside Middle East,"Samsung Medical Center, Seoul",2015-06-04,2015-06-07,2015-05-27,2015-05-27,2015-06-07,No,,
+SK_69,57,Male,Outside Middle East,"Samsung Medical Center, Seoul",,2015-06-07,2015-05-27,2015-05-27,2015-06-07,No,,
+SK_70,59,Male,Outside Middle East,"Samsung Medical Center, Seoul",2015-05-30,2015-06-07,2015-05-27,2015-05-28,2015-06-07,No,,
+SK_71,40,Female,Outside Middle East,"Samsung Medical Center, Seoul",2015-06-04,2015-06-07,2015-05-27,2015-05-27,2015-06-07,No,,
+SK_72,56,Male,Outside Middle East,"Samsung Medical Center, Seoul",2015-06-03,2015-06-07,2015-05-27,2015-05-27,2015-06-07,No,,
+SK_73,65,Female,Outside Middle East,"Samsung Medical Center, Seoul",2015-06-01,2015-06-07,2015-05-27,2015-05-27,2015-06-07,No,,
+SK_74,71,Male,Outside Middle East,"Samsung Medical Center, Seoul",2015-06-01,2015-06-07,2015-05-27,2015-05-27,2015-06-07,No,,
+SK_75,63,Female,Outside Middle East,"Samsung Medical Center, Seoul",2015-06-07,2015-06-07,2015-05-25,2015-05-28,2015-06-07,No,,
+SK_76,75,Female,Outside Middle East,"Samsung Medical Center, Seoul",2015-06-05,2015-06-07,2015-05-27,2015-05-28,2015-06-07,Yes,2015-06-10,
+SK_77,63,Male,Outside Middle East,"Samsung Medical Center, Seoul",2015-06-04,2015-06-07,2015-05-27,2015-05-28,2015-06-07,No,,
+SK_78,41,Female,Outside Middle East,"Samsung Medical Center, Seoul",2015-06-01,2015-06-07,2015-05-27,2015-05-28,2015-06-07,No,,
+SK_79,24,Female,Outside Middle East,"Samsung Medical Center, Seoul",2015-06-04,2015-06-07,2015-05-27,2015-05-29,2015-06-07,No,,
+SK_80,35,Male,Outside Middle East,"Samsung Medical Center, Seoul",,2015-06-07,2015-05-27,2015-05-29,2015-06-07,No,,
+SK_81,62,Male,Outside Middle East,"Samsung Medical Center, Seoul",,2015-06-07,2015-05-28,2015-05-28,2015-06-07,Yes,,
+SK_82,83,Female,Outside Middle East,"Konyang University Hospital, Daejeon",2015-06-01,2015-06-07,2015-05-28,2015-05-30,2015-06-07,No,,SK_16
+SK_83,65,Male,Outside Middle East,"Konyang University Hospital, Daejeon",2015-06-01,2015-06-07,2015-05-28,2015-05-30,2015-06-07,Yes,2015-06-11,SK_16
+SK_84,80,Male,Outside Middle East,"Dae Cheong Hospital, Daejeon",2015-06-05,2015-06-07,2015-05-25,2015-05-28,2015-06-07,Yes,2015-06-08,SK_16
+SK_85,66,Female,Outside Middle East,"Dae Cheong Hospital, Daejeon",2015-06-01,2015-06-07,2015-05-25,2015-05-28,2015-06-07,No,,SK_16
+SK_86,76,Female,Outside Middle East,"Dae Cheong Hospital, Daejeon",2015-06-02,2015-06-07,2015-05-25,2015-05-28,2015-06-07,No,,SK_16
+SK_87,78,Female,Outside Middle East,"Dae Cheong Hospital, Daejeon",2015-06-04,2015-06-07,2015-05-25,2015-05-28,2015-06-07,No,,SK_16
+SK_88,47,Male,Outside Middle East,"Samsung Medical Center, Seoul",2015-06-07,2015-06-08,2015-05-28,2015-05-28,2015-06-08,No,,SK_6
+SK_89,59,Male,Outside Middle East,"Samsung Medical Center, Seoul",2015-06-03,2015-06-08,2015-05-28,2015-05-28,2015-06-08,No,,
+SK_90,62,Male,Outside Middle East,"Samsung Medical Center, Seoul",,2015-06-08,2015-05-27,2015-05-27,2015-06-08,Yes,2015-06-10,
+SK_91,49,Male,Outside Middle East,"Samsung Medical Center, Seoul",,2015-06-08,,,2015-06-08,No,,
+SK_92,27,Male,Outside Middle East,"Seoul Clinic, Asan, Chungcheongnam",2015-06-08,2015-06-08,2015-05-26,2015-05-26,2015-06-08,No,,SK_6
+SK_93,64,Female,Outside Middle East,Hallym University Medical Center,2015-06-07,2015-06-08,2015-05-28,2015-05-29,2015-06-08,No,,SK_15
+SK_94,71,Male,Outside Middle East,Hallym University Medical Center,2015-06-02,2015-06-08,2015-05-27,2015-05-28,2015-06-08,No,,SK_15
+SK_95,76,Male,Outside Middle East,"Konyang University Hospital, Daejeon",,2015-06-08,,,2015-06-08,No,,
+SK_96,42,Female,Outside Middle East,"Samsung Medical Center, Seoul",2015-06-06,2015-06-09,2015-05-27,2015-05-27,2015-06-09,No,,SK_14
+SK_97,46,Male,Outside Middle East,"Samsung Medical Center, Seoul",2015-06-05,2015-06-09,2015-05-27,2015-05-27,2015-06-09,No,,SK_14
+SK_98,58,Male,Outside Middle East,"Samsung Medical Center, Seoul",2015-06-04,2015-06-09,2015-05-27,2015-05-27,2015-06-09,Yes,,SK_14
+SK_99,48,Male,Outside Middle East,"Samsung Medical Center, Seoul",2015-05-31,2015-06-09,2015-05-27,2015-05-27,2015-06-09,No,,
+SK_100,32,Female,Outside Middle East,"Samsung Medical Center, Seoul",2015-06-01,2015-06-09,2015-05-26,2015-05-27,2015-06-09,No,,SK_14
+SK_101,84,Male,Outside Middle East,"Samsung Medical Center, Seoul",2015-06-01,2015-06-09,2015-05-27,2015-05-27,2015-06-09,No,,
+SK_102,48,Female,Outside Middle East,"Samsung Medical Center, Seoul",2015-06-04,2015-06-09,2015-05-27,2015-05-27,2015-06-09,No,,SK_14
+SK_103,66,Male,Outside Middle East,"Samsung Medical Center, Seoul",2015-06-06,2015-06-09,2015-05-27,2015-05-27,2015-06-09,No,,SK_14
+SK_104,55,Male,Outside Middle East,"Samsung Medical Center, Seoul",2015-06-06,2015-06-09,2015-05-27,2015-05-27,2015-06-09,No,,SK_14
+SK_105,63,Male,Outside Middle East,"Samsung Medical Center, Seoul",2015-05-31,2015-06-09,2015-05-27,2015-05-28,2015-06-09,No,,
+SK_106,60,Female,Outside Middle East,"Konyang University Hospital, Daejeon",2015-06-07,2015-06-09,2015-05-28,2015-05-30,2015-06-09,No,,SK_16
+SK_107,64,Female,Outside Middle East,"Dae Cheong Hospital, Daejeon",2015-06-06,2015-06-09,,,2015-06-09,No,,SK_16
+SK_108,32,Female,Outside Middle East,Hallym University Medical Center,2015-06-04,2015-06-09,2015-05-29,2015-05-31,2015-06-09,No,,SK_15
+SK_109,39,Female,Outside Middle East,"Samsung Medical Center, Seoul",,2015-06-10,2015-05-27,2015-05-28,2015-06-10,No,,
+SK_110,57,Female,Outside Middle East,"Samsung Medical Center, Seoul",2015-06-02,2015-06-10,2015-05-28,2015-05-28,2015-06-10,No,,SK_14
+SK_111,43,Female,Outside Middle East,"Samsung Medical Center, Seoul",2015-06-04,2015-06-10,2015-05-27,2015-05-27,2015-06-10,No,,SK_14
+SK_112,63,Male,Outside Middle East,"Samsung Medical Center, Seoul",2015-05-31,2015-06-10,2015-05-27,2015-05-27,2015-06-10,No,,SK_14
+SK_113,64,Male,Outside Middle East,"Samsung Medical Center, Seoul",2015-05-27,2015-06-10,2015-05-27,2015-05-27,2015-06-10,No,,SK_14
+SK_114,46,Male,Outside Middle East,"Samsung Medical Center, Seoul",2015-06-01,2015-06-10,2015-05-27,2015-05-29,2015-06-10,No,,SK_14
+SK_115,77,Male,Outside Middle East,"Samsung Medical Center, Seoul",2015-06-05,2015-06-10,2015-05-27,2015-05-27,2015-06-10,No,,
+SK_116,56,Female,Outside Middle East,"Samsung Medical Center, Seoul",2015-05-30,2015-06-10,2015-05-27,2015-05-27,2015-06-10,No,,SK_14
+SK_117,25,Female,Outside Middle East,"Hallym University Dongtan Sacred Heart Hospital, Hwaseong, Gyeonggi",2015-06-08,2015-06-10,2015-05-27,2015-05-29,2015-06-10,No,,SK_15
+SK_118,67,Female,Outside Middle East,Pyeongtaek goodmorning hospital,2015-06-06,2015-06-10,2015-05-25,2015-05-27,2015-06-10,Yes,,SK_14
+SK_119,35,Male,Outside Middle East,Pyeongtaek fraternity hospital,,2015-06-10,2015-05-31,2015-05-31,2015-06-10,No,,
+SK_120,75,Male,Outside Middle East,"Samsung Medical Center, Seoul",2015-06-03,2015-06-10,2015-05-27,2015-05-29,2015-06-10,No,,SK_14
+SK_121,77,Male,Outside Middle East,Pyeongtaek goodmorning hospital,,2015-06-10,2015-05-25,2015-05-27,2015-06-10,No,,
+SK_122,55,Female,Outside Middle East,"Samsung Medical Center, Seoul",2015-06-02,2015-06-10,2015-05-27,2015-05-27,2015-06-10,No,,SK_14
+SK_123,65,Male,Outside Middle East,"Samsung Medical Center, Seoul",2015-06-07,2015-06-11,2015-05-27,2015-05-29,2015-06-11,Yes,,SK_14
+SK_124,36,Male,Outside Middle East,"Samsung Medical Center, Seoul",2015-06-08,2015-06-11,2015-05-28,2015-05-29,2015-06-11,No,,SK_14
+SK_125,56,Male,Outside Middle East,"Samsung Medical Center, Seoul",2015-06-10,2015-06-11,2015-05-27,2015-05-27,2015-06-11,No,,SK_14
+SK_126,70,Female,Outside Middle East,Pyeongtaek goodmorning hospital,2015-06-07,2015-06-11,2015-05-27,2015-05-27,2015-06-11,No,,SK_14
+SK_127,76,Female,Outside Middle East,"Konyang University Hospital, Daejeon",2015-06-06,2015-06-12,2015-05-28,2015-05-30,2015-06-12,No,,SK_16
+SK_128,87,Male,Outside Middle East,"Dae Cheong Hospital, Daejeon",2015-06-03,2015-06-12,2015-05-22,2015-05-28,2015-06-12,No,,SK_16
+SK_129,86,Male,Outside Middle East,"Dae Cheong Hospital, Daejeon",2015-06-10,2015-06-12,2015-05-22,2015-05-28,2015-06-12,No,,SK_16
+SK_130,65,Female,Outside Middle East,"Dae Cheong Hospital, Daejeon",2015-06-11,2015-06-12,2015-05-22,2015-05-28,2015-06-12,No,,SK_16
+SK_131,59,Male,Outside Middle East,"Samsung Medical Center, Seoul",2015-06-07,2015-06-12,2015-05-27,2015-05-27,2015-06-12,No,,SK_14
+SK_132,55,Male,Outside Middle East,"Samsung Medical Center, Seoul",2015-06-08,2015-06-12,2015-05-27,2015-05-28,2015-06-12,No,,SK_14
+SK_133,70,Male,Outside Middle East,"Samsung Medical Center, Seoul",2015-06-08,2015-06-12,2015-06-05,2015-06-06,2015-06-12,No,,SK_14
+SK_134,67,Female,Outside Middle East,"Samsung Medical Center, Seoul",2015-06-04,2015-06-12,2015-05-27,2015-05-28,2015-06-12,No,,SK_14
+SK_135,33,Male,Outside Middle East,"Samsung Medical Center, Seoul",2015-06-08,2015-06-12,2015-05-29,2015-05-29,2015-06-12,No,,SK_14
+SK_136,67,Male,Outside Middle East,"Samsung Medical Center, Seoul",2015-06-01,2015-06-12,2015-05-27,2015-05-27,2015-06-12,No,,SK_14
+SK_137,55,Male,Outside Middle East,"Samsung Medical Center, Seoul",2015-06-11,2015-06-12,2015-05-27,2015-05-29,2015-06-12,No,,SK_14
+SK_138,37,Male,Outside Middle East,"Samsung Medical Center, Seoul",2015-06-10,2015-06-12,2015-05-27,2015-05-27,2015-06-12,No,,SK_14
+SK_139,64,Female,Outside Middle East,"Samsung Medical Center, Seoul",2015-06-05,2015-06-13,2015-05-27,2015-05-29,2015-06-13,No,,SK_14
+SK_140,80,Female,Outside Middle East,"Samsung Medical Center, Seoul",2015-06-10,2015-06-13,2015-05-27,2015-05-28,2015-06-13,No,,SK_14
+SK_141,42,Male,Outside Middle East,"Samsung Medical Center, Seoul",2015-06-09,2015-06-13,2015-05-27,2015-05-27,2015-06-13,No,,
+SK_142,31,Male,Outside Middle East,"Samsung Medical Center, Seoul",2015-06-05,2015-06-13,2015-05-27,2015-05-29,2015-06-13,No,,SK_14
+SK_143,31,Male,Outside Middle East,"Dae Cheong Hospital, Daejeon",2015-06-02,2015-06-13,2015-05-25,2015-05-28,2015-06-13,No,,SK_16
+SK_144,71,Male,Outside Middle East,Hallym University Medical Center,,2015-06-13,2015-05-27,2015-05-29,2015-06-13,No,,
+SK_145,37,Male,Outside Middle East,"Samsung Medical Center, Seoul",2015-06-10,2015-06-13,2015-06-05,2015-06-06,2015-06-13,No,,SK_76
+SK_146,55,Male,Outside Middle East,"Samsung Medical Center, Seoul",2015-06-13,2015-06-14,2015-05-27,2015-05-27,2015-06-14,No,,SK_14
+SK_147,46,Female,Outside Middle East,"Samsung Medical Center, Seoul",2015-06-10,2015-06-14,2015-06-08,2015-06-08,2015-06-14,No,,SK_123
+SK_148,39,Female,Outside Middle East,"Konyang University Hospital, Daejeon",2015-06-05,2015-06-14,2015-06-03,2015-06-03,2015-06-14,No,,
+SK_149,84,Female,Outside Middle East,"Samsung Medical Center, Seoul",2015-06-04,2015-06-14,2015-05-22,2015-05-28,2015-06-14,No,,SK_16
+SK_150,44,Male,Outside Middle East,Konkuk University hospital,2015-06-11,2015-06-14,2015-06-06,2015-06-06,2015-06-14,No,,SK_76
+SK_151,38,Female,Outside Middle East,"Samsung Medical Center, Seoul",2015-06-05,2015-06-15,2015-05-27,2015-05-28,2015-06-15,No,,
+SK_152,66,Male,Outside Middle East,"Samsung Medical Center, Seoul",2015-06-06,2015-06-15,2015-05-27,2015-05-27,2015-06-15,No,,
+SK_153,61,Female,Outside Middle East,"Hallym University Dongtan Sacred Heart Hospital, Hwaseong, Gyeonggi",2015-06-15,2015-06-15,2015-06-05,2015-06-05,2015-06-15,No,,SK_118
+SK_154,52,Male,Outside Middle East,"Samsung Medical Center, Emergency room,Seoul",2015-06-13,2015-06-15,2015-05-27,2015-05-28,2015-06-15,No,,
+SK_155,42,Female,Outside Middle East,"Samsung Medical Center, Emergency room,Seoul",,2015-06-16,2015-05-26,2015-05-29,2015-06-16,No,,
+SK_156,66,Male,Outside Middle East,"Samsung Medical Center, Emergency room,Seoul",,2015-06-16,2015-05-27,2015-05-27,2015-06-16,No,,
+SK_157,60,Male,Outside Middle East,"Samsung Medical Center, Emergency room,Seoul",,2015-06-16,2015-05-27,2015-05-27,2015-06-16,No,,
+SK_158,50,Male,Outside Middle East,"Samsung Medical Center, Emergency room,Seoul",,2015-06-16,2015-05-27,2015-05-27,2015-06-16,No,,
+SK_159,49,Male,Outside Middle East,"Hallym University Dongtan Sacred Heart Hospital, Hwaseong, Gyeonggi",,2015-06-16,2015-05-27,2015-05-29,2015-06-16,No,,
+SK_160,31,Male,Outside Middle East,Gangdong Kyuang Hee University Hospital,,2015-06-16,2015-06-05,2015-06-05,2015-06-16,No,,
+SK_161,79,Female,Outside Middle East,Pyeongtaek goodmorning hospital,,2015-06-16,2015-05-27,2015-05-27,2015-06-16,No,,
+SK_162,33,Male,Outside Middle East,"Samsung Medical Center, Seoul",,2015-06-16,,,2015-06-16,No,,

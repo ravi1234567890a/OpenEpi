@@ -28,11 +28,12 @@ WEIGHTS = {"household": 0.3, "classroom": 0.2, "workplace": 0.2, "neighbourhood"
 
 
 @lru_cache(maxsize=512)
-def mixing(code: str, year: int, seed: int = 0, sample: int = 60_000) -> np.ndarray:
-    """Contacts per day between age bands in a country, from a sample population of that country.
+def mixing_parts(code: str, year: int, seed: int = 0, sample: int = 60_000):
+    """Contacts per day between age bands in a country, one matrix for each setting.
 
-    The same household, school and workplace rules as the person-by-person model, so the two
-    models describe the same society.
+    Returns the weighted matrices (household, classroom, workplace, neighbourhood) and the scale
+    that makes their sum average one contact. Keeping the settings apart lets a scenario close
+    schools or send people home from work without touching the rest.
     """
     pop = make_population(sample, code, year, seed=(zlib.crc32(f"{code}:{year}".encode()) + seed) % (2**31))
     # Each setting is scaled to the same average reach before the weights are applied, so a weight
@@ -42,8 +43,18 @@ def mixing(code: str, year: int, seed: int = 0, sample: int = 60_000) -> np.ndar
     for s in SETTINGS:
         m = transmission_matrix(pop, s, bands=BANDS)
         parts.append(WEIGHTS[s] * m / max(m.sum(axis=1).mean(), 1e-12))
-    total = sum(parts)
-    return total / max(total.sum(axis=1).mean(), 1e-12)
+    parts = np.stack(parts)
+    return parts, float(max(parts.sum(axis=0).sum(axis=1).mean(), 1e-12))
+
+
+def mixing(code: str, year: int, seed: int = 0, sample: int = 60_000) -> np.ndarray:
+    """Contacts per day between age bands in a country, from a sample population of that country.
+
+    The same household, school and workplace rules as the person-by-person model, so the two
+    models describe the same society.
+    """
+    parts, norm = mixing_parts(code, year, seed, sample)
+    return parts.sum(axis=0) / norm
 
 
 def mean_reach(m: np.ndarray, shares: np.ndarray, susceptibility=None) -> float:
@@ -160,6 +171,8 @@ def run_world(disease: dict, start: str = "2027-03-01", days: int = 540,
     if seed_country not in codes:
         raise ValueError(f"{seed_country} is not in this run.")
     year = start_date.year
+    # Seasonality follows the calendar: transmission peaks in mid-January wherever the run starts.
+    start_doy = start_date.timetuple().tm_yday - 1
     pops = np.array([[country(c)["ages_in"](year)[min(b, 20)] for b in range(BANDS)] for c in codes])
     pops = np.maximum(pops, 1.0)
     n = pops.sum(axis=1)
@@ -225,7 +238,7 @@ def run_world(disease: dict, start: str = "2027-03-01", days: int = 540,
         out["vaccinated"][day] = V.sum(axis=1) / n
         if day == days:
             break
-        season = 1.0 + seasonality * np.cos(2 * np.pi * (day - 15) / 365.25)
+        season = 1.0 + seasonality * np.cos(2 * np.pi * (day + start_doy - 15) / 365.25)
 
         on = (measure_until >= day).astype(float)
         after = np.where(ever_triggered & (measure_until < day), 1.0, 0.0)
