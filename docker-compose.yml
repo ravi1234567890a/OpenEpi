@@ -1,0 +1,15 @@
+# For use on your own machine. There are no user accounts, so do not put this on the open internet.
+services:
+  app:
+    build: .
+    ports: ["127.0.0.1:8000:8000"]
+    environment:
+      OPENEPI_DATABASE_URL: postgresql+psycopg://openepi:openepi@db/openepi
+    depends_on:
+      db: { condition: service_healthy }
+  db:
+    image: postgres:16
+    environment: { POSTGRES_USER: openepi, POSTGRES_PASSWORD: openepi, POSTGRES_DB: openepi }
+    volumes: ["db:/var/lib/postgresql/data"]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U openepi"], interval: 2s, retries: 30 }
+volumes: { db: {} }

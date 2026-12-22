@@ -1,0 +1,112 @@
+# OpenEpi
+
+An open-source platform for computational epidemiology. Simulate outbreaks, fit models to real data, and
+test how well they predict.
+
+![A globe showing reported COVID-19 cases by country](docs/images/world.jpg)
+
+## Try it
+
+**In your browser:** on GitHub choose Code, then Codespaces, then "Create codespace on main". It installs and
+opens by itself after a few minutes.
+
+**With Docker** (uses PostgreSQL):
+
+```bash
+docker compose up --build   # then open http://localhost:8000
+```
+
+**Without Docker** (Python 3.11+ and Node 22, uses SQLite):
+
+```bash
+pip install -e .
+(cd frontend && npm ci && npm run build)
+openepi serve               # then open http://localhost:8000
+```
+
+There are no user accounts, so do not put it on the open internet as it is.
+
+## What it does
+
+| Page | Purpose |
+| --- | --- |
+| World | Three years of reported COVID-19 cases on a globe |
+| Simulate | Eight models (SIR, SEIR, SEIRD, SEIAR, SIRS, SIS, births and deaths, two activity groups), with control measures and random runs |
+| Networks | Spread on random, small-world and hub-dominated contact networks, with targeted vaccination |
+| Data | Six historical outbreaks and 196 countries, plus checked CSV import |
+| Fit | Maximum likelihood with profile intervals, and Bayesian fits with convergence checks |
+| Transmission | Reproduction number over time |
+| Forecast | Forecasts from past dates, scored against what happened |
+| Experiments | Save, compare, re-run to check, and download a report |
+| Findings | The first study, below |
+
+![Fitting a model to the 1978 school influenza outbreak](docs/images/fit.jpg)
+
+Results are always labelled as simulated or based on real data.
+
+## First findings
+
+Full rules in [research/PROTOCOL.md](research/PROTOCOL.md), details in [research/README.md](research/README.md).
+Not peer reviewed.
+
+1. **SIR and SEIR did not reliably out-forecast simple guesses** for COVID-19 in 118 countries. They looked
+   slightly better than, or equal to, the standard baseline, but 34% and 39% worse than a fairer one that was
+   added as a check afterwards.
+2. **A small neural network beat both baselines** (44% and 20% less error), though its 95% ranges held only
+   88% of outcomes.
+3. **The model you choose changes the R0 you get.** For the 1978 school influenza outbreak, SIR gives 3.6 and
+   SEIR gives 6.5, and the data cannot tell which model is right.
+
+## How it is checked
+
+- The solver matches SciPy's, and each method converges at its theoretical rate.
+- R0, final size, steady states and extinction probability match exact results.
+- The 1995 Kikwit Ebola fit gives R0 = 1.83 (1.61 to 2.04). Chowell et al. (2004) reported 1.83 with the same
+  model type and periods. Published estimates using other models range from about 1.4 to 3.7.
+- In 200 simulated outbreaks, 95% intervals held the true value 91 to 94% of the time.
+
+```bash
+pip install -e ".[dev]" && pytest
+```
+
+## Use it from Python
+
+```python
+from openepi.data import get_dataset
+from openepi.models import get_model
+from openepi.stats import FitProblem, Free, fit
+
+flu = get_dataset("flu_school_1978")
+problem = FitProblem(get_model("sir"), flu.counts, flu.interval, flu.kind,
+                     [Free("beta", 0.05, 10), Free("infectious_period", 0.5, 20),
+                      Free("initial_infected", 0.05, 20)],
+                     {"population": flu.population})
+print(fit(problem).r0)  # 3.6
+```
+
+`openepi run experiment.json` runs a saved experiment file from the command line.
+
+## Code layout
+
+- `src/openepi/models`: models, solvers, random simulation, networks
+- `src/openepi/stats`: fitting, MCMC, scores, R over time
+- `src/openepi/data`: datasets, checks and cleaning
+- `src/openepi/forecast`: forecasting methods and evaluation
+- `src/openepi/experiments`, `api`: experiments, storage, reports, HTTP API (docs at `/docs`)
+- `frontend`: React and TypeScript interface
+- `research`: study protocol, code and results
+
+See [docs/METHODS.md](docs/METHODS.md) for the methods and their limits, and [CONTRIBUTING.md](CONTRIBUTING.md) to help.
+
+## Next steps
+
+Age structure, more realistic stage durations, hospital data, the revised-data problem in forecasting, and a
+manuscript.
+
+## Credits
+
+COVID-19 data: Johns Hopkins University CSSE (CC BY 4.0). Historical outbreaks: the `outbreaks` R package (MIT) and
+the papers cited with each dataset. Earth imagery: NASA, via `three-globe`
+([details](frontend/public/textures/SOURCES.md)). Code: MIT License.
+
+This is a research and teaching tool. Do not use it alone for medical or public health decisions.

@@ -1,0 +1,99 @@
+[
+ {
+  "key": "flu_school_1978",
+  "name": "Influenza in an English boarding school, 1978",
+  "disease": "Influenza",
+  "place": "England",
+  "kind": "prevalence",
+  "interval": 1,
+  "population": 763,
+  "citation": "Anonymous (1978). Influenza in a boarding school. BMJ 1:578.",
+  "notes": "Boys confined to bed each day, not new cases. The BMJ gives the numbers only as a figure, so published versions of the series differ by a few boys. Boys stopped mixing once in bed, so the fitted infectious period is time in the count.",
+  "source": {
+   "url": "https://raw.githubusercontent.com/reconverse/outbreaks/master/data/influenza_england_1978_school.RData",
+   "sha256": "395f577bb82f1d93e3a43cfbf6a23330316e80b26bba4b61e7f15fd1cca1f7b2",
+   "license": "MIT (reconverse/outbreaks R package)"
+  }
+ },
+ {
+  "key": "measles_hagelloch_1861",
+  "name": "Measles in Hagelloch, 1861",
+  "disease": "Measles",
+  "place": "Germany",
+  "kind": "incidence",
+  "interval": 1,
+  "population": 188,
+  "citation": "Pfeilsticker (1863); Oesterle (1992); Neal & Roberts (2004), Biostatistics 5:249.",
+  "notes": "Daily onset of first symptoms. Only children who caught measles are listed, so the population here is the 188 cases and the attack rate is 100% by construction.",
+  "source": {
+   "url": "https://raw.githubusercontent.com/reconverse/outbreaks/master/data/measles_hagelloch_1861.RData",
+   "sha256": "96bee14f621ce18c490e0c4c9f8b6c00c6f3e55c31105e3bcb868adddebaee04",
+   "license": "MIT (reconverse/outbreaks R package)"
+  }
+ },
+ {
+  "key": "ebola_kikwit_1995",
+  "name": "Ebola in Kikwit, 1995",
+  "disease": "Ebola",
+  "place": "DR Congo",
+  "kind": "incidence",
+  "interval": 7,
+  "population": 200000,
+  "control_date": "1995-05-09",
+  "citation": "Khan et al. (1999). J Infect Dis 179:S76-S86; control date as used by Chowell et al. (2004), J Theor Biol 229:119-126.",
+  "notes": "Weekly onsets from 1 March 1995, when daily reporting began. Barrier nursing and protective equipment were introduced around 9 May. The population is approximate.",
+  "source": {
+   "url": "https://raw.githubusercontent.com/reconverse/outbreaks/master/data/ebola_kikwit_1995.RData",
+   "sha256": "b440568471d9b31266645ba918b6d1f551c957bd603d9c93d236a6993f748b69",
+   "license": "MIT (reconverse/outbreaks R package)"
+  }
+ },
+ {
+  "key": "ebola_sierra_leone_2014",
+  "name": "Ebola in Sierra Leone, 2014-15",
+  "disease": "Ebola",
+  "place": "Sierra Leone",
+  "kind": "incidence",
+  "interval": 7,
+  "population": 7079000,
+  "citation": "Fang et al. (2016). PNAS 113:4488-4493.",
+  "notes": "Weekly onsets, confirmed and suspected cases together.",
+  "source": {
+   "url": "https://raw.githubusercontent.com/reconverse/outbreaks/master/data/ebola_sierraleone_2014.RData",
+   "sha256": "65e0f7073c8fe3b49ba7bf08a343af984f49ea1e4a7371ecc5a997e3b8a31f34",
+   "license": "MIT (reconverse/outbreaks R package)"
+  }
+ },
+ {
+  "key": "zika_yap_2007",
+  "name": "Zika on Yap, 2007",
+  "disease": "Zika",
+  "place": "Micronesia",
+  "kind": "incidence",
+  "interval": 7,
+  "population": 7391,
+  "citation": "Funk et al. (2016). PLoS Negl Trop Dis 10:e0005173.",
+  "notes": "Weekly confirmed and probable cases. Most Zika infections are mild and go unreported. Mosquitoes carry the virus, which these models only approximate.",
+  "source": {
+   "url": "https://raw.githubusercontent.com/reconverse/outbreaks/master/data/zika_yap_2007.RData",
+   "sha256": "5c3e42b14405f72f5b82eec63f382fa805ad4bc7cb1dfb08b0248fff91be4f21",
+   "license": "MIT (reconverse/outbreaks R package)"
+  }
+ },
+ {
+  "key": "sars_canada_2003",
+  "name": "SARS in Canada, 2003",
+  "disease": "SARS",
+  "place": "Canada",
+  "kind": "incidence",
+  "interval": 1,
+  "population": 5000000,
+  "citation": "De Vries et al. (2006), from Health Canada data.",
+  "notes": "Daily cases from all settings. Spread was mostly inside hospitals and came in two waves, so a single-epidemic model should fit badly. The population is the approximate size of Greater Toronto.",
+  "source": {
+   "url": "https://raw.githubusercontent.com/reconverse/outbreaks/master/data/sars_canada_2003.RData",
+   "sha256": "ce066aaa024b58a61391094a458eb33911270203da342daccbd0ee485b2ce74b",
+   "license": "MIT (reconverse/outbreaks R package)"
+  }
+ }
+]

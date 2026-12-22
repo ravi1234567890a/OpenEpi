@@ -1,0 +1,91 @@
+:root {
+  --page: #eef3f4; --surface: #fff; --ink: #122b33; --soft: #4f676e; --line: #cbd8db;
+  --accent: #0a6375; --on-accent: #fff; --warn: #8a4b00; --warn-bg: #fff1dc; --bad: #a5221f; --real: #0a6375; --sim: #6a4ce2;
+  font: 400 1rem/1.5 'Schibsted Grotesk Variable', sans-serif; color: var(--ink); background: var(--page);
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --page: #0c1a1f; --surface: #13252b; --ink: #e6eff1; --soft: #a0b4ba; --line: #2c434b;
+    --accent: #63c3d6; --on-accent: #06212a; --warn: #f3bd74; --warn-bg: #33260f; --bad: #ff9b94; --real: #63c3d6; --sim: #b3a5fa; }
+}
+* { box-sizing: border-box }
+body { margin: 0; }
+h1, h2, h3, p, figure, dl, dd, ol, ul { margin: 0 }
+h1 { font-size: 2rem; line-height: 1.12; font-weight: 750; letter-spacing: -.02em; text-wrap: balance }
+h2 { font-size: 1.35rem; line-height: 1.2; font-weight: 700 }
+h3 { font-size: 1.05rem; line-height: 1.3; font-weight: 700 }
+a { color: var(--accent); text-underline-offset: .18em }
+p { max-width: 70ch }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px }
+main:focus { outline: none }
+.skip { position: absolute; left: -999px; z-index: 9; background: var(--surface); padding: .5rem 1rem } .skip:focus { left: 1rem; top: 1rem }
+
+nav { display: flex; gap: .15rem; padding: 0 1.25rem; background: var(--surface); border-bottom: 1px solid var(--line); overflow-x: auto }
+nav a { color: var(--soft); text-decoration: none; padding: .8rem .7rem .65rem; border-bottom: 3px solid transparent; white-space: nowrap; font-weight: 550 }
+nav a:hover { color: var(--ink) } nav a[aria-current] { color: var(--ink); border-color: var(--accent) }
+nav a:focus-visible { outline-offset: -3px }
+main { padding: 1.75rem 1.5rem 5rem; max-width: 92rem; margin: auto }
+main.full { padding: 0; max-width: none }
+.head { margin-bottom: 1.5rem; display: grid; gap: .4rem } .head p { color: var(--soft) }
+
+.bench { display: grid; grid-template-columns: 19rem minmax(0, 1fr); gap: 2.5rem; align-items: start }
+.controls { display: grid; gap: 1rem }
+.results { display: grid; gap: 1.75rem; min-width: 0 }
+.results[aria-busy=true] > * { opacity: .6 }
+.run { position: sticky; bottom: 0; padding: .75rem 0; background: var(--page); z-index: 1 } .run button { width: 100% }
+fieldset { border: 0; border-top: 1px solid var(--line); padding: .75rem 0 0; margin: 0; display: grid; gap: .75rem; min-width: 0 }
+legend { font-weight: 700; padding: 0 .6rem 0 0 }
+.field { display: grid; gap: .2rem; min-width: 0 } .field label { font-weight: 550; font-size: .925rem } .unit { color: var(--soft); font-weight: 400 }
+small, .note { font-size: .86rem; line-height: 1.4; color: var(--soft) } small.bad { color: var(--bad) }
+input:not([type=checkbox], [type=range]), select { font: inherit; color: inherit; background: var(--surface); border: 1px solid var(--soft); border-radius: 3px; padding: .42rem .5rem; width: 100%; min-width: 0 }
+input[aria-invalid=true] { border-color: var(--bad) }
+input[type=checkbox], input[type=range] { accent-color: var(--accent) }
+.check { display: flex; gap: .5rem; align-items: baseline } .check input { flex: none; width: 1rem; height: 1rem; transform: translateY(2px) }
+.row { display: flex; gap: .5rem; align-items: end; flex-wrap: wrap } .row .field { flex: 1 1 4.5rem }
+.quantity { display: grid; gap: .35rem } .quantity > .field, .quantity > .row { padding-left: 1.5rem } .quantity .field label { font-size: .84rem; font-weight: 400; color: var(--soft) }
+button, .button { font: inherit; font-weight: 600; color: var(--ink); background: var(--surface); border: 1px solid var(--soft); border-radius: 3px; padding: .42rem .85rem; cursor: pointer; text-decoration: none; display: inline-block }
+button:hover:not(:disabled), .button:hover { border-color: var(--accent); color: var(--accent) }
+button:disabled { opacity: .55; cursor: default }
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent) } button.primary:hover:not(:disabled) { color: var(--on-accent); filter: brightness(1.1) }
+button.quiet, button.link { background: none; border-color: transparent; color: var(--accent); padding: .2rem .4rem; font-size: .88rem } button.link { padding: 0; font-size: inherit; text-decoration: underline }
+.actions { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center }
+
+.origin { font-weight: 550; padding-left: .75rem; border-left: 4px solid } .origin.real { border-color: var(--real) } .origin.sim { border-color: var(--sim) }
+.facts { display: flex; flex-wrap: wrap; gap: 1rem 2.25rem } .facts dt { color: var(--soft); font-size: .88rem } .facts dd { font-size: 1.25rem; font-weight: 700; line-height: 1.25 }
+.range { font-size: .9rem; font-weight: 400; color: var(--soft) }
+.warn { background: var(--warn-bg); padding: .6rem .8rem } .warn strong { color: var(--warn) }
+.problem { color: var(--bad); font-weight: 550 }
+.issues { padding-left: 1.2rem }
+.plot { background: var(--surface); padding: 1rem; min-width: 0; display: grid; gap: .4rem; align-content: start }
+.plot figcaption { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline } .tools { display: flex; flex: none }
+.graph { width: 100%; max-height: 32rem }
+.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(24rem, 100%), 1fr)); gap: 1.25rem }
+.scroll { overflow: auto; max-height: 32rem; max-width: 100% }
+table { border-collapse: collapse; font-size: .93rem}
+th, td { text-align: left; padding: .4rem 1.1rem .4rem 0; border-bottom: 1px solid var(--line); vertical-align: top } thead th { color: var(--soft); font-weight: 550; vertical-align: bottom } tbody th { font-weight: 600 }
+.setting td { font-size: .86rem; overflow-wrap: anywhere }
+.save { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; border-top: 1px solid var(--line); padding-top: 1.25rem } .save label { font-weight: 700 } .save input { width: 16rem !important }
+.import { border-top: 1px solid var(--line); padding-top: 1.25rem; display: grid; gap: .9rem }
+pre { overflow: auto; background: var(--surface); padding: 1rem; font-size: .85rem }
+summary { cursor: pointer; font-weight: 550; color: var(--accent) } details ul { padding: .5rem 0 0 1.2rem; font-size: .9rem }
+.empty { color: var(--soft) }
+
+.world { display: grid; grid-template-columns: minmax(0, 1fr) 24rem; height: calc(100dvh - 3.1rem); min-height: 34rem }
+.globe { position: relative; background: #02060a; color: #fff; overflow: hidden } .globe-canvas { position: absolute; inset: 0 }
+.globe .title { position: absolute; top: 1.75rem; left: 2rem; max-width: 21rem; pointer-events: none; text-shadow: 0 1px 10px #000 } .globe .title h1 { font-size: 3.1rem; font-weight: 800; letter-spacing: -.035em } .globe .title p { margin-top: .5rem }
+.time { position: absolute; inset: auto 0 0; display: grid; grid-template-columns: auto 1fr 13.5rem; gap: 1rem; align-items: center; padding: 1rem 2rem; background: rgba(2, 10, 14, .78) }
+.time button { background: #fff; color: #122b33; border-color: #fff; min-width: 5rem } .time button:hover:not(:disabled) { color: #0a6375 } .time input { width: 100%; accent-color: #ff9a4d }
+.on-dark { position: absolute; inset: 45% 2rem auto; margin: auto; text-align: center }
+.tip { background: #02060a; color: #fff; padding: .25rem .5rem; font: 550 .9rem 'Schibsted Grotesk Variable', sans-serif }
+.world aside { overflow-y: auto; padding: 1.25rem; display: grid; gap: 1rem; align-content: start; background: var(--page) } .world .plot { padding: .75rem } .world ol { padding-left: 1.4rem }
+
+.study { display: grid; gap: 1.25rem } .study > section { display: grid; gap: 1rem; border-top: 1px solid var(--line); padding-top: 1.5rem; margin-top: 1rem }
+.lead { font-size: 1.25rem; line-height: 1.45; max-width: 60ch }
+
+@media (max-width: 860px) {
+  .bench, .world { grid-template-columns: minmax(0, 1fr) } .world { height: auto } .globe { height: 78dvh; min-height: 28rem }
+  .globe .title { left: 1.25rem; top: 1.25rem } .globe .title h1 { font-size: 2.3rem }
+  .time { grid-template-columns: auto 1fr; padding: .8rem 1.25rem } .time output { grid-column: 1 / -1 } .run { position: static }
+  main { padding: 1.25rem 1rem 4rem } main.full { padding: 0 } nav { padding: 0 .5rem }
+}
+.results > section, main > section { display: grid; gap: .75rem } main > section { margin-top: 2rem }

@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "openepi"
+version = "0.1.0"
+description = "Computational epidemiology research platform: simulate outbreaks, fit models to real data, and test how well they predict."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+  "numpy>=1.26", "scipy>=1.15", "pandas>=2.1",
+  "fastapi>=0.110", "uvicorn>=0.27", "pydantic>=2.6", "sqlalchemy>=2.0",
+  "python-multipart>=0.0.9",
+]
+
+[project.optional-dependencies]
+ml = ["torch>=2.2"]
+postgres = ["psycopg[binary]>=3.1"]
+dev = ["pytest>=8", "httpx>=0.27", "ruff>=0.4", "matplotlib>=3.8", "pyreadr>=0.5"]
+
+[project.scripts]
+openepi = "openepi.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+openepi = ["data/files/*.csv", "data/files/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: takes more than a few seconds"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B"]
+ignore = ["E501", "E741", "B007", "B008", "B023", "B905"]

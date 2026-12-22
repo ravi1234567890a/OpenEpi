@@ -1,0 +1,9 @@
+{
+  "name": "OpenEpi",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "features": { "ghcr.io/devcontainers/features/node:1": { "version": "22" } },
+  "postCreateCommand": "pip install -e '.[dev]' && cd frontend && npm ci && npm run build",
+  "postAttachCommand": "openepi serve",
+  "forwardPorts": [8000],
+  "portsAttributes": { "8000": { "label": "OpenEpi", "onAutoForward": "openBrowser" } }
+}

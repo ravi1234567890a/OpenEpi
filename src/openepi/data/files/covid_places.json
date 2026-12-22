@@ -1,0 +1,1187 @@
+{
+ "places": {
+  "Afghanistan": {
+   "iso3": "AFG",
+   "lat": 33.939,
+   "lon": 67.71,
+   "population": 38928341
+  },
+  "Albania": {
+   "iso3": "ALB",
+   "lat": 41.153,
+   "lon": 20.168,
+   "population": 2877800
+  },
+  "Algeria": {
+   "iso3": "DZA",
+   "lat": 28.034,
+   "lon": 1.66,
+   "population": 43851043
+  },
+  "Andorra": {
+   "iso3": "AND",
+   "lat": 42.506,
+   "lon": 1.522,
+   "population": 77265
+  },
+  "Angola": {
+   "iso3": "AGO",
+   "lat": -11.203,
+   "lon": 17.874,
+   "population": 32866268
+  },
+  "Antigua and Barbuda": {
+   "iso3": "ATG",
+   "lat": 17.061,
+   "lon": -61.796,
+   "population": 97928
+  },
+  "Argentina": {
+   "iso3": "ARG",
+   "lat": -38.416,
+   "lon": -63.617,
+   "population": 45195777
+  },
+  "Armenia": {
+   "iso3": "ARM",
+   "lat": 40.069,
+   "lon": 45.038,
+   "population": 2963234
+  },
+  "Australia": {
+   "iso3": "AUS",
+   "lat": -25.0,
+   "lon": 133.0,
+   "population": 25459700
+  },
+  "Austria": {
+   "iso3": "AUT",
+   "lat": 47.516,
+   "lon": 14.55,
+   "population": 9006400
+  },
+  "Azerbaijan": {
+   "iso3": "AZE",
+   "lat": 40.143,
+   "lon": 47.577,
+   "population": 10139175
+  },
+  "Bahamas": {
+   "iso3": "BHS",
+   "lat": 25.026,
+   "lon": -78.036,
+   "population": 393248
+  },
+  "Bahrain": {
+   "iso3": "BHR",
+   "lat": 26.027,
+   "lon": 50.55,
+   "population": 1701583
+  },
+  "Bangladesh": {
+   "iso3": "BGD",
+   "lat": 23.685,
+   "lon": 90.356,
+   "population": 164689383
+  },
+  "Barbados": {
+   "iso3": "BRB",
+   "lat": 13.194,
+   "lon": -59.543,
+   "population": 287371
+  },
+  "Belarus": {
+   "iso3": "BLR",
+   "lat": 53.71,
+   "lon": 27.953,
+   "population": 9449321
+  },
+  "Belgium": {
+   "iso3": "BEL",
+   "lat": 50.833,
+   "lon": 4.47,
+   "population": 11492641
+  },
+  "Belize": {
+   "iso3": "BLZ",
+   "lat": 17.19,
+   "lon": -88.498,
+   "population": 397621
+  },
+  "Benin": {
+   "iso3": "BEN",
+   "lat": 9.308,
+   "lon": 2.316,
+   "population": 12123198
+  },
+  "Bhutan": {
+   "iso3": "BTN",
+   "lat": 27.514,
+   "lon": 90.434,
+   "population": 771612
+  },
+  "Bolivia": {
+   "iso3": "BOL",
+   "lat": -16.29,
+   "lon": -63.589,
+   "population": 11673029
+  },
+  "Bosnia and Herzegovina": {
+   "iso3": "BIH",
+   "lat": 43.916,
+   "lon": 17.679,
+   "population": 3280815
+  },
+  "Botswana": {
+   "iso3": "BWA",
+   "lat": -22.328,
+   "lon": 24.685,
+   "population": 2351625
+  },
+  "Brazil": {
+   "iso3": "BRA",
+   "lat": -14.235,
+   "lon": -51.925,
+   "population": 212559409
+  },
+  "Brunei": {
+   "iso3": "BRN",
+   "lat": 4.535,
+   "lon": 114.728,
+   "population": 437483
+  },
+  "Bulgaria": {
+   "iso3": "BGR",
+   "lat": 42.734,
+   "lon": 25.486,
+   "population": 6948445
+  },
+  "Burkina Faso": {
+   "iso3": "BFA",
+   "lat": 12.238,
+   "lon": -1.562,
+   "population": 20903278
+  },
+  "Burma": {
+   "iso3": "MMR",
+   "lat": 21.916,
+   "lon": 95.956,
+   "population": 54409794
+  },
+  "Burundi": {
+   "iso3": "BDI",
+   "lat": -3.373,
+   "lon": 29.919,
+   "population": 11890781
+  },
+  "Cabo Verde": {
+   "iso3": "CPV",
+   "lat": 16.539,
+   "lon": -23.042,
+   "population": 555988
+  },
+  "Cambodia": {
+   "iso3": "KHM",
+   "lat": 11.55,
+   "lon": 104.917,
+   "population": 16718971
+  },
+  "Cameroon": {
+   "iso3": "CMR",
+   "lat": 3.848,
+   "lon": 11.502,
+   "population": 26545864
+  },
+  "Canada": {
+   "iso3": "CAN",
+   "lat": 60.0,
+   "lon": -95.0,
+   "population": 38246108
+  },
+  "Central African Republic": {
+   "iso3": "CAF",
+   "lat": 6.611,
+   "lon": 20.939,
+   "population": 4829764
+  },
+  "Chad": {
+   "iso3": "TCD",
+   "lat": 15.454,
+   "lon": 18.732,
+   "population": 16425859
+  },
+  "Chile": {
+   "iso3": "CHL",
+   "lat": -35.675,
+   "lon": -71.543,
+   "population": 19116209
+  },
+  "China": {
+   "iso3": "CHN",
+   "lat": 35.862,
+   "lon": 104.195,
+   "population": 1411778724
+  },
+  "Colombia": {
+   "iso3": "COL",
+   "lat": 4.571,
+   "lon": -74.297,
+   "population": 50882884
+  },
+  "Comoros": {
+   "iso3": "COM",
+   "lat": -11.646,
+   "lon": 43.333,
+   "population": 869595
+  },
+  "Congo (Brazzaville)": {
+   "iso3": "COG",
+   "lat": -0.228,
+   "lon": 15.828,
+   "population": 5518092
+  },
+  "Congo (Kinshasa)": {
+   "iso3": "COD",
+   "lat": -4.038,
+   "lon": 21.759,
+   "population": 89561404
+  },
+  "Costa Rica": {
+   "iso3": "CRI",
+   "lat": 9.749,
+   "lon": -83.753,
+   "population": 5094114
+  },
+  "Cote d'Ivoire": {
+   "iso3": "CIV",
+   "lat": 7.54,
+   "lon": -5.547,
+   "population": 26378275
+  },
+  "Croatia": {
+   "iso3": "HRV",
+   "lat": 45.1,
+   "lon": 15.2,
+   "population": 4105268
+  },
+  "Cuba": {
+   "iso3": "CUB",
+   "lat": 21.522,
+   "lon": -77.781,
+   "population": 11326616
+  },
+  "Cyprus": {
+   "iso3": "CYP",
+   "lat": 35.126,
+   "lon": 33.43,
+   "population": 1207361
+  },
+  "Czechia": {
+   "iso3": "CZE",
+   "lat": 49.818,
+   "lon": 15.473,
+   "population": 10708982
+  },
+  "Denmark": {
+   "iso3": "DNK",
+   "lat": 56.264,
+   "lon": 9.502,
+   "population": 5837213
+  },
+  "Djibouti": {
+   "iso3": "DJI",
+   "lat": 11.825,
+   "lon": 42.59,
+   "population": 988002
+  },
+  "Dominica": {
+   "iso3": "DMA",
+   "lat": 15.415,
+   "lon": -61.371,
+   "population": 71991
+  },
+  "Dominican Republic": {
+   "iso3": "DOM",
+   "lat": 18.736,
+   "lon": -70.163,
+   "population": 10847904
+  },
+  "Ecuador": {
+   "iso3": "ECU",
+   "lat": -1.831,
+   "lon": -78.183,
+   "population": 17643060
+  },
+  "Egypt": {
+   "iso3": "EGY",
+   "lat": 26.821,
+   "lon": 30.802,
+   "population": 102334403
+  },
+  "El Salvador": {
+   "iso3": "SLV",
+   "lat": 13.794,
+   "lon": -88.897,
+   "population": 6486201
+  },
+  "Equatorial Guinea": {
+   "iso3": "GNQ",
+   "lat": 1.651,
+   "lon": 10.268,
+   "population": 1402985
+  },
+  "Eritrea": {
+   "iso3": "ERI",
+   "lat": 15.179,
+   "lon": 39.782,
+   "population": 3546427
+  },
+  "Estonia": {
+   "iso3": "EST",
+   "lat": 58.595,
+   "lon": 25.014,
+   "population": 1326539
+  },
+  "Eswatini": {
+   "iso3": "SWZ",
+   "lat": -26.523,
+   "lon": 31.466,
+   "population": 1160164
+  },
+  "Ethiopia": {
+   "iso3": "ETH",
+   "lat": 9.145,
+   "lon": 40.49,
+   "population": 114963583
+  },
+  "Fiji": {
+   "iso3": "FJI",
+   "lat": -17.713,
+   "lon": 178.065,
+   "population": 896444
+  },
+  "Finland": {
+   "iso3": "FIN",
+   "lat": 61.924,
+   "lon": 25.748,
+   "population": 5540718
+  },
+  "France": {
+   "iso3": "FRA",
+   "lat": 46.228,
+   "lon": 2.214,
+   "population": 65249843
+  },
+  "Gabon": {
+   "iso3": "GAB",
+   "lat": -0.804,
+   "lon": 11.609,
+   "population": 2225728
+  },
+  "Gambia": {
+   "iso3": "GMB",
+   "lat": 13.443,
+   "lon": -15.31,
+   "population": 2416664
+  },
+  "Georgia": {
+   "iso3": "GEO",
+   "lat": 42.315,
+   "lon": 43.357,
+   "population": 3989175
+  },
+  "Germany": {
+   "iso3": "DEU",
+   "lat": 51.166,
+   "lon": 10.452,
+   "population": 83155031
+  },
+  "Ghana": {
+   "iso3": "GHA",
+   "lat": 7.947,
+   "lon": -1.023,
+   "population": 31072945
+  },
+  "Greece": {
+   "iso3": "GRC",
+   "lat": 39.074,
+   "lon": 21.824,
+   "population": 10423056
+  },
+  "Grenada": {
+   "iso3": "GRD",
+   "lat": 12.117,
+   "lon": -61.679,
+   "population": 112519
+  },
+  "Guatemala": {
+   "iso3": "GTM",
+   "lat": 15.784,
+   "lon": -90.231,
+   "population": 17915567
+  },
+  "Guinea": {
+   "iso3": "GIN",
+   "lat": 9.946,
+   "lon": -9.697,
+   "population": 13132792
+  },
+  "Guinea-Bissau": {
+   "iso3": "GNB",
+   "lat": 11.804,
+   "lon": -15.18,
+   "population": 1967998
+  },
+  "Guyana": {
+   "iso3": "GUY",
+   "lat": 4.86,
+   "lon": -58.93,
+   "population": 786559
+  },
+  "Haiti": {
+   "iso3": "HTI",
+   "lat": 18.971,
+   "lon": -72.285,
+   "population": 11402533
+  },
+  "Holy See": {
+   "iso3": "VAT",
+   "lat": 41.903,
+   "lon": 12.453,
+   "population": 809
+  },
+  "Honduras": {
+   "iso3": "HND",
+   "lat": 15.2,
+   "lon": -86.242,
+   "population": 9904608
+  },
+  "Hungary": {
+   "iso3": "HUN",
+   "lat": 47.163,
+   "lon": 19.503,
+   "population": 9660350
+  },
+  "Iceland": {
+   "iso3": "ISL",
+   "lat": 64.963,
+   "lon": -19.021,
+   "population": 341250
+  },
+  "India": {
+   "iso3": "IND",
+   "lat": 20.594,
+   "lon": 78.963,
+   "population": 1380004385
+  },
+  "Indonesia": {
+   "iso3": "IDN",
+   "lat": -0.789,
+   "lon": 113.921,
+   "population": 273523621
+  },
+  "Iran": {
+   "iso3": "IRN",
+   "lat": 32.428,
+   "lon": 53.688,
+   "population": 83992953
+  },
+  "Iraq": {
+   "iso3": "IRQ",
+   "lat": 33.223,
+   "lon": 43.679,
+   "population": 40222503
+  },
+  "Ireland": {
+   "iso3": "IRL",
+   "lat": 53.142,
+   "lon": -7.692,
+   "population": 4937796
+  },
+  "Israel": {
+   "iso3": "ISR",
+   "lat": 31.046,
+   "lon": 34.852,
+   "population": 8655541
+  },
+  "Italy": {
+   "iso3": "ITA",
+   "lat": 41.872,
+   "lon": 12.567,
+   "population": 60461828
+  },
+  "Jamaica": {
+   "iso3": "JAM",
+   "lat": 18.11,
+   "lon": -77.297,
+   "population": 2961161
+  },
+  "Japan": {
+   "iso3": "JPN",
+   "lat": 36.205,
+   "lon": 138.253,
+   "population": 126476458
+  },
+  "Jordan": {
+   "iso3": "JOR",
+   "lat": 31.24,
+   "lon": 36.51,
+   "population": 10203140
+  },
+  "Kazakhstan": {
+   "iso3": "KAZ",
+   "lat": 48.02,
+   "lon": 66.924,
+   "population": 18776707
+  },
+  "Kenya": {
+   "iso3": "KEN",
+   "lat": -0.024,
+   "lon": 37.906,
+   "population": 53771300
+  },
+  "Kiribati": {
+   "iso3": "KIR",
+   "lat": -3.37,
+   "lon": -168.734,
+   "population": 117606
+  },
+  "Korea, North": {
+   "iso3": "PRK",
+   "lat": 40.34,
+   "lon": 127.51,
+   "population": 25778815
+  },
+  "Korea, South": {
+   "iso3": "KOR",
+   "lat": 35.908,
+   "lon": 127.767,
+   "population": 51269183
+  },
+  "Kosovo": {
+   "iso3": "XKS",
+   "lat": 42.603,
+   "lon": 20.903,
+   "population": 1810366
+  },
+  "Kuwait": {
+   "iso3": "KWT",
+   "lat": 29.312,
+   "lon": 47.482,
+   "population": 4270563
+  },
+  "Kyrgyzstan": {
+   "iso3": "KGZ",
+   "lat": 41.204,
+   "lon": 74.766,
+   "population": 6524191
+  },
+  "Laos": {
+   "iso3": "LAO",
+   "lat": 19.856,
+   "lon": 102.495,
+   "population": 7275556
+  },
+  "Latvia": {
+   "iso3": "LVA",
+   "lat": 56.88,
+   "lon": 24.603,
+   "population": 1886202
+  },
+  "Lebanon": {
+   "iso3": "LBN",
+   "lat": 33.855,
+   "lon": 35.862,
+   "population": 6825442
+  },
+  "Lesotho": {
+   "iso3": "LSO",
+   "lat": -29.61,
+   "lon": 28.234,
+   "population": 2142252
+  },
+  "Liberia": {
+   "iso3": "LBR",
+   "lat": 6.428,
+   "lon": -9.429,
+   "population": 5057677
+  },
+  "Libya": {
+   "iso3": "LBY",
+   "lat": 26.335,
+   "lon": 17.228,
+   "population": 6871287
+  },
+  "Liechtenstein": {
+   "iso3": "LIE",
+   "lat": 47.14,
+   "lon": 9.55,
+   "population": 38137
+  },
+  "Lithuania": {
+   "iso3": "LTU",
+   "lat": 55.169,
+   "lon": 23.881,
+   "population": 2722291
+  },
+  "Luxembourg": {
+   "iso3": "LUX",
+   "lat": 49.815,
+   "lon": 6.13,
+   "population": 625976
+  },
+  "Madagascar": {
+   "iso3": "MDG",
+   "lat": -18.767,
+   "lon": 46.869,
+   "population": 27691019
+  },
+  "Malawi": {
+   "iso3": "MWI",
+   "lat": -13.254,
+   "lon": 34.301,
+   "population": 19129955
+  },
+  "Malaysia": {
+   "iso3": "MYS",
+   "lat": 4.21,
+   "lon": 101.976,
+   "population": 32365998
+  },
+  "Maldives": {
+   "iso3": "MDV",
+   "lat": 3.203,
+   "lon": 73.221,
+   "population": 540542
+  },
+  "Mali": {
+   "iso3": "MLI",
+   "lat": 17.571,
+   "lon": -3.996,
+   "population": 20250834
+  },
+  "Malta": {
+   "iso3": "MLT",
+   "lat": 35.938,
+   "lon": 14.375,
+   "population": 441539
+  },
+  "Marshall Islands": {
+   "iso3": "MHL",
+   "lat": 7.131,
+   "lon": 171.185,
+   "population": 58413
+  },
+  "Mauritania": {
+   "iso3": "MRT",
+   "lat": 21.008,
+   "lon": -10.941,
+   "population": 4649660
+  },
+  "Mauritius": {
+   "iso3": "MUS",
+   "lat": -20.348,
+   "lon": 57.552,
+   "population": 1271767
+  },
+  "Mexico": {
+   "iso3": "MEX",
+   "lat": 23.634,
+   "lon": -102.553,
+   "population": 127792286
+  },
+  "Micronesia": {
+   "iso3": "FSM",
+   "lat": 7.426,
+   "lon": 150.551,
+   "population": 113815
+  },
+  "Moldova": {
+   "iso3": "MDA",
+   "lat": 47.412,
+   "lon": 28.37,
+   "population": 4027690
+  },
+  "Monaco": {
+   "iso3": "MCO",
+   "lat": 43.733,
+   "lon": 7.417,
+   "population": 39244
+  },
+  "Mongolia": {
+   "iso3": "MNG",
+   "lat": 46.862,
+   "lon": 103.847,
+   "population": 3278292
+  },
+  "Montenegro": {
+   "iso3": "MNE",
+   "lat": 42.709,
+   "lon": 19.374,
+   "population": 628062
+  },
+  "Morocco": {
+   "iso3": "MAR",
+   "lat": 31.792,
+   "lon": -7.093,
+   "population": 36910558
+  },
+  "Mozambique": {
+   "iso3": "MOZ",
+   "lat": -18.666,
+   "lon": 35.53,
+   "population": 31255435
+  },
+  "Namibia": {
+   "iso3": "NAM",
+   "lat": -22.958,
+   "lon": 18.49,
+   "population": 2540916
+  },
+  "Nauru": {
+   "iso3": "NRU",
+   "lat": -0.523,
+   "lon": 166.931,
+   "population": 10834
+  },
+  "Nepal": {
+   "iso3": "NPL",
+   "lat": 28.167,
+   "lon": 84.25,
+   "population": 29136808
+  },
+  "Netherlands": {
+   "iso3": "NLD",
+   "lat": 52.133,
+   "lon": 5.291,
+   "population": 17134873
+  },
+  "New Zealand": {
+   "iso3": "NZL",
+   "lat": -40.901,
+   "lon": 174.886,
+   "population": 4822233
+  },
+  "Nicaragua": {
+   "iso3": "NIC",
+   "lat": 12.865,
+   "lon": -85.207,
+   "population": 6624554
+  },
+  "Niger": {
+   "iso3": "NER",
+   "lat": 17.608,
+   "lon": 8.082,
+   "population": 24206636
+  },
+  "Nigeria": {
+   "iso3": "NGA",
+   "lat": 9.082,
+   "lon": 8.675,
+   "population": 206139587
+  },
+  "North Macedonia": {
+   "iso3": "MKD",
+   "lat": 41.609,
+   "lon": 21.745,
+   "population": 2083380
+  },
+  "Norway": {
+   "iso3": "NOR",
+   "lat": 60.472,
+   "lon": 8.469,
+   "population": 5421242
+  },
+  "Oman": {
+   "iso3": "OMN",
+   "lat": 21.513,
+   "lon": 55.923,
+   "population": 5106622
+  },
+  "Pakistan": {
+   "iso3": "PAK",
+   "lat": 30.375,
+   "lon": 69.345,
+   "population": 220892331
+  },
+  "Palau": {
+   "iso3": "PLW",
+   "lat": 7.515,
+   "lon": 134.583,
+   "population": 18008
+  },
+  "Panama": {
+   "iso3": "PAN",
+   "lat": 8.538,
+   "lon": -80.782,
+   "population": 4314768
+  },
+  "Papua New Guinea": {
+   "iso3": "PNG",
+   "lat": -6.315,
+   "lon": 143.956,
+   "population": 8947027
+  },
+  "Paraguay": {
+   "iso3": "PRY",
+   "lat": -23.442,
+   "lon": -58.444,
+   "population": 7132530
+  },
+  "Peru": {
+   "iso3": "PER",
+   "lat": -9.19,
+   "lon": -75.015,
+   "population": 32971846
+  },
+  "Philippines": {
+   "iso3": "PHL",
+   "lat": 12.88,
+   "lon": 121.774,
+   "population": 109581085
+  },
+  "Poland": {
+   "iso3": "POL",
+   "lat": 51.919,
+   "lon": 19.145,
+   "population": 37846605
+  },
+  "Portugal": {
+   "iso3": "PRT",
+   "lat": 39.4,
+   "lon": -8.225,
+   "population": 10196707
+  },
+  "Qatar": {
+   "iso3": "QAT",
+   "lat": 25.355,
+   "lon": 51.184,
+   "population": 2881060
+  },
+  "Romania": {
+   "iso3": "ROU",
+   "lat": 45.943,
+   "lon": 24.967,
+   "population": 19237682
+  },
+  "Russia": {
+   "iso3": "RUS",
+   "lat": 61.524,
+   "lon": 105.319,
+   "population": 145934460
+  },
+  "Rwanda": {
+   "iso3": "RWA",
+   "lat": -1.94,
+   "lon": 29.874,
+   "population": 12952209
+  },
+  "Saint Kitts and Nevis": {
+   "iso3": "KNA",
+   "lat": 17.358,
+   "lon": -62.783,
+   "population": 53192
+  },
+  "Saint Lucia": {
+   "iso3": "LCA",
+   "lat": 13.909,
+   "lon": -60.979,
+   "population": 183629
+  },
+  "Saint Vincent and the Grenadines": {
+   "iso3": "VCT",
+   "lat": 12.984,
+   "lon": -61.287,
+   "population": 110947
+  },
+  "Samoa": {
+   "iso3": "WSM",
+   "lat": -13.759,
+   "lon": -172.105,
+   "population": 196130
+  },
+  "San Marino": {
+   "iso3": "SMR",
+   "lat": 43.942,
+   "lon": 12.458,
+   "population": 33938
+  },
+  "Sao Tome and Principe": {
+   "iso3": "STP",
+   "lat": 0.186,
+   "lon": 6.613,
+   "population": 219161
+  },
+  "Saudi Arabia": {
+   "iso3": "SAU",
+   "lat": 23.886,
+   "lon": 45.079,
+   "population": 34813867
+  },
+  "Senegal": {
+   "iso3": "SEN",
+   "lat": 14.497,
+   "lon": -14.452,
+   "population": 16743930
+  },
+  "Serbia": {
+   "iso3": "SRB",
+   "lat": 44.017,
+   "lon": 21.006,
+   "population": 8737370
+  },
+  "Seychelles": {
+   "iso3": "SYC",
+   "lat": -4.68,
+   "lon": 55.492,
+   "population": 98340
+  },
+  "Sierra Leone": {
+   "iso3": "SLE",
+   "lat": 8.461,
+   "lon": -11.78,
+   "population": 7976985
+  },
+  "Singapore": {
+   "iso3": "SGP",
+   "lat": 1.283,
+   "lon": 103.833,
+   "population": 5850343
+  },
+  "Slovakia": {
+   "iso3": "SVK",
+   "lat": 48.669,
+   "lon": 19.699,
+   "population": 5434712
+  },
+  "Slovenia": {
+   "iso3": "SVN",
+   "lat": 46.151,
+   "lon": 14.995,
+   "population": 2078932
+  },
+  "Solomon Islands": {
+   "iso3": "SLB",
+   "lat": -9.646,
+   "lon": 160.156,
+   "population": 652858
+  },
+  "Somalia": {
+   "iso3": "SOM",
+   "lat": 5.152,
+   "lon": 46.2,
+   "population": 15893219
+  },
+  "South Africa": {
+   "iso3": "ZAF",
+   "lat": -30.559,
+   "lon": 22.938,
+   "population": 59308690
+  },
+  "South Sudan": {
+   "iso3": "SSD",
+   "lat": 6.877,
+   "lon": 31.307,
+   "population": 11193729
+  },
+  "Spain": {
+   "iso3": "ESP",
+   "lat": 40.464,
+   "lon": -3.749,
+   "population": 46754783
+  },
+  "Sri Lanka": {
+   "iso3": "LKA",
+   "lat": 7.873,
+   "lon": 80.772,
+   "population": 21413250
+  },
+  "Sudan": {
+   "iso3": "SDN",
+   "lat": 12.863,
+   "lon": 30.218,
+   "population": 43849269
+  },
+  "Suriname": {
+   "iso3": "SUR",
+   "lat": 3.919,
+   "lon": -56.028,
+   "population": 586634
+  },
+  "Sweden": {
+   "iso3": "SWE",
+   "lat": 60.128,
+   "lon": 18.644,
+   "population": 10099270
+  },
+  "Switzerland": {
+   "iso3": "CHE",
+   "lat": 46.818,
+   "lon": 8.227,
+   "population": 8654618
+  },
+  "Syria": {
+   "iso3": "SYR",
+   "lat": 34.802,
+   "lon": 38.997,
+   "population": 17500657
+  },
+  "Taiwan*": {
+   "iso3": "TWN",
+   "lat": 23.7,
+   "lon": 121.0,
+   "population": 23816775
+  },
+  "Tajikistan": {
+   "iso3": "TJK",
+   "lat": 38.861,
+   "lon": 71.276,
+   "population": 9537642
+  },
+  "Tanzania": {
+   "iso3": "TZA",
+   "lat": -6.369,
+   "lon": 34.889,
+   "population": 59734213
+  },
+  "Thailand": {
+   "iso3": "THA",
+   "lat": 15.87,
+   "lon": 100.993,
+   "population": 69799978
+  },
+  "Timor-Leste": {
+   "iso3": "TLS",
+   "lat": -8.874,
+   "lon": 125.728,
+   "population": 1318442
+  },
+  "Togo": {
+   "iso3": "TGO",
+   "lat": 8.62,
+   "lon": 0.825,
+   "population": 8278737
+  },
+  "Tonga": {
+   "iso3": "TON",
+   "lat": -21.179,
+   "lon": -175.198,
+   "population": 105697
+  },
+  "Trinidad and Tobago": {
+   "iso3": "TTO",
+   "lat": 10.692,
+   "lon": -61.222,
+   "population": 1399491
+  },
+  "Tunisia": {
+   "iso3": "TUN",
+   "lat": 33.887,
+   "lon": 9.537,
+   "population": 11818618
+  },
+  "Turkey": {
+   "iso3": "TUR",
+   "lat": 38.964,
+   "lon": 35.243,
+   "population": 84339067
+  },
+  "Tuvalu": {
+   "iso3": "TUV",
+   "lat": -7.109,
+   "lon": 177.649,
+   "population": 11792
+  },
+  "US": {
+   "iso3": "USA",
+   "lat": 40.0,
+   "lon": -100.0,
+   "population": 329466283
+  },
+  "Uganda": {
+   "iso3": "UGA",
+   "lat": 1.373,
+   "lon": 32.29,
+   "population": 45741000
+  },
+  "Ukraine": {
+   "iso3": "UKR",
+   "lat": 48.379,
+   "lon": 31.166,
+   "population": 43733759
+  },
+  "United Arab Emirates": {
+   "iso3": "ARE",
+   "lat": 23.424,
+   "lon": 53.848,
+   "population": 9890400
+  },
+  "United Kingdom": {
+   "iso3": "GBR",
+   "lat": 55.378,
+   "lon": -3.436,
+   "population": 67886004
+  },
+  "Uruguay": {
+   "iso3": "URY",
+   "lat": -32.523,
+   "lon": -55.766,
+   "population": 3473727
+  },
+  "Uzbekistan": {
+   "iso3": "UZB",
+   "lat": 41.377,
+   "lon": 64.585,
+   "population": 33469199
+  },
+  "Vanuatu": {
+   "iso3": "VUT",
+   "lat": -15.377,
+   "lon": 166.959,
+   "population": 292680
+  },
+  "Venezuela": {
+   "iso3": "VEN",
+   "lat": 6.424,
+   "lon": -66.59,
+   "population": 28435943
+  },
+  "Vietnam": {
+   "iso3": "VNM",
+   "lat": 14.058,
+   "lon": 108.277,
+   "population": 97338583
+  },
+  "West Bank and Gaza": {
+   "iso3": "PSE",
+   "lat": 31.952,
+   "lon": 35.233,
+   "population": 5101416
+  },
+  "Yemen": {
+   "iso3": "YEM",
+   "lat": 15.553,
+   "lon": 48.516,
+   "population": 29825968
+  },
+  "Zambia": {
+   "iso3": "ZMB",
+   "lat": -13.134,
+   "lon": 27.849,
+   "population": 18383956
+  },
+  "Zimbabwe": {
+   "iso3": "ZWE",
+   "lat": -19.015,
+   "lon": 29.155,
+   "population": 14862927
+  }
+ },
+ "source": {
+  "url": "https://raw.githubusercontent.com/CSSEGISandData/COVID-19/master/csse_covid_19_data/csse_covid_19_time_series/time_series_covid19_confirmed_global.csv",
+  "sha256": "e6234a59eec4359d2577358b5220e1a7e3da74c162913cdb7d882db1413f98c2",
+  "lookup_sha256": "80bbd734ae7547dac8915d0960d01f43975c817bcddebebd19c026718a1368db",
+  "license": "CC BY 4.0, Johns Hopkins University"
+ },
+ "citation": "Dong, Du & Gardner (2020). Lancet Infect Dis 20:533-534."
+}
