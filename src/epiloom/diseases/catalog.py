@@ -52,18 +52,25 @@ class Disease:
     def values(self) -> dict[str, float | None]:
         return {k: v["value"] for k, v in self.parameters.items()}
 
-    def age_fatality(self, ages) -> list[float]:
+    def age_fatality(self, ages, cfr: float | None = "catalogue") -> list[float]:
         """Deaths per infection at each age.
 
         With a fitted curve, deaths rise exponentially with age in the way the source describes.
-        Without one, the overall fatality is applied at every age.
+        Without one, the overall fatality is applied at every age. Pass ``cfr`` when the user has
+        changed the overall fatality: a curve is then scaled by the ratio of the new value to the
+        catalogue value, which keeps its shape across ages.
         """
         import numpy as np
         a = np.asarray(ages, dtype=float)
+        base = self.value("cfr")
+        new = base if cfr == "catalogue" else cfr
         if self.severity_by_age and self.severity_by_age[0] == "exponential":
             _, scale, rate = self.severity_by_age[:3]
-            return np.clip(scale * np.exp(rate * a), 0, 1)
-        return np.full(a.shape, float(self.value("cfr") or 0.0))
+            curve = scale * np.exp(rate * a)
+            if new != base:
+                curve = curve * ((new or 0.0) / base) if base else np.full(a.shape, new or 0.0)
+            return np.clip(curve, 0, 1)
+        return np.full(a.shape, float(new or 0.0))
 
     def to_dict(self) -> dict:
         return {"key": self.key, "name": self.name, "pathogen": self.pathogen, "route": self.route,

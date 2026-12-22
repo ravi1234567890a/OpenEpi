@@ -1,4 +1,4 @@
-"""Command line: ``openepi serve`` and ``openepi run``."""
+"""Command line: ``epiloom serve`` and ``epiloom run``."""
 
 from __future__ import annotations
 
@@ -7,14 +7,16 @@ import json
 import sys
 from pathlib import Path
 
+from pydantic import ValidationError
+
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(prog="openepi", description="Computational epidemiology platform")
+    ap = argparse.ArgumentParser(prog="epiloom", description="Computational epidemiology platform")
     sub = ap.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("serve", help="start the API and web interface")
     s.add_argument("--host", default="127.0.0.1")
     s.add_argument("--port", type=int, default=8000)
-    s.add_argument("--database", help="database URL (default: OPENEPI_DATABASE_URL or openepi.db)")
+    s.add_argument("--database", help="database URL (default: EPILOOM_DATABASE_URL or epiloom.db)")
     r = sub.add_parser("run", help="run an experiment file: {\"kind\": ..., \"spec\": {...}}")
     r.add_argument("file", type=Path)
     r.add_argument("-o", "--output", type=Path)
@@ -29,9 +31,14 @@ def main(argv=None) -> int:
     from .experiments.run import environment, fingerprint
     try:
         q = json.loads(a.file.read_text(encoding="utf-8"))
+        if not isinstance(q, dict) or "kind" not in q:
+            raise ValueError('The file must hold an object like {"kind": "simulate", "spec": {}}.')
         spec, result = run(q["kind"], q.get("spec", {}))
-    except (OSError, KeyError, ValueError, RuntimeError) as e:
-        print(f"openepi: {type(e).__name__}: {e}", file=sys.stderr)
+    except (OSError, ValueError, RuntimeError) as e:
+        if isinstance(e, ValidationError):
+            e = ValueError("; ".join(f"{'.'.join(map(str, x['loc'])) or 'settings'}: {x['msg']}"
+                                     for x in e.errors()))
+        print(f"epiloom: {e}", file=sys.stderr)
         return 1
     text = json.dumps({"kind": q["kind"], "spec": spec, "result": result,
                        "fingerprint": fingerprint(result), "environment": environment()}, indent=1)

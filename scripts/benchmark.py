@@ -7,9 +7,9 @@ import time
 
 import numpy as np
 
-from openepi.models.agents import run_agents
-from openepi.models.population import make_population
-from openepi.models.world import BANDS, run_world
+from epiloom.models.agents import run_agents
+from epiloom.models.population import make_population
+from epiloom.models.world import BANDS, run_world
 
 PEOPLE = (100_000, 1_000_000, 5_000_000)
 FLU = dict(r0=2.5, latent_period=2.0, infectious_period=4.0, asymptomatic_fraction=0.3,

@@ -12,13 +12,13 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from openepi.data import covid_places, covid_weekly, get_dataset
-from openepi.experiments.run import environment, to_json
-from openepi.forecast.methods import ensemble, forecast
-from openepi.models import get_model
-from openepi.models.analysis import basic_reproduction_number
-from openepi.stats import FitProblem, Free, fit, profile, sample
-from openepi.stats.metrics import interval_coverage, wis
+from epiloom.data import covid_places, covid_weekly, get_dataset
+from epiloom.experiments.run import environment, to_json
+from epiloom.forecast.methods import ensemble, forecast
+from epiloom.models import get_model
+from epiloom.models.analysis import basic_reproduction_number
+from epiloom.stats import FitProblem, Free, fit, profile, sample
+from epiloom.stats.metrics import interval_coverage, wis
 
 HERE = Path(__file__).parent
 SEED, H = 2026, 4
@@ -49,7 +49,7 @@ def simple_forecasts(job):
 
 
 def train_network():
-    from openepi.forecast.neural import NeuralForecaster, windows
+    from epiloom.forecast.neural import NeuralForecaster, windows
     d, places = covid_weekly(), covid_places()["places"]
     a, b = d.index.get_indexer([TRAIN_END, VAL_END]) + 1
     sets = [[], []]

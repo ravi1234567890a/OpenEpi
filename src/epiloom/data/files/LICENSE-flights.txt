@@ -5,5 +5,5 @@ OpenFlights data is made available under the Open Database License (ODbL) 1.0:
 https://opendatacommons.org/licenses/odbl/1-0/
 
 Under that licence this file, and any database derived from it, must keep this attribution and stay
-under the same licence. The rest of OpenEpi is under the MIT licence; this notice covers only the
+under the same licence. The rest of Epiloom is under the MIT licence; this notice covers only the
 flight route counts in countries.json, which are a derived database of the OpenFlights data.

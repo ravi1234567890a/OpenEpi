@@ -62,6 +62,15 @@ class FitSpec(Spec):
     iterations: int = Field(1500, ge=200, le=6000)
     seed: int = Field(1, ge=0, lt=2**32)
 
+    @model_validator(mode="after")
+    def _budget(self):
+        # On a long series with a model that has a latent stage, the default already takes
+        # minutes, so the sampler cannot be asked for more than twice that.
+        if self.bayes and self.chains * self.iterations > 96_000:
+            raise ValueError("The Bayesian sampler is asked for too much: keep chains x iterations "
+                             "at or below 96,000, or turn the Bayesian fit off.")
+        return self
+
 
 class NetworkSpec(Spec):
     """Spread on a contact network, next to the well-mixed model with the same early growth."""

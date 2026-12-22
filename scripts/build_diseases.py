@@ -22,7 +22,7 @@ import urllib.request
 from collections import defaultdict
 from pathlib import Path
 
-OUT = Path(__file__).resolve().parents[1] / "src/openepi/diseases/catalog.json"
+OUT = Path(__file__).resolve().parents[1] / "src/epiloom/diseases/catalog.json"
 EPIPARAM = ("https://raw.githubusercontent.com/epiverse-trace/epiparameterDB/main/inst/extdata/"
             "parameters.json")
 EPIREVIEW = "https://raw.githubusercontent.com/mrc-ide/epireview/main/inst/extdata/{}"

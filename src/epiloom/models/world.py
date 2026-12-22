@@ -11,6 +11,7 @@ years takes seconds.
 
 from __future__ import annotations
 
+import zlib
 from dataclasses import dataclass, field
 from datetime import date, timedelta
 from functools import lru_cache
@@ -33,7 +34,7 @@ def mixing(code: str, year: int, seed: int = 0, sample: int = 60_000) -> np.ndar
     The same household, school and workplace rules as the person-by-person model, so the two
     models describe the same society.
     """
-    pop = make_population(sample, code, year, seed=(hash((code, year)) + seed) % (2**31))
+    pop = make_population(sample, code, year, seed=(zlib.crc32(f"{code}:{year}".encode()) + seed) % (2**31))
     # Each setting is scaled to the same average reach before the weights are applied, so a weight
     # of 0.3 for homes really does mean 30% of transmission, exactly as in the person-by-person
     # model. The shape of each matrix, which is what carries the age pattern, is untouched.

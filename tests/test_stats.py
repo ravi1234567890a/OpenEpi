@@ -2,12 +2,12 @@ import numpy as np
 import pytest
 from scipy.stats import nbinom, norm
 
-from openepi.data import get_dataset
-from openepi.models import get_model
-from openepi.stats import FitProblem, Free, fit, importance_sample, profile, sample
-from openepi.stats.mcmc import effective_size, split_rhat
-from openepi.stats.metrics import LEVELS, interval_coverage, wis
-from openepi.stats.rt import estimate_rt, serial_interval
+from epiloom.data import get_dataset
+from epiloom.models import get_model
+from epiloom.stats import FitProblem, Free, fit, importance_sample, profile, sample
+from epiloom.stats.mcmc import effective_size, split_rhat
+from epiloom.stats.metrics import LEVELS, interval_coverage, wis
+from epiloom.stats.rt import estimate_rt, serial_interval
 
 
 def flu(**kw):

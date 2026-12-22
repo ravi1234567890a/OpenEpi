@@ -53,6 +53,10 @@ def _usable(ds: Dataset):
         raise ValueError("This dataset has problems to fix first: " + " ".join(errors))
 
 
+#: Quantities where "no value" means something: no deaths, or immunity that never fades.
+NULLABLE = {"cfr", "immunity_years", "vaccine_efficacy"}
+
+
 def _disease_values(key: str, overrides: dict) -> tuple[object, dict, list[str]]:
     """Catalogue values with the user's changes applied, and a note of what was changed."""
     disease = get_disease(key)
@@ -64,6 +68,9 @@ def _disease_values(key: str, overrides: dict) -> tuple[object, dict, list[str]]
             raise ValueError(f"'{name}' is not a quantity of a disease. Choose from: "
                              f"{', '.join(FIELDS)}.")
         low, high, _ = FIELDS[name]
+        if value is None and name not in NULLABLE:
+            raise ValueError(f"'{name}' cannot be left empty. Enter a number between {low} and "
+                             f"{high}.")
         if value is not None and not low <= value <= high:
             raise ValueError(f"'{name}' must be between {low} and {high}.")
         if values.get(name) != value:
@@ -273,7 +280,7 @@ def run_population(s: PopulationSpec, _load) -> dict:
     runs = []
     for i in range(s.runs):
         runs.append(ag.run_agents(
-            pop, fatality_by_age=disease.age_fatality(np.arange(101)),
+            pop, fatality_by_age=disease.age_fatality(np.arange(101), values["cfr"]),
             cfr=values["cfr"] or 0.0, immunity_years=values["immunity_years"],
             seasonality=s.seasonality, initial_infections=s.initial_infections, days=s.days,
             policies=policies, vaccination=vaccination,
@@ -322,15 +329,22 @@ def run_pandemic(s: PandemicSpec, _load) -> dict:
     only = [c.upper() for c in s.only] or None
     for c in (only or []):
         if c not in known:
-            raise ValueError(f"Unknown country code '{c}'.")
-    fatality = disease.age_fatality(np.arange(0, 105, 5))
+            raise ValueError(f"Unknown country code '{c}'. Use three-letter codes such as USA.")
+    seed_country = s.seed_country.upper()
+    if seed_country not in known:
+        raise ValueError(f"Unknown seed country '{s.seed_country}'. Use a three-letter code such "
+                         "as CHN.")
+    if only and seed_country not in only:
+        raise ValueError(f"The outbreak starts in {seed_country}, so {seed_country} must be one "
+                         "of the countries you chose.")
+    fatality = disease.age_fatality(np.arange(0, 105, 5), values["cfr"])
     r = wd.run_world(
         {"r0": values["r0"], "latent_period": values["latent_period"],
          "infectious_period": values["infectious_period"],
          "asymptomatic_fraction": values["asymptomatic_fraction"],
          "relative_infectiousness": 0.5, "immunity_years": values["immunity_years"],
          "fatality_by_age": fatality},
-        start=s.start, days=s.days, seed_country=s.seed_country,
+        start=s.start, days=s.days, seed_country=seed_country,
         seed_infections=s.seed_infections, travel_rate=s.travel_rate,
         trigger=wd.Trigger(**s.trigger.model_dump()) if s.trigger else None,
         rollout=wd.Rollout(**s.rollout.model_dump()) if s.rollout else None,
@@ -402,7 +416,7 @@ def fingerprint(result) -> str:
 
 
 def environment() -> dict:
-    return {"openepi": __version__, "python": platform.python_version(),
+    return {"epiloom": __version__, "python": platform.python_version(),
             "numpy": np.__version__, "scipy": scipy.__version__}
 
 

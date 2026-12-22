@@ -48,7 +48,7 @@ export default function WorldPage() {
             values={data.places.map((p, k) => (1e5 * (data.cases[k][week] ?? 0)) / p.population)}
             top={3250} unit="per 100,000" selected={country} onSelect={setCountry} /></Suspense>
           : <p className="on-dark">This browser cannot draw the 3D globe. The charts and controls still work.</p>}
-        <div className="title"><h1>OpenEpi</h1><p>Simulate outbreaks, fit models to real data, and test how well they predict.</p></div>
+        <div className="title"><h1>Epiloom</h1><p>Simulate outbreaks, fit models to real data, and test how well they predict.</p></div>
         <div className="time">
           <button onClick={() => { if (week >= n - 1) setWeek(0); setPlaying(!playing) }}>{playing ? 'Pause' : 'Play'}</button>
           <input type="range" min={0} max={n - 1} value={week} aria-label="Week" aria-valuetext={day(data.weeks[week])}

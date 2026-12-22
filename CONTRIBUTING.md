@@ -6,7 +6,7 @@ Bug reports, new datasets, models and corrections are all welcome.
 
 ```bash
 pip install -e ".[dev]"
-openepi serve                        # API on port 8000
+epiloom serve                        # API on port 8000
 cd frontend && npm ci && npm run dev # interface on port 5173, with live reload
 ```
 
@@ -15,7 +15,7 @@ Before opening a pull request, run `pytest`, `ruff check src tests research scri
 
 ## Adding a model
 
-Add a `CompartmentModel` to `src/openepi/models/library.py`: its compartments, parameters and
+Add a `CompartmentModel` to `src/epiloom/models/library.py`: its compartments, parameters and
 reactions. The equations, random simulation, R0, fitting and interface all follow from that. The
 general tests pick it up by themselves; add one test for something you can work out by hand, such as
 its R0 or steady state. Rate functions must work on arrays as well as single numbers.

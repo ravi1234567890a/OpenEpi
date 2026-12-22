@@ -2,8 +2,8 @@ import numpy as np
 import pytest
 from scipy.optimize import brentq
 
-from openepi.diseases import get_disease
-from openepi.models.world import (
+from epiloom.diseases import get_disease
+from epiloom.models.world import (
     BANDS,
     Rollout,
     Trigger,
@@ -106,8 +106,8 @@ def test_the_two_models_tell_the_same_story():
     people to infect, which the country model cannot represent. They do have to agree on the
     direction and the rough size, and the gap is checked here so a change that breaks it shows up.
     """
-    from openepi.models.agents import calibrate, run_agents
-    from openepi.models.population import make_population
+    from epiloom.models.agents import calibrate, run_agents
+    from epiloom.models.population import make_population
     shared = dict(latent_period=2.0, infectious_period=4.0, incubation_period=4.0,
                   asymptomatic_fraction=0.0, dispersion_k=0.5)
     pop = make_population(120_000, "ISL", 2027, seed=1)
@@ -119,3 +119,17 @@ def test_the_two_models_tell_the_same_story():
                             initial_infections=300, seed=2, track_offspring=False, **shared)
         a, w = agents.attack_rate, world.totals["infections_per_person"]
         assert 0.6 * a < w < a, f"R0 {r0}: agents {a:.3f}, countries {w:.3f}"
+
+
+def test_results_do_not_depend_on_the_process():
+    """Python randomises string hashes in every process, which once leaked into the seeds."""
+    import os
+    import subprocess
+    import sys
+    code = ("import json; from epiloom.experiments import run; from epiloom.experiments.run import "
+            "fingerprint; s = json.loads('{\"days\": 60, \"only\": [\"USA\", \"CAN\", \"MEX\"], "
+            "\"seed_country\": \"USA\"}'); print(fingerprint(run('pandemic', s)[1]))")
+    outs = {subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, check=True,
+                           env={**os.environ, "PYTHONHASHSEED": str(h)}).stdout.strip()
+            for h in (1, 2, 3)}
+    assert len(outs) == 1, outs

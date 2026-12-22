@@ -43,7 +43,7 @@ Being honest about where this sits:
 - **Loimos** simulates a US-scale contact network at about 1.5 seconds per simulated day on 16
   cluster nodes.
 
-OpenEpi runs 20 million people on two ordinary cores. It is not the largest epidemic model, and
+Epiloom runs 20 million people on two ordinary cores. It is not the largest epidemic model, and
 it would be wrong to claim otherwise. What it does offer that those systems mostly do not: it is
 open source and installable in one command, every disease parameter carries its source, and the
 same software also fits models to real outbreak data and scores its own forecasts.

@@ -1,14 +1,14 @@
 import numpy as np
 import pytest
 
-from openepi.models import MODELS, Intervention, get_model, simulate
-from openepi.models.analysis import (
+from epiloom.models import MODELS, Intervention, get_model, simulate
+from epiloom.models.analysis import (
     basic_reproduction_number,
     final_size,
     growth_rate,
     herd_immunity_threshold,
 )
-from openepi.models.stochastic import chain_binomial, gillespie
+from epiloom.models.stochastic import chain_binomial, gillespie
 
 ALL = list(MODELS.values())
 

@@ -292,16 +292,24 @@ function Pan({ r }: { r: PandemicResult }) {
   const daily = useMemo(() => (c: Colors) => [
     line(r.dates, r.infections, 'New infections', c.blue),
     line(r.dates, r.deaths, 'Deaths', c.red, { yaxis: 'y2' })], [r])
-  const lay = useMemo(() => (c: Colors) => ({ yaxis2: { overlaying: 'y' as const, side: 'right' as const, showgrid: false,
+  const lay = useMemo(() => (c: Colors) => ({ margin: { l: 56, r: 64, t: 8, b: 44 }, yaxis2: { overlaying: 'y' as const, side: 'right' as const, showgrid: false,
     rangemode: 'tozero' as const, title: { text: 'Deaths', font: { color: c.soft, size: 13 } } } }), [])
   const curves = useMemo(() => (c: Colors) => Object.entries(r.daily_by_country).slice(0, 8).map(([code, y], i) =>
     line(r.dates, y, code, [c.blue, c.orange, c.aqua, c.yellow, c.magenta, c.green, c.violet, c.red][i % 8])), [r])
   const protect = useMemo(() => (c: Colors) => [
     line(r.dates, r.immune_share, 'Share immune', c.aqua),
     line(r.dates, r.measures_on, 'Countries with measures on', c.violet)], [r])
-  const arrive = useMemo(() => (c: Colors) => [{
-    x: r.countries.filter((x) => x.arrival_day >= 0).map((x) => x.arrival_day),
-    type: 'histogram', name: 'Countries', marker: { color: c.blue } } as Partial<Data>], [r])
+  // The slim Plotly build has no histogram, so the countries are counted into ten-day bins here.
+  const arrive = useMemo(() => (c: Colors) => {
+    const days = r.countries.filter((x) => x.arrival_day >= 0).map((x) => x.arrival_day)
+    const width = 10
+    const bins = Array.from({ length: Math.floor(Math.max(0, ...days) / width) + 1 }, () => 0)
+    days.forEach((d) => { bins[Math.floor(d / width)] += 1 })
+    return [{ x: bins.map((_, i) => i * width + width / 2), y: bins, width: width * 0.9, type: 'bar',
+      name: 'Countries', marker: { color: c.blue },
+      hovertemplate: `Days %{customdata} <br>%{y} countries<extra></extra>`,
+      customdata: bins.map((_, i) => `${i * width} to ${i * width + width - 1}`) } as Partial<Data>]
+  }, [r])
   return (
     <>
       <Origin simulated />

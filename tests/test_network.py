@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from openepi.models import network as net
+from epiloom.models import network as net
 
 
 @pytest.mark.parametrize("kind", net.NETWORKS)

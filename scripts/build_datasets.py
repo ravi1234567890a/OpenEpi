@@ -1,4 +1,4 @@
-"""Download the bundled datasets from their public sources and write them in OpenEpi's format.
+"""Download the bundled datasets from their public sources and write them in Epiloom's format.
 
     pip install -e ".[dev]" && python scripts/build_datasets.py
 
@@ -15,7 +15,7 @@ from pathlib import Path
 import pandas as pd
 import pyreadr
 
-OUT = Path(__file__).resolve().parents[1] / "src/openepi/data/files"
+OUT = Path(__file__).resolve().parents[1] / "src/epiloom/data/files"
 OUTBREAKS = "https://raw.githubusercontent.com/reconverse/outbreaks/master/data/{}.RData"
 JHU = "https://raw.githubusercontent.com/CSSEGISandData/COVID-19/master/csse_covid_19_data/"
 MIT = "MIT (reconverse/outbreaks R package)"

@@ -1,8 +1,8 @@
 import numpy as np
 import pytest
 
-from openepi.data.world import countries, country, travel_matrix
-from openepi.models.population import contact_matrix, make_population
+from epiloom.data.world import countries, country, travel_matrix
+from epiloom.models.population import contact_matrix, make_population
 
 
 def test_population_matches_the_country_it_is_built_from():

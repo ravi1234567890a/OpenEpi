@@ -12,8 +12,8 @@ COPY src ./src
 RUN pip install --no-cache-dir -e ".[postgres]"
 COPY research/results.json ./research/results.json
 COPY --from=web /web/dist ./frontend/dist
-RUN useradd --create-home openepi && mkdir /data && chown openepi /data
-USER openepi
-ENV OPENEPI_DATABASE_URL=sqlite:////data/openepi.db
+RUN useradd --create-home epiloom && mkdir /data && chown epiloom /data
+USER epiloom
+ENV EPILOOM_DATABASE_URL=sqlite:////data/epiloom.db
 EXPOSE 8000
-CMD ["openepi", "serve", "--host", "0.0.0.0"]
+CMD ["epiloom", "serve", "--host", "0.0.0.0"]

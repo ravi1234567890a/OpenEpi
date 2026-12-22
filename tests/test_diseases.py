@@ -1,8 +1,8 @@
 import numpy as np
 import pytest
 
-from openepi.diseases import get_disease, list_diseases
-from openepi.diseases.catalog import FIELDS
+from epiloom.diseases import get_disease, list_diseases
+from epiloom.diseases.catalog import FIELDS
 
 NEEDED = ("r0", "latent_period", "infectious_period", "incubation_period", "cfr",
           "asymptomatic_fraction", "dispersion_k")

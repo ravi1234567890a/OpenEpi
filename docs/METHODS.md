@@ -2,7 +2,7 @@
 
 ## Models
 
-A model is a list of reactions (`src/openepi/models/library.py`). Each reaction has a rate and a change
+A model is a list of reactions (`src/epiloom/models/library.py`). Each reaction has a rate and a change
 in the compartments. With stoichiometry matrix *S* and rates *a(x)*, the deterministic model is
 dx/dt = *S a(x)*, and the random versions fire the same reactions one at a time or in small steps.
 Because both come from one definition, they always describe the same process.
@@ -104,6 +104,11 @@ One caveat: the archive holds final, revised counts, which real forecasters woul
 A saved experiment holds its complete settings, seed, software versions and a fingerprint of the result
 at six significant digits. "Check it reproduces" runs it again and compares fingerprints. Saved results
 are always computed by the server from the settings, never accepted from the browser.
+
+The same settings give the same result in a new process, on a restart, and in parallel requests. A test
+runs the world model under three different Python hash seeds to keep it that way. The sampler's work is
+capped (chains x iterations at most 96,000) because a Bayesian fit of a model with a latent stage to a
+long series already takes several minutes at the default size.
 
 ## Known limits
 

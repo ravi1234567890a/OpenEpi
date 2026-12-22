@@ -1,4 +1,4 @@
-# OpenEpi
+# Epiloom
 
 An open-source platform for computational epidemiology. Simulate outbreaks, fit models to real data, and
 test how well they predict.
@@ -21,7 +21,7 @@ docker compose up --build   # then open http://localhost:8000
 ```bash
 pip install -e .
 (cd frontend && npm ci && npm run build)
-openepi serve               # then open http://localhost:8000
+epiloom serve               # then open http://localhost:8000
 ```
 
 There are no user accounts, so do not put it on the open internet as it is.
@@ -48,6 +48,8 @@ There are no user accounts, so do not put it on the open internet as it is.
 Results are always labelled as simulated or based on real data.
 
 ## Scale
+
+![The pandemic page: a globe, disease numbers and a start date](docs/images/pandemic.jpg)
 
 | Model | Size | Time |
 | --- | --- | --- |
@@ -93,9 +95,9 @@ pip install -e ".[dev]" && pytest
 ## Use it from Python
 
 ```python
-from openepi.data import get_dataset
-from openepi.models import get_model
-from openepi.stats import FitProblem, Free, fit
+from epiloom.data import get_dataset
+from epiloom.models import get_model
+from epiloom.stats import FitProblem, Free, fit
 
 flu = get_dataset("flu_school_1978")
 problem = FitProblem(get_model("sir"), flu.counts, flu.interval, flu.kind,
@@ -105,17 +107,17 @@ problem = FitProblem(get_model("sir"), flu.counts, flu.interval, flu.kind,
 print(fit(problem).r0)  # 3.6
 ```
 
-`openepi run experiment.json` runs a saved experiment file from the command line.
+`epiloom run experiment.json` runs a saved experiment file from the command line.
 
 ## Code layout
 
-- `src/openepi/models`: models, solvers, random simulation, networks, synthetic populations,
+- `src/epiloom/models`: models, solvers, random simulation, networks, synthetic populations,
   the person-by-person simulator and the world model
-- `src/openepi/diseases`: the disease catalogue and its sources
-- `src/openepi/stats`: fitting, MCMC, scores, R over time
-- `src/openepi/data`: datasets, checks and cleaning
-- `src/openepi/forecast`: forecasting methods and evaluation
-- `src/openepi/experiments`, `api`: experiments, storage, reports, HTTP API (docs at `/docs`)
+- `src/epiloom/diseases`: the disease catalogue and its sources
+- `src/epiloom/stats`: fitting, MCMC, scores, R over time
+- `src/epiloom/data`: datasets, checks and cleaning
+- `src/epiloom/forecast`: forecasting methods and evaluation
+- `src/epiloom/experiments`, `api`: experiments, storage, reports, HTTP API (docs at `/docs`)
 - `frontend`: React and TypeScript interface
 - `research`: study protocol, code and results
 
@@ -132,7 +134,7 @@ Disease parameters: epiparameterDB (CC0) and epireview, Imperial College London 
 plus values read from the literature by hand and cited in the catalogue. Population by age now and
 projected: UN World Population Prospects 2024 (CC BY 3.0 IGO). Household sizes: UN Population
 Division 2019, via covasim (MIT). Airline routes: OpenFlights (ODbL 1.0; see
-[LICENSE-flights.txt](src/openepi/data/files/LICENSE-flights.txt)). Income and life expectancy: Our
+[LICENSE-flights.txt](src/epiloom/data/files/LICENSE-flights.txt)). Income and life expectancy: Our
 World in Data (CC BY 4.0). COVID-19 cases: Johns Hopkins University CSSE (CC BY 4.0). Historical outbreaks: the `outbreaks` R package (MIT) and
 the papers cited with each dataset. Earth imagery: NASA, via `three-globe`
 ([details](frontend/public/textures/SOURCES.md)). Code: MIT License.

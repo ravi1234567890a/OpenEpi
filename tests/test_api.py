@@ -3,10 +3,10 @@ import json
 import pytest
 from fastapi.testclient import TestClient
 
-from openepi.api import create_app
-from openepi.cli import main
-from openepi.experiments import run
-from openepi.experiments.run import fingerprint
+from epiloom.api import create_app
+from epiloom.cli import main
+from epiloom.experiments import run
+from epiloom.experiments.run import fingerprint
 
 CSV = "date,cases\n" + "\n".join(f"2024-01-{d:02d},{c}" for d, c in
                                  enumerate([1, 3, 7, 15, 28, 45, 60, 66, 58, 41, 25, 13, 6, 2], 1))
@@ -89,3 +89,48 @@ def test_command_line(tmp_path, capsys):
     assert json.loads(capsys.readouterr().out)["result"]["simulated"]
     f.write_text("{}")
     assert main(["run", str(f)]) == 1
+    f.write_text("[1]")
+    assert main(["run", str(f)]) == 1
+    f.write_text(json.dumps({"kind": "simulate", "spec": {"days": -1}}))
+    assert main(["run", str(f)]) == 1
+    assert "days: " in capsys.readouterr().err
+
+
+@pytest.mark.parametrize("kind,spec,words", [
+    ("population", {"people": 1000, "overrides": {"latent_period": None}}, "cannot be left empty"),
+    ("population", {"people": 1000, "overrides": {"dispersion_k": None}}, "cannot be left empty"),
+    ("pandemic", {"overrides": {"infectious_period": None}}, "cannot be left empty"),
+    ("pandemic", {"seed_country": "ZZZ"}, "Unknown seed country"),
+    ("pandemic", {"only": ["USA", "CAN"], "seed_country": "CHN"}, "must be one of"),
+])
+def test_blank_or_wrong_disease_settings_are_refused_clearly(client, kind, spec, words):
+    r = client.post(f"/api/run/{kind}", json=spec)
+    assert r.status_code == 422 and words in r.json()["detail"]
+
+
+def test_seed_country_is_not_case_sensitive(client):
+    spec = {"only": ["usa", "can"], "seed_country": "usa", "days": 60, "seed_infections": 500}
+    r = client.post("/api/run/pandemic", json=spec)
+    assert r.status_code == 200, r.text
+
+
+def test_changing_the_fatality_changes_deaths(client):
+    from epiloom.diseases import get_disease
+    d = get_disease("covid_ancestral")
+    ages = [30, 60, 85]
+    assert d.age_fatality(ages, d.value("cfr")) == pytest.approx(d.age_fatality(ages))
+    double = d.age_fatality(ages, 2 * d.value("cfr"))
+    assert double == pytest.approx([min(1, 2 * x) for x in d.age_fatality(ages)])
+    flat = get_disease("measles")
+    assert flat.age_fatality([5, 80], 0.02) == pytest.approx([0.02, 0.02])
+    base = {"only": ["USA", "CAN", "MEX"], "seed_country": "USA", "days": 200,
+            "seed_infections": 2000, "trigger": None}
+    low = client.post("/api/run/pandemic", json=base).json()["result"]["totals"]["deaths"]
+    high = client.post("/api/run/pandemic", json={
+        **base, "overrides": {"cfr": 3 * d.value("cfr")}}).json()["result"]["totals"]["deaths"]
+    assert high > 2 * low
+
+
+def test_sampler_work_is_capped(client):
+    r = client.post("/api/run/fit", json={"free": FREE, "chains": 64, "iterations": 6000})
+    assert r.status_code == 422 and "chains x iterations" in r.json()["detail"]

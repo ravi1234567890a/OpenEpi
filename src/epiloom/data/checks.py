@@ -7,6 +7,7 @@ returns a log of them, so an analysis can always say what was done to its data.
 from __future__ import annotations
 
 import io
+import warnings
 from dataclasses import dataclass
 
 import numpy as np
@@ -21,8 +22,12 @@ class Issue:
 
 def parse_csv(text: str, date_column: str | None = None, count_column: str | None = None):
     """Read a CSV with a date column and a count column. Returns (dates, counts)."""
+    # Spreadsheets in many countries save with semicolons or tabs, so go by the header row.
+    header = text.lstrip("\ufeff").split("\n", 1)[0]
+    sep = max(",;\t|", key=header.count) if header.count(",") + header.count(";") + \
+        header.count("\t") + header.count("|") else ","
     try:
-        d = pd.read_csv(io.StringIO(text))
+        d = pd.read_csv(io.StringIO(text), sep=sep)
     except Exception as e:
         raise ValueError(f"Could not read this as a CSV file: {e}") from None
     if d.empty or d.shape[1] < 2:
@@ -43,7 +48,9 @@ def parse_csv(text: str, date_column: str | None = None, count_column: str | Non
     dc = pick(date_column, ["date", "day", "week", "week_ending", "onset_date"], "dates")
     cc = pick(count_column, ["count", "cases", "new_cases", "incidence", "value", "confirmed"],
               "counts")
-    dates = pd.to_datetime(d[dc], errors="coerce")
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", UserWarning)  # pandas notes that it guessed the format
+        dates = pd.to_datetime(d[dc], errors="coerce")
     if dates.isna().any():
         row = int(np.flatnonzero(dates.isna())[0])
         raise ValueError(f"Row {row + 2} has a date that could not be read: '{d[dc].iloc[row]}'.")
@@ -79,6 +86,8 @@ def validate(dates, counts, population: float | None = None, kind="incidence") -
     if np.isnan(y).any():
         add("warning", f"{int(np.isnan(y).sum())} counts are missing.")
     ok = y[~np.isnan(y)]
+    if len(ok) and ok.max() == 0:
+        add("error", "Every count is zero, so there is nothing to analyse.")
     if np.any(ok % 1):
         add("warning", "Some counts are not whole numbers, as smoothed data often are. "
                        "The fitting methods assume raw counts.")

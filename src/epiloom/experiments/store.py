@@ -47,7 +47,7 @@ class ImportedDataset(Base):
 
 class Store:
     def __init__(self, url: str | None = None):
-        url = url or os.environ.get("OPENEPI_DATABASE_URL", "sqlite:///openepi.db")
+        url = url or os.environ.get("EPILOOM_DATABASE_URL", "sqlite:///epiloom.db")
         self.engine = create_engine(url)
         Base.metadata.create_all(self.engine)
 

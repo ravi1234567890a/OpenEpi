@@ -4,12 +4,12 @@ services:
     build: .
     ports: ["127.0.0.1:8000:8000"]
     environment:
-      OPENEPI_DATABASE_URL: postgresql+psycopg://openepi:openepi@db/openepi
+      EPILOOM_DATABASE_URL: postgresql+psycopg://epiloom:epiloom@db/epiloom
     depends_on:
       db: { condition: service_healthy }
   db:
     image: postgres:16
-    environment: { POSTGRES_USER: openepi, POSTGRES_PASSWORD: openepi, POSTGRES_DB: openepi }
+    environment: { POSTGRES_USER: epiloom, POSTGRES_PASSWORD: epiloom, POSTGRES_DB: epiloom }
     volumes: ["db:/var/lib/postgresql/data"]
-    healthcheck: { test: ["CMD-SHELL", "pg_isready -U openepi"], interval: 2s, retries: 30 }
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U epiloom"], interval: 2s, retries: 30 }
 volumes: { db: {} }

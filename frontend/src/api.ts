@@ -9,7 +9,7 @@ export async function call<T>(path: string, method = 'GET', body?: unknown): Pro
       body: body === undefined ? undefined : JSON.stringify(body),
     })
   } catch {
-    throw new Error('Could not reach the OpenEpi server. Check that it is running, then try again.')
+    throw new Error('Could not reach the Epiloom server. Check that it is running, then try again.')
   }
   if (r.status === 204) return undefined as T
   const data = await r.json().catch(() => null)

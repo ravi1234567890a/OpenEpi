@@ -5,7 +5,7 @@
 Sources, all redistributable:
 - UN World Population Prospects 2024, via the wpp2024 R package (CC BY 3.0 IGO).
 - Average household size: UN Population Division 2019, via covasim (MIT).
-- Airline routes: OpenFlights (ODbL 1.0; see src/openepi/data/files/LICENSE-flights.txt).
+- Airline routes: OpenFlights (ODbL 1.0; see src/epiloom/data/files/LICENSE-flights.txt).
 - Country positions: Johns Hopkins CSSE lookup table (CC BY 4.0).
 """
 
@@ -19,7 +19,7 @@ import urllib.request
 from collections import Counter, defaultdict
 from pathlib import Path
 
-OUT = Path(__file__).resolve().parents[1] / "src/openepi/data/files"
+OUT = Path(__file__).resolve().parents[1] / "src/epiloom/data/files"
 WPP = "https://raw.githubusercontent.com/PPgP/wpp2024/main/data-raw/{}.txt"
 COVASIM = ("https://raw.githubusercontent.com/InstituteforDiseaseModeling/covasim/main/"
            "covasim/data/household_size_data.py")

@@ -53,7 +53,7 @@ class ImportRequest(BaseModel):
 
 
 def create_app(database_url: str | None = None, frontend: Path | None = None) -> FastAPI:
-    app = FastAPI(title="OpenEpi", version=__version__)
+    app = FastAPI(title="Epiloom", version=__version__)
     store = Store(database_url)
     app.state.store = store
 
@@ -177,16 +177,16 @@ def create_app(database_url: str | None = None, frontend: Path | None = None) ->
     @app.get("/api/experiments/{id}/report")
     def report(id: str):
         return Response(markdown(_get(id)), media_type="text/markdown; charset=utf-8",
-                        headers={"Content-Disposition": f'attachment; filename="openepi-{id[:8]}.md"'})
+                        headers={"Content-Disposition": f'attachment; filename="epiloom-{id[:8]}.md"'})
 
     @app.get("/api/study")
     def study():
-        f = Path(os.environ.get("OPENEPI_RESEARCH", ROOT / "research")) / "results.json"
+        f = Path(os.environ.get("EPILOOM_RESEARCH", ROOT / "research")) / "results.json"
         if not f.is_file():
             raise HTTPException(404, "The study results are not installed with this copy.")
         return FileResponse(f, media_type="application/json")
 
-    dist = frontend or Path(os.environ.get("OPENEPI_FRONTEND", ROOT / "frontend/dist"))
+    dist = frontend or Path(os.environ.get("EPILOOM_FRONTEND", ROOT / "frontend/dist"))
     if dist.is_dir():
         app.mount("/", StaticFiles(directory=dist, html=True), name="frontend")
     return app

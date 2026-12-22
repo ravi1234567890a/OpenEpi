@@ -1,8 +1,8 @@
 import numpy as np
 import pytest
 
-from openepi.models.agents import Policy, Vaccination, calibrate, measure_r0, run_agents
-from openepi.models.population import make_population
+from epiloom.models.agents import Policy, Vaccination, calibrate, measure_r0, run_agents
+from epiloom.models.population import make_population
 
 BASE = dict(latent_period=3.0, infectious_period=5.0, incubation_period=5.0, dispersion_k=0.5,
             asymptomatic_fraction=0.0)

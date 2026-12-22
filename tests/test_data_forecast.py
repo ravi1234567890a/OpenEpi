@@ -1,8 +1,8 @@
 import numpy as np
 import pytest
 
-from openepi.data import clean, covid_places, get_dataset, list_datasets, parse_csv, validate
-from openepi.forecast import METHODS, evaluate_rolling, forecast, summarise
+from epiloom.data import clean, covid_places, get_dataset, list_datasets, parse_csv, validate
+from epiloom.forecast import METHODS, evaluate_rolling, forecast, summarise
 
 DATES = [f"2024-01-{d:02d}" for d in range(1, 15)]
 
@@ -71,7 +71,7 @@ def test_evaluation_cannot_see_the_future():
 
 
 def test_sir_forecasts_its_own_epidemic_well():
-    from openepi.models import get_model, simulate
+    from epiloom.models import get_model, simulate
     m = get_model("sir")
     tr = simulate(m, {"beta": 0.32, "infectious_period": 5}, m.initial_state(1e6, 50),
                   np.arange(0, 7 * 27, 7))
@@ -82,8 +82,22 @@ def test_sir_forecasts_its_own_epidemic_well():
 
 
 def test_neural_windows_stop_at_the_cutoff():
-    from openepi.forecast.neural import windows
+    from epiloom.forecast.neural import windows
     y = np.arange(1, 61, dtype=float)
     last = [np.exp(t[-1] + np.log1p(y[o - 1])) - 1
             for o, (_, t) in zip(range(10, 100), windows(y, 1e6, 4, 0, 40))]
     assert max(last) == pytest.approx(40)
+
+
+def test_semicolon_and_tab_files_are_read():
+    from epiloom.data import parse_csv
+    base = "date;cases\n2024-01-01;3\n2024-01-02;5\n2024-01-03;9\n"
+    for text in (base, base.replace(";", "\t"), "\ufeff" + base):
+        dates, counts = parse_csv(text)
+        assert dates[0] == "2024-01-01" and counts == [3.0, 5.0, 9.0]
+
+
+def test_a_series_of_zeros_is_refused():
+    from epiloom.data import validate
+    issues = validate([f"2024-01-{d:02d}" for d in range(1, 11)], [0.0] * 10, 1000)
+    assert any(i.level == "error" and "zero" in i.message for i in issues)
