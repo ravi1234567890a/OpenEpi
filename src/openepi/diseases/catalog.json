@@ -1,0 +1,3545 @@
+{
+ "diseases": [
+  {
+   "key": "adenovirus",
+   "name": "Adenovirus",
+   "pathogen": "",
+   "route": "respiratory",
+   "route_description": "Breathing, coughing and sneezing, including droplets and aerosols.",
+   "notes": "",
+   "person_to_person": true,
+   "severity_by_age": null,
+   "parameters": {
+    "incubation_period": {
+     "value": 5.6,
+     "low": 5.6,
+     "high": 5.6,
+     "source": "Lessler et al. Incubation periods of acute respiratory viral infections: a systematic review. The Lancet Infectious Diseases 2009. doi:10.1016/S1473-3099(09)70069-6",
+     "evidence": "published study"
+    },
+    "latent_period": {
+     "value": 4.6,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "infectious_period": {
+     "value": 7.0,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "r0": {
+     "value": 2.0,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "cfr": {
+     "value": 0.01,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "asymptomatic_fraction": {
+     "value": 0.2,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "dispersion_k": {
+     "value": 0.5,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "vaccine_efficacy": {
+     "value": 0.0,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "immunity_years": {
+     "value": null,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    }
+   }
+  },
+  {
+   "key": "chikungunya",
+   "name": "Chikungunya",
+   "pathogen": "",
+   "route": "respiratory",
+   "route_description": "Breathing, coughing and sneezing, including droplets and aerosols.",
+   "notes": "",
+   "person_to_person": true,
+   "severity_by_age": null,
+   "parameters": {
+    "incubation_period": {
+     "value": 3,
+     "low": 3,
+     "high": 3,
+     "source": "Rudolph et al. Incubation periods of mosquito-borne viral infections: a systematic review. The American Journal of Tropical Medicine and Hygiene 2014. doi:10.4269/ajtmh.13-0403",
+     "evidence": "published study"
+    },
+    "latent_period": {
+     "value": 2,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "infectious_period": {
+     "value": 7.0,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "r0": {
+     "value": 2.0,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "cfr": {
+     "value": 0.01,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "asymptomatic_fraction": {
+     "value": 0.2,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "dispersion_k": {
+     "value": 0.5,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "vaccine_efficacy": {
+     "value": 0.0,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "immunity_years": {
+     "value": null,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    }
+   }
+  },
+  {
+   "key": "cholera",
+   "name": "Cholera",
+   "pathogen": "Vibrio cholerae",
+   "route": "faecal_oral",
+   "route_description": "Contaminated food, water or hands.",
+   "notes": "Spreads through contaminated water. Deadly without rehydration, survivable with it.",
+   "person_to_person": true,
+   "severity_by_age": null,
+   "parameters": {
+    "r0": {
+     "value": 2.0,
+     "low": 1.1,
+     "high": 2.7,
+     "source": "Mukandavire Z, Liao S, Wang J, Gaff H, Smith DL, Morris JG. Estimating the reproductive numbers for the 2008-2009 cholera outbreaks in Zimbabwe. PNAS 2011;108:8767-8772.",
+     "evidence": "curated"
+    },
+    "latent_period": {
+     "value": 1.4,
+     "low": 0.5,
+     "high": 3.0,
+     "source": "World Health Organization disease fact sheets (who.int), general clinical description.",
+     "evidence": "curated"
+    },
+    "infectious_period": {
+     "value": 5.0,
+     "low": 3.0,
+     "high": 14.0,
+     "source": "Mukandavire Z, Liao S, Wang J, Gaff H, Smith DL, Morris JG. Estimating the reproductive numbers for the 2008-2009 cholera outbreaks in Zimbabwe. PNAS 2011;108:8767-8772.",
+     "evidence": "curated"
+    },
+    "incubation_period": {
+     "value": 1.4,
+     "low": 0.5,
+     "high": 5.0,
+     "source": "World Health Organization disease fact sheets (who.int), general clinical description.",
+     "evidence": "curated"
+    },
+    "cfr": {
+     "value": 0.02,
+     "low": 0.001,
+     "high": 0.5,
+     "source": "World Health Organization disease fact sheets (who.int), general clinical description.",
+     "evidence": "curated",
+     "note": "Under 1% with prompt rehydration, far higher without."
+    },
+    "asymptomatic_fraction": {
+     "value": 0.75,
+     "low": 0.5,
+     "high": 0.9,
+     "source": "World Health Organization disease fact sheets (who.int), general clinical description.",
+     "evidence": "curated"
+    },
+    "dispersion_k": {
+     "value": 0.5,
+     "low": 0.2,
+     "high": 1.0,
+     "source": "Lloyd-Smith JO, Schreiber SJ, Kopp PE, Getz WM. Superspreading and the effect of individual variation on disease emergence. Nature 2005;438:355-359.",
+     "evidence": "curated"
+    },
+    "immunity_years": {
+     "value": 3.0,
+     "low": 1.0,
+     "high": 10.0,
+     "source": "World Health Organization disease fact sheets (who.int), general clinical description.",
+     "evidence": "curated"
+    },
+    "vaccine_efficacy": {
+     "value": 0.65,
+     "low": 0.4,
+     "high": 0.8,
+     "source": "World Health Organization disease fact sheets (who.int), general clinical description.",
+     "evidence": "curated"
+    }
+   }
+  },
+  {
+   "key": "common_cold_coronavirus",
+   "name": "Common Cold Coronavirus",
+   "pathogen": "",
+   "route": "respiratory",
+   "route_description": "Breathing, coughing and sneezing, including droplets and aerosols.",
+   "notes": "",
+   "person_to_person": true,
+   "severity_by_age": null,
+   "parameters": {
+    "incubation_period": {
+     "value": 3.2,
+     "low": 3.2,
+     "high": 3.2,
+     "source": "Lessler et al. Incubation periods of acute respiratory viral infections: a systematic review. The Lancet Infectious Diseases 2009. doi:10.1016/S1473-3099(09)70069-6",
+     "evidence": "published study"
+    },
+    "latent_period": {
+     "value": 2.2,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "infectious_period": {
+     "value": 7.0,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "r0": {
+     "value": 2.0,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "cfr": {
+     "value": 0.01,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "asymptomatic_fraction": {
+     "value": 0.2,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "dispersion_k": {
+     "value": 0.5,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "vaccine_efficacy": {
+     "value": 0.0,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "immunity_years": {
+     "value": null,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    }
+   }
+  },
+  {
+   "key": "covid_ancestral",
+   "name": "COVID-19 (2020 virus)",
+   "pathogen": "SARS-CoV-2 (ancestral)",
+   "route": "respiratory",
+   "route_description": "Breathing, coughing and sneezing, including droplets and aerosols.",
+   "notes": "The virus as it spread in early 2020, before vaccines and before later variants.",
+   "person_to_person": true,
+   "severity_by_age": [
+    "exponential",
+    5.37e-06,
+    0.1207,
+    "Levin et al. fitted log10(IFR percent) = -3.27 + 0.0524 x age, which is this curve exactly: 0.046% at 45, 4.6% at 75, 15% at 85."
+   ],
+   "parameters": {
+    "r0": {
+     "value": 2.8,
+     "low": 2.0,
+     "high": 3.6,
+     "source": "Verity R, Okell LC, Dorigatti I, et al. Estimates of the severity of coronavirus disease 2019: a model-based analysis. Lancet Infect Dis 2020;20:669-677.",
+     "evidence": "curated"
+    },
+    "latent_period": {
+     "value": 3.0,
+     "low": 2.0,
+     "high": 5.0,
+     "source": "Verity R, Okell LC, Dorigatti I, et al. Estimates of the severity of coronavirus disease 2019: a model-based analysis. Lancet Infect Dis 2020;20:669-677.",
+     "evidence": "curated"
+    },
+    "infectious_period": {
+     "value": 7.0,
+     "low": 5.0,
+     "high": 10.0,
+     "source": "Verity R, Okell LC, Dorigatti I, et al. Estimates of the severity of coronavirus disease 2019: a model-based analysis. Lancet Infect Dis 2020;20:669-677.",
+     "evidence": "curated"
+    },
+    "incubation_period": {
+     "value": 5.1,
+     "low": 4.0,
+     "high": 7.0,
+     "source": "Verity R, Okell LC, Dorigatti I, et al. Estimates of the severity of coronavirus disease 2019: a model-based analysis. Lancet Infect Dis 2020;20:669-677.",
+     "evidence": "curated"
+    },
+    "cfr": {
+     "value": 0.01,
+     "low": 0.005,
+     "high": 0.02,
+     "source": "Levin AT, Hanage WP, Owusu-Boaitey N, et al. Assessing the age specificity of infection fatality rates for COVID-19. Eur J Epidemiol 2020;35:1123-1138.",
+     "evidence": "curated",
+     "note": "Deaths per infection, averaged over all ages."
+    },
+    "asymptomatic_fraction": {
+     "value": 0.3,
+     "low": 0.15,
+     "high": 0.45,
+     "source": "Verity R, Okell LC, Dorigatti I, et al. Estimates of the severity of coronavirus disease 2019: a model-based analysis. Lancet Infect Dis 2020;20:669-677.",
+     "evidence": "curated"
+    },
+    "dispersion_k": {
+     "value": 0.1,
+     "low": 0.05,
+     "high": 0.2,
+     "source": "Endo A, Abbott S, Kucharski AJ, Funk S. Estimating the overdispersion in COVID-19 transmission using outbreak sizes outside China. Wellcome Open Res 2020;5:67.",
+     "evidence": "curated",
+     "note": "About 10% of cases caused 80% of transmission."
+    },
+    "immunity_years": {
+     "value": 1.0,
+     "low": 0.5,
+     "high": 3.0,
+     "source": "Levin AT, Hanage WP, Owusu-Boaitey N, et al. Assessing the age specificity of infection fatality rates for COVID-19. Eur J Epidemiol 2020;35:1123-1138.",
+     "evidence": "curated"
+    },
+    "vaccine_efficacy": {
+     "value": 0.9,
+     "low": 0.7,
+     "high": 0.95,
+     "source": "Levin AT, Hanage WP, Owusu-Boaitey N, et al. Assessing the age specificity of infection fatality rates for COVID-19. Eur J Epidemiol 2020;35:1123-1138.",
+     "evidence": "curated"
+    },
+    "serial_interval": {
+     "value": 4.6,
+     "low": 4.0,
+     "high": 5.2,
+     "source": "epiparameterDB, median of 4 studies including: Alene et al. Serial interval and incubation period of COVID-19: a systematic review and meta-analysis. BMC Infectious Diseases 2021. doi:10.1186/s12879-021-05950-x",
+     "evidence": "published study"
+    }
+   }
+  },
+  {
+   "key": "covid_omicron",
+   "name": "COVID-19 (Omicron)",
+   "pathogen": "SARS-CoV-2 (B.1.1.529)",
+   "route": "respiratory",
+   "route_description": "Breathing, coughing and sneezing, including droplets and aerosols.",
+   "notes": "Far more transmissible than the 2020 virus and better at evading immunity, but less severe for each infection.",
+   "person_to_person": true,
+   "severity_by_age": [
+    "exponential",
+    5.37e-07,
+    0.1207,
+    "The same shape as the 2020 virus, shifted down roughly tenfold, as reported for Omicron."
+   ],
+   "parameters": {
+    "r0": {
+     "value": 9.5,
+     "low": 5.0,
+     "high": 14.0,
+     "source": "Verity R, Okell LC, Dorigatti I, et al. Estimates of the severity of coronavirus disease 2019: a model-based analysis. Lancet Infect Dis 2020;20:669-677.",
+     "evidence": "curated",
+     "note": "Estimates vary widely and depend on existing immunity."
+    },
+    "latent_period": {
+     "value": 2.0,
+     "low": 1.0,
+     "high": 3.0,
+     "source": "Verity R, Okell LC, Dorigatti I, et al. Estimates of the severity of coronavirus disease 2019: a model-based analysis. Lancet Infect Dis 2020;20:669-677.",
+     "evidence": "curated"
+    },
+    "infectious_period": {
+     "value": 5.0,
+     "low": 3.0,
+     "high": 8.0,
+     "source": "Verity R, Okell LC, Dorigatti I, et al. Estimates of the severity of coronavirus disease 2019: a model-based analysis. Lancet Infect Dis 2020;20:669-677.",
+     "evidence": "curated"
+    },
+    "incubation_period": {
+     "value": 3.4,
+     "low": 2.0,
+     "high": 5.0,
+     "source": "Verity R, Okell LC, Dorigatti I, et al. Estimates of the severity of coronavirus disease 2019: a model-based analysis. Lancet Infect Dis 2020;20:669-677.",
+     "evidence": "curated"
+    },
+    "cfr": {
+     "value": 0.001,
+     "low": 0.0003,
+     "high": 0.003,
+     "source": "Levin AT, Hanage WP, Owusu-Boaitey N, et al. Assessing the age specificity of infection fatality rates for COVID-19. Eur J Epidemiol 2020;35:1123-1138.",
+     "evidence": "curated"
+    },
+    "asymptomatic_fraction": {
+     "value": 0.4,
+     "low": 0.25,
+     "high": 0.6,
+     "source": "Verity R, Okell LC, Dorigatti I, et al. Estimates of the severity of coronavirus disease 2019: a model-based analysis. Lancet Infect Dis 2020;20:669-677.",
+     "evidence": "curated"
+    },
+    "dispersion_k": {
+     "value": 0.3,
+     "low": 0.1,
+     "high": 0.6,
+     "source": "Endo A, Abbott S, Kucharski AJ, Funk S. Estimating the overdispersion in COVID-19 transmission using outbreak sizes outside China. Wellcome Open Res 2020;5:67.",
+     "evidence": "curated"
+    },
+    "immunity_years": {
+     "value": 0.5,
+     "low": 0.25,
+     "high": 1.5,
+     "source": "Levin AT, Hanage WP, Owusu-Boaitey N, et al. Assessing the age specificity of infection fatality rates for COVID-19. Eur J Epidemiol 2020;35:1123-1138.",
+     "evidence": "curated"
+    },
+    "vaccine_efficacy": {
+     "value": 0.5,
+     "low": 0.2,
+     "high": 0.7,
+     "source": "Levin AT, Hanage WP, Owusu-Boaitey N, et al. Assessing the age specificity of infection fatality rates for COVID-19. Eur J Epidemiol 2020;35:1123-1138.",
+     "evidence": "curated",
+     "note": "Against infection; higher against severe disease."
+    }
+   }
+  },
+  {
+   "key": "dengue",
+   "name": "Dengue",
+   "pathogen": "",
+   "route": "respiratory",
+   "route_description": "Breathing, coughing and sneezing, including droplets and aerosols.",
+   "notes": "",
+   "person_to_person": true,
+   "severity_by_age": null,
+   "parameters": {
+    "incubation_period": {
+     "value": 5.97,
+     "low": 5.3,
+     "high": 15,
+     "source": "epiparameterDB, median of 5 studies including: Chan et al. The Incubation Periods of Dengue Viruses. PLoS One 2012. doi:10.1371/journal.pone.0050972",
+     "evidence": "published study"
+    },
+    "latent_period": {
+     "value": 4.97,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "infectious_period": {
+     "value": 7.0,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "r0": {
+     "value": 2.0,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "cfr": {
+     "value": 0.01,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "asymptomatic_fraction": {
+     "value": 0.2,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "dispersion_k": {
+     "value": 0.5,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "vaccine_efficacy": {
+     "value": 0.0,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "immunity_years": {
+     "value": null,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    }
+   }
+  },
+  {
+   "key": "diphtheria",
+   "name": "Diphtheria",
+   "pathogen": "Corynebacterium diphtheriae",
+   "route": "respiratory",
+   "route_description": "Breathing, coughing and sneezing, including droplets and aerosols.",
+   "notes": "Rare where vaccination is high, but returns during conflicts and vaccination gaps.",
+   "person_to_person": true,
+   "severity_by_age": null,
+   "parameters": {
+    "r0": {
+     "value": 2.6,
+     "low": 1.7,
+     "high": 4.3,
+     "source": "Truelove SA, Keegan LT, Moss WJ, et al. Clinical and epidemiological aspects of diphtheria: a systematic review. Clin Infect Dis 2020;71:89-97.",
+     "evidence": "curated"
+    },
+    "latent_period": {
+     "value": 2.0,
+     "low": 1.0,
+     "high": 4.0,
+     "source": "Truelove SA, Keegan LT, Moss WJ, et al. Clinical and epidemiological aspects of diphtheria: a systematic review. Clin Infect Dis 2020;71:89-97.",
+     "evidence": "curated"
+    },
+    "infectious_period": {
+     "value": 14.0,
+     "low": 7.0,
+     "high": 21.0,
+     "source": "Truelove SA, Keegan LT, Moss WJ, et al. Clinical and epidemiological aspects of diphtheria: a systematic review. Clin Infect Dis 2020;71:89-97.",
+     "evidence": "curated"
+    },
+    "incubation_period": {
+     "value": 3.0,
+     "low": 1.0,
+     "high": 7.0,
+     "source": "Truelove SA, Keegan LT, Moss WJ, et al. Clinical and epidemiological aspects of diphtheria: a systematic review. Clin Infect Dis 2020;71:89-97.",
+     "evidence": "curated"
+    },
+    "cfr": {
+     "value": 0.1,
+     "low": 0.05,
+     "high": 0.3,
+     "source": "Truelove SA, Keegan LT, Moss WJ, et al. Clinical and epidemiological aspects of diphtheria: a systematic review. Clin Infect Dis 2020;71:89-97.",
+     "evidence": "curated",
+     "note": "Without antitoxin; lower with treatment."
+    },
+    "asymptomatic_fraction": {
+     "value": 0.5,
+     "low": 0.3,
+     "high": 0.7,
+     "source": "Truelove SA, Keegan LT, Moss WJ, et al. Clinical and epidemiological aspects of diphtheria: a systematic review. Clin Infect Dis 2020;71:89-97.",
+     "evidence": "curated"
+    },
+    "dispersion_k": {
+     "value": 0.5,
+     "low": 0.2,
+     "high": 1.0,
+     "source": "Lloyd-Smith JO, Schreiber SJ, Kopp PE, Getz WM. Superspreading and the effect of individual variation on disease emergence. Nature 2005;438:355-359.",
+     "evidence": "curated"
+    },
+    "immunity_years": {
+     "value": 10.0,
+     "low": 5.0,
+     "high": 20.0,
+     "source": "CDC. Epidemiology and Prevention of Vaccine-Preventable Diseases (Pink Book), 14th ed., 2021.",
+     "evidence": "curated"
+    },
+    "vaccine_efficacy": {
+     "value": 0.87,
+     "low": 0.8,
+     "high": 0.95,
+     "source": "Truelove SA, Keegan LT, Moss WJ, et al. Clinical and epidemiological aspects of diphtheria: a systematic review. Clin Infect Dis 2020;71:89-97.",
+     "evidence": "curated"
+    }
+   }
+  },
+  {
+   "key": "ebola",
+   "name": "Ebola",
+   "pathogen": "Ebola virus",
+   "route": "contact",
+   "route_description": "Close physical contact or body fluids.",
+   "notes": "Values are medians across the published estimates collected in the epireview systematic review of Ebola.",
+   "person_to_person": true,
+   "severity_by_age": null,
+   "parameters": {
+    "r0": {
+     "value": 1.76,
+     "low": 1.29,
+     "high": 2.05,
+     "source": "epireview systematic review of Ebola (516 articles reviewed); median of extracted estimates. Imperial College London, MIT/CC0.",
+     "evidence": "systematic review",
+     "note": "Median across 91 published estimates."
+    },
+    "cfr": {
+     "value": 0.575,
+     "low": 0.561,
+     "high": 0.728,
+     "source": "epireview systematic review of Ebola (516 articles reviewed); median of extracted estimates. Imperial College London, MIT/CC0.",
+     "evidence": "systematic review",
+     "note": "Median across 133 published estimates."
+    },
+    "incubation_period": {
+     "value": 9.5,
+     "low": 3.0,
+     "high": 17.0,
+     "source": "epireview systematic review of Ebola (516 articles reviewed); median of extracted estimates. Imperial College London, MIT/CC0.",
+     "evidence": "systematic review",
+     "note": "Median across 27 published estimates."
+    },
+    "infectious_period": {
+     "value": 6.75,
+     "low": 3.75,
+     "high": 10.79,
+     "source": "epireview systematic review of Ebola (516 articles reviewed); median of extracted estimates. Imperial College London, MIT/CC0.",
+     "evidence": "systematic review",
+     "note": "Median across 14 published estimates."
+    },
+    "latent_period": {
+     "value": 5.45,
+     "low": 7.41,
+     "high": 38.625,
+     "source": "epireview systematic review of Ebola (516 articles reviewed); median of extracted estimates. Imperial College London, MIT/CC0.",
+     "evidence": "systematic review",
+     "note": "Median across 6 published estimates."
+    },
+    "serial_interval": {
+     "value": 13.7,
+     "low": 8.2,
+     "high": 15.8,
+     "source": "epireview systematic review of Ebola (516 articles reviewed); median of extracted estimates. Imperial College London, MIT/CC0.",
+     "evidence": "systematic review",
+     "note": "Median across 15 published estimates."
+    },
+    "dispersion_k": {
+     "value": 0.34,
+     "low": 0.195,
+     "high": 0.35,
+     "source": "epireview systematic review of Ebola (516 articles reviewed); median of extracted estimates. Imperial College London, MIT/CC0.",
+     "evidence": "systematic review",
+     "note": "Median across 14 published estimates."
+    },
+    "asymptomatic_fraction": {
+     "value": 0.2,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "vaccine_efficacy": {
+     "value": 0.0,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "immunity_years": {
+     "value": null,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    }
+   }
+  },
+  {
+   "key": "hantavirus",
+   "name": "Hantavirus",
+   "pathogen": "",
+   "route": "respiratory",
+   "route_description": "Breathing, coughing and sneezing, including droplets and aerosols.",
+   "notes": "",
+   "person_to_person": true,
+   "severity_by_age": null,
+   "parameters": {
+    "dispersion_k": {
+     "value": 1.66,
+     "low": 1.66,
+     "high": 1.66,
+     "source": "Lloyd-Smith et al. Superspreading and the effect of individual variation on disease emergence. Nature 2005. doi:10.1038/nature04153",
+     "evidence": "published study"
+    },
+    "infectious_period": {
+     "value": 7.0,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "r0": {
+     "value": 2.0,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "latent_period": {
+     "value": 3.0,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "incubation_period": {
+     "value": 4.0,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "cfr": {
+     "value": 0.01,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "asymptomatic_fraction": {
+     "value": 0.2,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "vaccine_efficacy": {
+     "value": 0.0,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "immunity_years": {
+     "value": null,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    }
+   }
+  },
+  {
+   "key": "hepatitis_a",
+   "name": "Hepatitis A",
+   "pathogen": "Hepatitis A virus",
+   "route": "faecal_oral",
+   "route_description": "Contaminated food, water or hands.",
+   "notes": "Usually mild in children and more serious in adults. Immunity is lifelong.",
+   "person_to_person": true,
+   "severity_by_age": null,
+   "parameters": {
+    "r0": {
+     "value": 2.5,
+     "low": 1.5,
+     "high": 5.0,
+     "source": "World Health Organization disease fact sheets (who.int), general clinical description.",
+     "evidence": "curated"
+    },
+    "latent_period": {
+     "value": 21.0,
+     "low": 14.0,
+     "high": 28.0,
+     "source": "CDC. Epidemiology and Prevention of Vaccine-Preventable Diseases (Pink Book), 14th ed., 2021.",
+     "evidence": "curated"
+    },
+    "infectious_period": {
+     "value": 21.0,
+     "low": 14.0,
+     "high": 30.0,
+     "source": "CDC. Epidemiology and Prevention of Vaccine-Preventable Diseases (Pink Book), 14th ed., 2021.",
+     "evidence": "curated"
+    },
+    "incubation_period": {
+     "value": 28.0,
+     "low": 15.0,
+     "high": 50.0,
+     "source": "CDC. Epidemiology and Prevention of Vaccine-Preventable Diseases (Pink Book), 14th ed., 2021.",
+     "evidence": "curated"
+    },
+    "cfr": {
+     "value": 0.003,
+     "low": 0.0001,
+     "high": 0.02,
+     "source": "CDC. Epidemiology and Prevention of Vaccine-Preventable Diseases (Pink Book), 14th ed., 2021.",
+     "evidence": "curated",
+     "note": "Rises with age."
+    },
+    "asymptomatic_fraction": {
+     "value": 0.5,
+     "low": 0.3,
+     "high": 0.9,
+     "source": "CDC. Epidemiology and Prevention of Vaccine-Preventable Diseases (Pink Book), 14th ed., 2021.",
+     "evidence": "curated",
+     "note": "Most infections in young children are silent."
+    },
+    "dispersion_k": {
+     "value": 0.5,
+     "low": 0.2,
+     "high": 1.0,
+     "source": "Lloyd-Smith JO, Schreiber SJ, Kopp PE, Getz WM. Superspreading and the effect of individual variation on disease emergence. Nature 2005;438:355-359.",
+     "evidence": "curated"
+    },
+    "immunity_years": {
+     "value": null,
+     "low": null,
+     "high": null,
+     "source": "CDC. Epidemiology and Prevention of Vaccine-Preventable Diseases (Pink Book), 14th ed., 2021.",
+     "evidence": "curated",
+     "note": "Lifelong."
+    },
+    "vaccine_efficacy": {
+     "value": 0.95,
+     "low": 0.9,
+     "high": 0.99,
+     "source": "CDC. Epidemiology and Prevention of Vaccine-Preventable Diseases (Pink Book), 14th ed., 2021.",
+     "evidence": "curated"
+    }
+   }
+  },
+  {
+   "key": "hiv",
+   "name": "HIV",
+   "pathogen": "Human immunodeficiency virus",
+   "route": "sexual",
+   "route_description": "Sexual contact. Spread depends on partnership patterns these models do not have.",
+   "notes": "Spread depends on sexual partnerships and needle sharing, which these models do not have. Treat any result as an analogy only.",
+   "person_to_person": true,
+   "severity_by_age": null,
+   "parameters": {
+    "r0": {
+     "value": 3.0,
+     "low": 2.0,
+     "high": 5.0,
+     "source": "Hollingsworth TD, Anderson RM, Fraser C. HIV-1 transmission, by stage of infection. J Infect Dis 2008;198:687-693.",
+     "evidence": "curated",
+     "note": "Depends entirely on the population and behaviour."
+    },
+    "latent_period": {
+     "value": 14.0,
+     "low": 7.0,
+     "high": 30.0,
+     "source": "Hollingsworth TD, Anderson RM, Fraser C. HIV-1 transmission, by stage of infection. J Infect Dis 2008;198:687-693.",
+     "evidence": "curated"
+    },
+    "infectious_period": {
+     "value": 3650.0,
+     "low": 1825.0,
+     "high": 5475.0,
+     "source": "Hollingsworth TD, Anderson RM, Fraser C. HIV-1 transmission, by stage of infection. J Infect Dis 2008;198:687-693.",
+     "evidence": "curated",
+     "note": "Lifelong without treatment; infectiousness is highest in the first months and again in late disease."
+    },
+    "incubation_period": {
+     "value": 3650.0,
+     "low": 1825.0,
+     "high": 5475.0,
+     "source": "Hollingsworth TD, Anderson RM, Fraser C. HIV-1 transmission, by stage of infection. J Infect Dis 2008;198:687-693.",
+     "evidence": "curated",
+     "note": "To AIDS, untreated."
+    },
+    "cfr": {
+     "value": 0.9,
+     "low": 0.5,
+     "high": 0.99,
+     "source": "World Health Organization disease fact sheets (who.int), general clinical description.",
+     "evidence": "curated",
+     "note": "Untreated. With treatment, life expectancy is near normal."
+    },
+    "asymptomatic_fraction": {
+     "value": 0.0,
+     "low": null,
+     "high": null,
+     "source": "World Health Organization disease fact sheets (who.int), general clinical description.",
+     "evidence": "curated",
+     "note": "Infection is lifelong, but symptoms take years."
+    },
+    "dispersion_k": {
+     "value": 0.2,
+     "low": 0.05,
+     "high": 0.5,
+     "source": "Lloyd-Smith JO, Schreiber SJ, Kopp PE, Getz WM. Superspreading and the effect of individual variation on disease emergence. Nature 2005;438:355-359.",
+     "evidence": "curated"
+    },
+    "immunity_years": {
+     "value": null,
+     "low": null,
+     "high": null,
+     "source": "World Health Organization disease fact sheets (who.int), general clinical description.",
+     "evidence": "curated",
+     "note": "No immunity; infection is not cleared."
+    },
+    "vaccine_efficacy": {
+     "value": 0.0,
+     "low": null,
+     "high": null,
+     "source": "World Health Organization disease fact sheets (who.int), general clinical description.",
+     "evidence": "curated",
+     "note": "No licensed vaccine."
+    }
+   }
+  },
+  {
+   "key": "influenza_1918",
+   "name": "Influenza (1918 pandemic)",
+   "pathogen": "Influenza A/H1N1 (1918)",
+   "route": "respiratory",
+   "route_description": "Breathing, coughing and sneezing, including droplets and aerosols.",
+   "notes": "The 1918 pandemic killed an unusually high share of young adults.",
+   "person_to_person": true,
+   "severity_by_age": null,
+   "parameters": {
+    "r0": {
+     "value": 2.0,
+     "low": 1.5,
+     "high": 3.0,
+     "source": "Mills CE, Robins JM, Lipsitch M. Transmissibility of 1918 pandemic influenza. Nature 2004;432:904-906.",
+     "evidence": "curated",
+     "note": "Estimated from mortality data in US cities."
+    },
+    "latent_period": {
+     "value": 1.0,
+     "low": 0.5,
+     "high": 2.0,
+     "source": "Mills CE, Robins JM, Lipsitch M. Transmissibility of 1918 pandemic influenza. Nature 2004;432:904-906.",
+     "evidence": "curated"
+    },
+    "infectious_period": {
+     "value": 3.0,
+     "low": 2.0,
+     "high": 5.0,
+     "source": "Mills CE, Robins JM, Lipsitch M. Transmissibility of 1918 pandemic influenza. Nature 2004;432:904-906.",
+     "evidence": "curated"
+    },
+    "incubation_period": {
+     "value": 2.0,
+     "low": 1.0,
+     "high": 4.0,
+     "source": "Vink MA, Bootsma MCJ, Wallinga J. Serial intervals of respiratory infectious diseases: a systematic review and analysis. Am J Epidemiol 2014;180:865-875.",
+     "evidence": "curated"
+    },
+    "cfr": {
+     "value": 0.025,
+     "low": 0.01,
+     "high": 0.1,
+     "source": "Mills CE, Robins JM, Lipsitch M. Transmissibility of 1918 pandemic influenza. Nature 2004;432:904-906.",
+     "evidence": "curated"
+    },
+    "asymptomatic_fraction": {
+     "value": 0.3,
+     "low": 0.1,
+     "high": 0.5,
+     "source": "Biggerstaff M, Cauchemez S, Reed C, Gambhir M, Finelli L. Estimates of the reproduction number for seasonal, pandemic, and zoonotic influenza: a systematic review. BMC Infect Dis 2014;14:480.",
+     "evidence": "curated"
+    },
+    "dispersion_k": {
+     "value": 1.0,
+     "low": 0.5,
+     "high": 2.0,
+     "source": "Lloyd-Smith JO, Schreiber SJ, Kopp PE, Getz WM. Superspreading and the effect of individual variation on disease emergence. Nature 2005;438:355-359.",
+     "evidence": "curated"
+    },
+    "immunity_years": {
+     "value": null,
+     "low": null,
+     "high": null,
+     "source": "Mills CE, Robins JM, Lipsitch M. Transmissibility of 1918 pandemic influenza. Nature 2004;432:904-906.",
+     "evidence": "curated",
+     "note": "Assumed lasting against the same strain."
+    },
+    "vaccine_efficacy": {
+     "value": 0.0,
+     "low": null,
+     "high": null,
+     "source": "Mills CE, Robins JM, Lipsitch M. Transmissibility of 1918 pandemic influenza. Nature 2004;432:904-906.",
+     "evidence": "curated",
+     "note": "No vaccine existed."
+    }
+   }
+  },
+  {
+   "key": "influenza_h1n1_2009",
+   "name": "Influenza (2009 pandemic)",
+   "pathogen": "Influenza A/H1N1pdm09",
+   "route": "respiratory",
+   "route_description": "Breathing, coughing and sneezing, including droplets and aerosols.",
+   "notes": "Spread worldwide in 2009 but was mild for most people.",
+   "person_to_person": true,
+   "severity_by_age": null,
+   "parameters": {
+    "r0": {
+     "value": 1.46,
+     "low": 1.3,
+     "high": 1.7,
+     "source": "Biggerstaff M, Cauchemez S, Reed C, Gambhir M, Finelli L. Estimates of the reproduction number for seasonal, pandemic, and zoonotic influenza: a systematic review. BMC Infect Dis 2014;14:480.",
+     "evidence": "curated",
+     "note": "Median of published estimates for the 2009 pandemic."
+    },
+    "latent_period": {
+     "value": 1.0,
+     "low": 0.5,
+     "high": 2.0,
+     "source": "Vink MA, Bootsma MCJ, Wallinga J. Serial intervals of respiratory infectious diseases: a systematic review and analysis. Am J Epidemiol 2014;180:865-875.",
+     "evidence": "curated"
+    },
+    "infectious_period": {
+     "value": 4.0,
+     "low": 2.0,
+     "high": 6.0,
+     "source": "Biggerstaff M, Cauchemez S, Reed C, Gambhir M, Finelli L. Estimates of the reproduction number for seasonal, pandemic, and zoonotic influenza: a systematic review. BMC Infect Dis 2014;14:480.",
+     "evidence": "curated"
+    },
+    "incubation_period": {
+     "value": 2.0,
+     "low": 1.0,
+     "high": 4.0,
+     "source": "Vink MA, Bootsma MCJ, Wallinga J. Serial intervals of respiratory infectious diseases: a systematic review and analysis. Am J Epidemiol 2014;180:865-875.",
+     "evidence": "curated"
+    },
+    "cfr": {
+     "value": 0.0002,
+     "low": 0.0001,
+     "high": 0.001,
+     "source": "Biggerstaff M, Cauchemez S, Reed C, Gambhir M, Finelli L. Estimates of the reproduction number for seasonal, pandemic, and zoonotic influenza: a systematic review. BMC Infect Dis 2014;14:480.",
+     "evidence": "curated"
+    },
+    "asymptomatic_fraction": {
+     "value": 0.35,
+     "low": 0.2,
+     "high": 0.5,
+     "source": "Biggerstaff M, Cauchemez S, Reed C, Gambhir M, Finelli L. Estimates of the reproduction number for seasonal, pandemic, and zoonotic influenza: a systematic review. BMC Infect Dis 2014;14:480.",
+     "evidence": "curated"
+    },
+    "dispersion_k": {
+     "value": 1.0,
+     "low": 0.5,
+     "high": 2.0,
+     "source": "Lloyd-Smith JO, Schreiber SJ, Kopp PE, Getz WM. Superspreading and the effect of individual variation on disease emergence. Nature 2005;438:355-359.",
+     "evidence": "curated"
+    },
+    "immunity_years": {
+     "value": 5.0,
+     "low": 2.0,
+     "high": 10.0,
+     "source": "CDC. Epidemiology and Prevention of Vaccine-Preventable Diseases (Pink Book), 14th ed., 2021.",
+     "evidence": "curated"
+    },
+    "vaccine_efficacy": {
+     "value": 0.6,
+     "low": 0.4,
+     "high": 0.8,
+     "source": "CDC. Epidemiology and Prevention of Vaccine-Preventable Diseases (Pink Book), 14th ed., 2021.",
+     "evidence": "curated"
+    }
+   }
+  },
+  {
+   "key": "influenza_seasonal",
+   "name": "Influenza (seasonal)",
+   "pathogen": "Influenza A/B",
+   "route": "respiratory",
+   "route_description": "Breathing, coughing and sneezing, including droplets and aerosols.",
+   "notes": "Changes every year, so previous immunity only partly protects.",
+   "person_to_person": true,
+   "severity_by_age": [
+    "exponential",
+    2.5e-05,
+    0.055,
+    "Deaths rise sharply with age; this curve is fitted to the usual pattern of influenza mortality, not to one study."
+   ],
+   "parameters": {
+    "r0": {
+     "value": 1.28,
+     "low": 1.19,
+     "high": 1.37,
+     "source": "Biggerstaff M, Cauchemez S, Reed C, Gambhir M, Finelli L. Estimates of the reproduction number for seasonal, pandemic, and zoonotic influenza: a systematic review. BMC Infect Dis 2014;14:480.",
+     "evidence": "curated",
+     "note": "Median of published estimates for seasonal influenza."
+    },
+    "latent_period": {
+     "value": 1.0,
+     "low": 0.5,
+     "high": 2.0,
+     "source": "Vink MA, Bootsma MCJ, Wallinga J. Serial intervals of respiratory infectious diseases: a systematic review and analysis. Am J Epidemiol 2014;180:865-875.",
+     "evidence": "curated"
+    },
+    "infectious_period": {
+     "value": 3.8,
+     "low": 2.0,
+     "high": 6.0,
+     "source": "Biggerstaff M, Cauchemez S, Reed C, Gambhir M, Finelli L. Estimates of the reproduction number for seasonal, pandemic, and zoonotic influenza: a systematic review. BMC Infect Dis 2014;14:480.",
+     "evidence": "curated"
+    },
+    "incubation_period": {
+     "value": 1.9,
+     "low": 1.0,
+     "high": 4.0,
+     "source": "Vink MA, Bootsma MCJ, Wallinga J. Serial intervals of respiratory infectious diseases: a systematic review and analysis. Am J Epidemiol 2014;180:865-875.",
+     "evidence": "curated"
+    },
+    "cfr": {
+     "value": 0.001,
+     "low": 0.0001,
+     "high": 0.01,
+     "source": "CDC. Epidemiology and Prevention of Vaccine-Preventable Diseases (Pink Book), 14th ed., 2021.",
+     "evidence": "curated",
+     "note": "Strongly dependent on age."
+    },
+    "asymptomatic_fraction": {
+     "value": 0.33,
+     "low": 0.1,
+     "high": 0.5,
+     "source": "Biggerstaff M, Cauchemez S, Reed C, Gambhir M, Finelli L. Estimates of the reproduction number for seasonal, pandemic, and zoonotic influenza: a systematic review. BMC Infect Dis 2014;14:480.",
+     "evidence": "curated"
+    },
+    "dispersion_k": {
+     "value": 1.0,
+     "low": 0.5,
+     "high": 2.0,
+     "source": "Lloyd-Smith JO, Schreiber SJ, Kopp PE, Getz WM. Superspreading and the effect of individual variation on disease emergence. Nature 2005;438:355-359.",
+     "evidence": "curated"
+    },
+    "immunity_years": {
+     "value": 2.0,
+     "low": 0.5,
+     "high": 5.0,
+     "source": "CDC. Epidemiology and Prevention of Vaccine-Preventable Diseases (Pink Book), 14th ed., 2021.",
+     "evidence": "curated",
+     "note": "Against the same strain; new strains evade it."
+    },
+    "vaccine_efficacy": {
+     "value": 0.45,
+     "low": 0.2,
+     "high": 0.6,
+     "source": "CDC. Epidemiology and Prevention of Vaccine-Preventable Diseases (Pink Book), 14th ed., 2021.",
+     "evidence": "curated",
+     "note": "Varies by season and match to circulating strains."
+    },
+    "serial_interval": {
+     "value": 2.51,
+     "low": 2.51,
+     "high": 2.51,
+     "source": "Ghani et al. The Early Transmission Dynamics of H1N1pdm Influenza in the United Kingdom. PLoS Currents 2009. doi:10.1371/currents.RRN1130",
+     "evidence": "published study"
+    }
+   }
+  },
+  {
+   "key": "japanese_encephalitis",
+   "name": "Japanese Encephalitis",
+   "pathogen": "",
+   "route": "respiratory",
+   "route_description": "Breathing, coughing and sneezing, including droplets and aerosols.",
+   "notes": "",
+   "person_to_person": true,
+   "severity_by_age": null,
+   "parameters": {
+    "incubation_period": {
+     "value": 8.4,
+     "low": 8.4,
+     "high": 8.4,
+     "source": "Rudolph et al. Incubation periods of mosquito-borne viral infections: a systematic review. The American Journal of Tropical Medicine and Hygiene 2014. doi:10.4269/ajtmh.13-0403",
+     "evidence": "published study"
+    },
+    "latent_period": {
+     "value": 7.4,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "infectious_period": {
+     "value": 7.0,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "r0": {
+     "value": 2.0,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "cfr": {
+     "value": 0.01,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "asymptomatic_fraction": {
+     "value": 0.2,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "dispersion_k": {
+     "value": 0.5,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "vaccine_efficacy": {
+     "value": 0.0,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "immunity_years": {
+     "value": null,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    }
+   }
+  },
+  {
+   "key": "lassa",
+   "name": "Lassa fever",
+   "pathogen": "Lassa virus",
+   "route": "animal",
+   "route_description": "Caught from animals. Person-to-person spread is limited or absent.",
+   "notes": "Values are medians across the published estimates collected in the epireview systematic review of Lassa fever.",
+   "person_to_person": false,
+   "severity_by_age": null,
+   "parameters": {
+    "r0": {
+     "value": 1.2534,
+     "low": 1.1299,
+     "high": 1.395,
+     "source": "epireview systematic review of Lassa fever (193 articles reviewed); median of extracted estimates. Imperial College London, MIT/CC0.",
+     "evidence": "systematic review",
+     "note": "Median across 4 published estimates."
+    },
+    "cfr": {
+     "value": 0.316,
+     "low": 0.1045,
+     "high": 0.173,
+     "source": "epireview systematic review of Lassa fever (193 articles reviewed); median of extracted estimates. Imperial College London, MIT/CC0.",
+     "evidence": "systematic review",
+     "note": "Median across 75 published estimates."
+    },
+    "incubation_period": {
+     "value": 10.0,
+     "low": 5.0,
+     "high": 18.0,
+     "source": "epireview systematic review of Lassa fever (193 articles reviewed); median of extracted estimates. Imperial College London, MIT/CC0.",
+     "evidence": "systematic review",
+     "note": "Median across 3 published estimates."
+    },
+    "latent_period": {
+     "value": 9.0,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "infectious_period": {
+     "value": 7.0,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "asymptomatic_fraction": {
+     "value": 0.2,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "dispersion_k": {
+     "value": 0.5,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "vaccine_efficacy": {
+     "value": 0.0,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "immunity_years": {
+     "value": null,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    }
+   }
+  },
+  {
+   "key": "malaria",
+   "name": "Malaria",
+   "pathogen": "Plasmodium falciparum",
+   "route": "vector",
+   "route_description": "Carried by mosquitoes or other animals. These models have no insects in them, so treat any result as a rough analogy only.",
+   "notes": "Carried by mosquitoes. These models have no mosquitoes, so results are only an analogy.",
+   "person_to_person": false,
+   "severity_by_age": null,
+   "parameters": {
+    "r0": {
+     "value": 50.0,
+     "low": 1.0,
+     "high": 3000.0,
+     "source": "Smith DL, McKenzie FE, Snow RW, Hay SI. Revisiting the basic reproductive number for malaria and its implications for malaria control. PLoS Biol 2007;5:e42.",
+     "evidence": "curated",
+     "note": "Estimates span orders of magnitude between places."
+    },
+    "latent_period": {
+     "value": 14.0,
+     "low": 10.0,
+     "high": 21.0,
+     "source": "Smith DL, McKenzie FE, Snow RW, Hay SI. Revisiting the basic reproductive number for malaria and its implications for malaria control. PLoS Biol 2007;5:e42.",
+     "evidence": "curated"
+    },
+    "infectious_period": {
+     "value": 180.0,
+     "low": 30.0,
+     "high": 365.0,
+     "source": "Smith DL, McKenzie FE, Snow RW, Hay SI. Revisiting the basic reproductive number for malaria and its implications for malaria control. PLoS Biol 2007;5:e42.",
+     "evidence": "curated"
+    },
+    "incubation_period": {
+     "value": 12.0,
+     "low": 7.0,
+     "high": 30.0,
+     "source": "Smith DL, McKenzie FE, Snow RW, Hay SI. Revisiting the basic reproductive number for malaria and its implications for malaria control. PLoS Biol 2007;5:e42.",
+     "evidence": "curated"
+    },
+    "cfr": {
+     "value": 0.002,
+     "low": 0.001,
+     "high": 0.2,
+     "source": "Smith DL, McKenzie FE, Snow RW, Hay SI. Revisiting the basic reproductive number for malaria and its implications for malaria control. PLoS Biol 2007;5:e42.",
+     "evidence": "curated"
+    },
+    "asymptomatic_fraction": {
+     "value": 0.5,
+     "low": 0.2,
+     "high": 0.8,
+     "source": "Smith DL, McKenzie FE, Snow RW, Hay SI. Revisiting the basic reproductive number for malaria and its implications for malaria control. PLoS Biol 2007;5:e42.",
+     "evidence": "curated"
+    },
+    "dispersion_k": {
+     "value": 0.5,
+     "low": 0.1,
+     "high": 1.0,
+     "source": "Lloyd-Smith JO, Schreiber SJ, Kopp PE, Getz WM. Superspreading and the effect of individual variation on disease emergence. Nature 2005;438:355-359.",
+     "evidence": "curated"
+    },
+    "immunity_years": {
+     "value": 1.0,
+     "low": 0.5,
+     "high": 5.0,
+     "source": "Smith DL, McKenzie FE, Snow RW, Hay SI. Revisiting the basic reproductive number for malaria and its implications for malaria control. PLoS Biol 2007;5:e42.",
+     "evidence": "curated",
+     "note": "Partial immunity that fades without exposure."
+    },
+    "vaccine_efficacy": {
+     "value": 0.35,
+     "low": 0.2,
+     "high": 0.6,
+     "source": "Smith DL, McKenzie FE, Snow RW, Hay SI. Revisiting the basic reproductive number for malaria and its implications for malaria control. PLoS Biol 2007;5:e42.",
+     "evidence": "curated"
+    }
+   }
+  },
+  {
+   "key": "marburg",
+   "name": "Marburg",
+   "pathogen": "",
+   "route": "respiratory",
+   "route_description": "Breathing, coughing and sneezing, including droplets and aerosols.",
+   "notes": "",
+   "person_to_person": true,
+   "severity_by_age": null,
+   "parameters": {
+    "incubation_period": {
+     "value": 7,
+     "low": 7,
+     "high": 7,
+     "source": "Pavlin et al. Calculation of incubation period and serial interval from multiple outbreaks of Marburg virus disease. BMC Research Notes 2014. doi:10.1186/1756-0500-7-906",
+     "evidence": "published study"
+    },
+    "serial_interval": {
+     "value": 10.0,
+     "low": 9,
+     "high": 11,
+     "source": "epiparameterDB, median of 2 studies including: Pavlin et al. Calculation of incubation period and serial interval from multiple outbreaks of Marburg virus disease. BMC Research Notes 2014. doi:10.1186/1756-0500-7-906",
+     "evidence": "published study"
+    },
+    "latent_period": {
+     "value": 6,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "infectious_period": {
+     "value": 8.0,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "r0": {
+     "value": 2.0,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "cfr": {
+     "value": 0.01,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "asymptomatic_fraction": {
+     "value": 0.2,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "dispersion_k": {
+     "value": 0.5,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "vaccine_efficacy": {
+     "value": 0.0,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "immunity_years": {
+     "value": null,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    }
+   }
+  },
+  {
+   "key": "measles",
+   "name": "Measles",
+   "pathogen": "Measles morbillivirus",
+   "route": "respiratory",
+   "route_description": "Breathing, coughing and sneezing, including droplets and aerosols.",
+   "notes": "One of the most contagious human diseases. Immunity after infection is lifelong.",
+   "person_to_person": true,
+   "severity_by_age": null,
+   "parameters": {
+    "r0": {
+     "value": 15,
+     "low": 12,
+     "high": 18,
+     "source": "Guerra FM, Bolotin S, Lim G, et al. The basic reproduction number (R0) of measles: a systematic review. Lancet Infect Dis 2017;17:e420-e428.",
+     "evidence": "curated",
+     "note": "A systematic review found estimates from 3.7 to over 200, with a median near 15.9. The classic textbook range is 12-18."
+    },
+    "latent_period": {
+     "value": 10,
+     "low": 7,
+     "high": 12,
+     "source": "CDC. Epidemiology and Prevention of Vaccine-Preventable Diseases (Pink Book), 14th ed., 2021.",
+     "evidence": "curated",
+     "note": "Rash appears about 14 days after exposure; people are infectious from about 4 days before the rash."
+    },
+    "infectious_period": {
+     "value": 8,
+     "low": 6,
+     "high": 10,
+     "source": "CDC. Epidemiology and Prevention of Vaccine-Preventable Diseases (Pink Book), 14th ed., 2021.",
+     "evidence": "curated"
+    },
+    "incubation_period": {
+     "value": 13,
+     "low": 7,
+     "high": 21,
+     "source": "CDC. Epidemiology and Prevention of Vaccine-Preventable Diseases (Pink Book), 14th ed., 2021.",
+     "evidence": "curated"
+    },
+    "cfr": {
+     "value": 0.0015,
+     "low": 0.0001,
+     "high": 0.05,
+     "source": "CDC. Epidemiology and Prevention of Vaccine-Preventable Diseases (Pink Book), 14th ed., 2021.",
+     "evidence": "curated",
+     "note": "About 1-3 per 1,000 cases in high-income countries, but far higher where malnutrition and poor access to care are common."
+    },
+    "asymptomatic_fraction": {
+     "value": 0.02,
+     "low": 0.0,
+     "high": 0.05,
+     "source": "CDC. Epidemiology and Prevention of Vaccine-Preventable Diseases (Pink Book), 14th ed., 2021.",
+     "evidence": "curated"
+    },
+    "dispersion_k": {
+     "value": 0.5,
+     "low": 0.2,
+     "high": 1.0,
+     "source": "Lloyd-Smith JO, Schreiber SJ, Kopp PE, Getz WM. Superspreading and the effect of individual variation on disease emergence. Nature 2005;438:355-359.",
+     "evidence": "curated",
+     "note": "Not well established for measles; this is a generic value for a highly transmissible airborne infection."
+    },
+    "immunity_years": {
+     "value": null,
+     "low": null,
+     "high": null,
+     "source": "CDC. Epidemiology and Prevention of Vaccine-Preventable Diseases (Pink Book), 14th ed., 2021.",
+     "evidence": "curated",
+     "note": "Lifelong after infection."
+    },
+    "vaccine_efficacy": {
+     "value": 0.97,
+     "low": 0.93,
+     "high": 0.99,
+     "source": "CDC. Epidemiology and Prevention of Vaccine-Preventable Diseases (Pink Book), 14th ed., 2021.",
+     "evidence": "curated",
+     "note": "Two doses."
+    }
+   }
+  },
+  {
+   "key": "meningococcus",
+   "name": "Meningococcal disease",
+   "pathogen": "Neisseria meningitidis",
+   "route": "respiratory",
+   "route_description": "Breathing, coughing and sneezing, including droplets and aerosols.",
+   "notes": "Many people carry it harmlessly in the throat; disease is rare but fast and severe.",
+   "person_to_person": true,
+   "severity_by_age": null,
+   "parameters": {
+    "r0": {
+     "value": 1.4,
+     "low": 1.0,
+     "high": 2.5,
+     "source": "World Health Organization disease fact sheets (who.int), general clinical description.",
+     "evidence": "curated",
+     "note": "For carriage, not for disease."
+    },
+    "latent_period": {
+     "value": 2.0,
+     "low": 1.0,
+     "high": 4.0,
+     "source": "World Health Organization disease fact sheets (who.int), general clinical description.",
+     "evidence": "curated"
+    },
+    "infectious_period": {
+     "value": 30.0,
+     "low": 7.0,
+     "high": 180.0,
+     "source": "World Health Organization disease fact sheets (who.int), general clinical description.",
+     "evidence": "curated",
+     "note": "Carriage can last months."
+    },
+    "incubation_period": {
+     "value": 4.0,
+     "low": 2.0,
+     "high": 10.0,
+     "source": "CDC. Epidemiology and Prevention of Vaccine-Preventable Diseases (Pink Book), 14th ed., 2021.",
+     "evidence": "curated"
+    },
+    "cfr": {
+     "value": 0.1,
+     "low": 0.05,
+     "high": 0.5,
+     "source": "World Health Organization disease fact sheets (who.int), general clinical description.",
+     "evidence": "curated",
+     "note": "Among people who develop invasive disease, with treatment."
+    },
+    "asymptomatic_fraction": {
+     "value": 0.99,
+     "low": 0.95,
+     "high": 0.999,
+     "source": "World Health Organization disease fact sheets (who.int), general clinical description.",
+     "evidence": "curated",
+     "note": "Carriage is far more common than disease."
+    },
+    "dispersion_k": {
+     "value": 0.3,
+     "low": 0.1,
+     "high": 1.0,
+     "source": "Lloyd-Smith JO, Schreiber SJ, Kopp PE, Getz WM. Superspreading and the effect of individual variation on disease emergence. Nature 2005;438:355-359.",
+     "evidence": "curated"
+    },
+    "immunity_years": {
+     "value": 5.0,
+     "low": 1.0,
+     "high": 20.0,
+     "source": "CDC. Epidemiology and Prevention of Vaccine-Preventable Diseases (Pink Book), 14th ed., 2021.",
+     "evidence": "curated"
+    },
+    "vaccine_efficacy": {
+     "value": 0.85,
+     "low": 0.6,
+     "high": 0.95,
+     "source": "CDC. Epidemiology and Prevention of Vaccine-Preventable Diseases (Pink Book), 14th ed., 2021.",
+     "evidence": "curated"
+    }
+   }
+  },
+  {
+   "key": "mers",
+   "name": "MERS",
+   "pathogen": "MERS-CoV",
+   "route": "respiratory",
+   "route_description": "Breathing, coughing and sneezing, including droplets and aerosols.",
+   "notes": "Values are medians across the published estimates collected in the epireview systematic review of MERS.",
+   "person_to_person": true,
+   "severity_by_age": null,
+   "parameters": {
+    "r0": {
+     "value": 0.78,
+     "low": 0.38,
+     "high": 0.91,
+     "source": "epireview systematic review of MERS (282 articles reviewed); median of extracted estimates. Imperial College London, MIT/CC0.",
+     "evidence": "systematic review",
+     "note": "Median across 24 published estimates."
+    },
+    "cfr": {
+     "value": 0.3698,
+     "low": 0.146,
+     "high": 0.262,
+     "source": "epireview systematic review of MERS (282 articles reviewed); median of extracted estimates. Imperial College London, MIT/CC0.",
+     "evidence": "systematic review",
+     "note": "Median across 32 published estimates."
+    },
+    "incubation_period": {
+     "value": 6.185,
+     "low": 5.595,
+     "high": 7.5,
+     "source": "epireview systematic review of MERS (282 articles reviewed); median of extracted estimates. Imperial College London, MIT/CC0.",
+     "evidence": "systematic review",
+     "note": "Median across 34 published estimates."
+    },
+    "serial_interval": {
+     "value": 11.1529,
+     "low": 10.4988,
+     "high": 13.35,
+     "source": "epireview systematic review of MERS (282 articles reviewed); median of extracted estimates. Imperial College London, MIT/CC0.",
+     "evidence": "systematic review",
+     "note": "Median across 8 published estimates."
+    },
+    "dispersion_k": {
+     "value": 0.105,
+     "low": 0.03,
+     "high": 0.21,
+     "source": "epireview systematic review of MERS (282 articles reviewed); median of extracted estimates. Imperial College London, MIT/CC0.",
+     "evidence": "systematic review",
+     "note": "Median across 6 published estimates."
+    },
+    "latent_period": {
+     "value": 5.18,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "infectious_period": {
+     "value": 11.95,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "asymptomatic_fraction": {
+     "value": 0.2,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "vaccine_efficacy": {
+     "value": 0.0,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "immunity_years": {
+     "value": null,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    }
+   }
+  },
+  {
+   "key": "mpox",
+   "name": "Mpox",
+   "pathogen": "",
+   "route": "respiratory",
+   "route_description": "Breathing, coughing and sneezing, including droplets and aerosols.",
+   "notes": "",
+   "person_to_person": true,
+   "severity_by_age": null,
+   "parameters": {
+    "dispersion_k": {
+     "value": 0.58,
+     "low": 0.58,
+     "high": 0.58,
+     "source": "Lloyd-Smith et al. Superspreading and the effect of individual variation on disease emergence. Nature 2005. doi:10.1038/nature04153",
+     "evidence": "published study"
+    },
+    "incubation_period": {
+     "value": 8.245,
+     "low": 5.6,
+     "high": 16.76,
+     "source": "epiparameterDB, median of 12 studies including: Miura et al. Estimated incubation period for monkeypox cases confirmed in the Netherlands, May 2022. Eurosurveillance 2022. doi:10.2807/1560-7917.ES.2022.27.24.2200448",
+     "evidence": "published study"
+    },
+    "serial_interval": {
+     "value": 9.67,
+     "low": 5.5,
+     "high": 17.5,
+     "source": "epiparameterDB, median of 7 studies including: Madewell et al. Serial interval and incubation period estimates of monkeypox virus infection in 12 U.S. jurisdictions, May–August 2022. medRxiv 2022. doi:10.1101/2022.10.26.22281516",
+     "evidence": "published study"
+    },
+    "latent_period": {
+     "value": 7.24,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "infectious_period": {
+     "value": 4.86,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "r0": {
+     "value": 2.0,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "cfr": {
+     "value": 0.01,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "asymptomatic_fraction": {
+     "value": 0.2,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "vaccine_efficacy": {
+     "value": 0.0,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "immunity_years": {
+     "value": null,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    }
+   }
+  },
+  {
+   "key": "mumps",
+   "name": "Mumps",
+   "pathogen": "Mumps orthorubulavirus",
+   "route": "respiratory",
+   "route_description": "Breathing, coughing and sneezing, including droplets and aerosols.",
+   "notes": "Outbreaks still happen in vaccinated young adults as protection fades.",
+   "person_to_person": true,
+   "severity_by_age": null,
+   "parameters": {
+    "r0": {
+     "value": 11.0,
+     "low": 10.0,
+     "high": 12.0,
+     "source": "Anderson RM, May RM. Infectious Diseases of Humans. Oxford University Press, 1991.",
+     "evidence": "curated"
+    },
+    "latent_period": {
+     "value": 16.0,
+     "low": 12.0,
+     "high": 20.0,
+     "source": "CDC. Epidemiology and Prevention of Vaccine-Preventable Diseases (Pink Book), 14th ed., 2021.",
+     "evidence": "curated"
+    },
+    "infectious_period": {
+     "value": 8.0,
+     "low": 6.0,
+     "high": 10.0,
+     "source": "CDC. Epidemiology and Prevention of Vaccine-Preventable Diseases (Pink Book), 14th ed., 2021.",
+     "evidence": "curated"
+    },
+    "incubation_period": {
+     "value": 17.0,
+     "low": 12.0,
+     "high": 25.0,
+     "source": "CDC. Epidemiology and Prevention of Vaccine-Preventable Diseases (Pink Book), 14th ed., 2021.",
+     "evidence": "curated"
+    },
+    "cfr": {
+     "value": 0.0001,
+     "low": 0.0,
+     "high": 0.001,
+     "source": "CDC. Epidemiology and Prevention of Vaccine-Preventable Diseases (Pink Book), 14th ed., 2021.",
+     "evidence": "curated"
+    },
+    "asymptomatic_fraction": {
+     "value": 0.2,
+     "low": 0.15,
+     "high": 0.3,
+     "source": "CDC. Epidemiology and Prevention of Vaccine-Preventable Diseases (Pink Book), 14th ed., 2021.",
+     "evidence": "curated"
+    },
+    "dispersion_k": {
+     "value": 0.5,
+     "low": 0.2,
+     "high": 1.0,
+     "source": "Lloyd-Smith JO, Schreiber SJ, Kopp PE, Getz WM. Superspreading and the effect of individual variation on disease emergence. Nature 2005;438:355-359.",
+     "evidence": "curated"
+    },
+    "immunity_years": {
+     "value": null,
+     "low": null,
+     "high": null,
+     "source": "CDC. Epidemiology and Prevention of Vaccine-Preventable Diseases (Pink Book), 14th ed., 2021.",
+     "evidence": "curated",
+     "note": "Usually lifelong."
+    },
+    "vaccine_efficacy": {
+     "value": 0.88,
+     "low": 0.66,
+     "high": 0.95,
+     "source": "CDC. Epidemiology and Prevention of Vaccine-Preventable Diseases (Pink Book), 14th ed., 2021.",
+     "evidence": "curated"
+    }
+   }
+  },
+  {
+   "key": "nipah",
+   "name": "Nipah",
+   "pathogen": "Nipah virus",
+   "route": "contact",
+   "route_description": "Close physical contact or body fluids.",
+   "notes": "Values are medians across the published estimates collected in the epireview systematic review of Nipah.",
+   "person_to_person": true,
+   "severity_by_age": null,
+   "parameters": {
+    "r0": {
+     "value": 0.3317,
+     "low": 0.145,
+     "high": 0.495,
+     "source": "epireview systematic review of Nipah (119 articles reviewed); median of extracted estimates. Imperial College London, MIT/CC0.",
+     "evidence": "systematic review",
+     "note": "Median across 4 published estimates."
+    },
+    "cfr": {
+     "value": 0.757,
+     "low": 0.549,
+     "high": 0.92,
+     "source": "epireview systematic review of Nipah (119 articles reviewed); median of extracted estimates. Imperial College London, MIT/CC0.",
+     "evidence": "systematic review",
+     "note": "Median across 49 published estimates."
+    },
+    "incubation_period": {
+     "value": 9.4,
+     "low": 4.0,
+     "high": 13.0,
+     "source": "epireview systematic review of Nipah (119 articles reviewed); median of extracted estimates. Imperial College London, MIT/CC0.",
+     "evidence": "systematic review",
+     "note": "Median across 17 published estimates."
+    },
+    "dispersion_k": {
+     "value": 21.5,
+     "low": 21.0,
+     "high": 22.0,
+     "source": "epireview systematic review of Nipah (119 articles reviewed); median of extracted estimates. Imperial College London, MIT/CC0.",
+     "evidence": "systematic review",
+     "note": "Median across 2 published estimates."
+    },
+    "latent_period": {
+     "value": 8.4,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "infectious_period": {
+     "value": 7.0,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "asymptomatic_fraction": {
+     "value": 0.2,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "vaccine_efficacy": {
+     "value": 0.0,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "immunity_years": {
+     "value": null,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    }
+   }
+  },
+  {
+   "key": "norovirus",
+   "name": "Norovirus",
+   "pathogen": "Norovirus",
+   "route": "faecal_oral",
+   "route_description": "Contaminated food, water or hands.",
+   "notes": "Causes winter vomiting outbreaks in schools, ships and hospitals. Very few virus particles are needed to infect someone.",
+   "person_to_person": true,
+   "severity_by_age": null,
+   "parameters": {
+    "r0": {
+     "value": 2.5,
+     "low": 1.1,
+     "high": 7.2,
+     "source": "Gaythorpe KAM, Trotter CL, Lopman B, Steele M, Conlan AJK. Norovirus transmission dynamics: a modelling review. Epidemiol Infect 2018;146:147-158.",
+     "evidence": "curated",
+     "note": "Published estimates vary widely by setting."
+    },
+    "latent_period": {
+     "value": 1.0,
+     "low": 0.5,
+     "high": 2.0,
+     "source": "Gaythorpe KAM, Trotter CL, Lopman B, Steele M, Conlan AJK. Norovirus transmission dynamics: a modelling review. Epidemiol Infect 2018;146:147-158.",
+     "evidence": "curated"
+    },
+    "infectious_period": {
+     "value": 2.0,
+     "low": 1.0,
+     "high": 4.0,
+     "source": "Gaythorpe KAM, Trotter CL, Lopman B, Steele M, Conlan AJK. Norovirus transmission dynamics: a modelling review. Epidemiol Infect 2018;146:147-158.",
+     "evidence": "curated"
+    },
+    "incubation_period": {
+     "value": 1.2,
+     "low": 0.5,
+     "high": 2.0,
+     "source": "Gaythorpe KAM, Trotter CL, Lopman B, Steele M, Conlan AJK. Norovirus transmission dynamics: a modelling review. Epidemiol Infect 2018;146:147-158.",
+     "evidence": "curated"
+    },
+    "cfr": {
+     "value": 0.0001,
+     "low": 0.0,
+     "high": 0.001,
+     "source": "World Health Organization disease fact sheets (who.int), general clinical description.",
+     "evidence": "curated"
+    },
+    "asymptomatic_fraction": {
+     "value": 0.3,
+     "low": 0.1,
+     "high": 0.5,
+     "source": "Gaythorpe KAM, Trotter CL, Lopman B, Steele M, Conlan AJK. Norovirus transmission dynamics: a modelling review. Epidemiol Infect 2018;146:147-158.",
+     "evidence": "curated"
+    },
+    "dispersion_k": {
+     "value": 0.3,
+     "low": 0.1,
+     "high": 1.0,
+     "source": "Lloyd-Smith JO, Schreiber SJ, Kopp PE, Getz WM. Superspreading and the effect of individual variation on disease emergence. Nature 2005;438:355-359.",
+     "evidence": "curated"
+    },
+    "immunity_years": {
+     "value": 0.5,
+     "low": 0.2,
+     "high": 2.0,
+     "source": "Gaythorpe KAM, Trotter CL, Lopman B, Steele M, Conlan AJK. Norovirus transmission dynamics: a modelling review. Epidemiol Infect 2018;146:147-158.",
+     "evidence": "curated"
+    },
+    "vaccine_efficacy": {
+     "value": 0.0,
+     "low": null,
+     "high": null,
+     "source": "World Health Organization disease fact sheets (who.int), general clinical description.",
+     "evidence": "curated",
+     "note": "No licensed vaccine."
+    }
+   }
+  },
+  {
+   "key": "parainfluenza",
+   "name": "Parainfluenza",
+   "pathogen": "",
+   "route": "respiratory",
+   "route_description": "Breathing, coughing and sneezing, including droplets and aerosols.",
+   "notes": "",
+   "person_to_person": true,
+   "severity_by_age": null,
+   "parameters": {
+    "incubation_period": {
+     "value": 2.6,
+     "low": 2.6,
+     "high": 2.6,
+     "source": "Lessler et al. Incubation periods of acute respiratory viral infections: a systematic review. The Lancet Infectious Diseases 2009. doi:10.1016/S1473-3099(09)70069-6",
+     "evidence": "published study"
+    },
+    "latent_period": {
+     "value": 1.6,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "infectious_period": {
+     "value": 7.0,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "r0": {
+     "value": 2.0,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "cfr": {
+     "value": 0.01,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "asymptomatic_fraction": {
+     "value": 0.2,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "dispersion_k": {
+     "value": 0.5,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "vaccine_efficacy": {
+     "value": 0.0,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "immunity_years": {
+     "value": null,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    }
+   }
+  },
+  {
+   "key": "pertussis",
+   "name": "Whooping cough",
+   "pathogen": "Bordetella pertussis",
+   "route": "respiratory",
+   "route_description": "Breathing, coughing and sneezing, including droplets and aerosols.",
+   "notes": "Most dangerous for babies. Vaccine protection fades over years.",
+   "person_to_person": true,
+   "severity_by_age": null,
+   "parameters": {
+    "r0": {
+     "value": 14.0,
+     "low": 12.0,
+     "high": 17.0,
+     "source": "Anderson RM, May RM. Infectious Diseases of Humans. Oxford University Press, 1991.",
+     "evidence": "curated"
+    },
+    "latent_period": {
+     "value": 7.0,
+     "low": 5.0,
+     "high": 10.0,
+     "source": "CDC. Epidemiology and Prevention of Vaccine-Preventable Diseases (Pink Book), 14th ed., 2021.",
+     "evidence": "curated"
+    },
+    "infectious_period": {
+     "value": 21.0,
+     "low": 14.0,
+     "high": 28.0,
+     "source": "CDC. Epidemiology and Prevention of Vaccine-Preventable Diseases (Pink Book), 14th ed., 2021.",
+     "evidence": "curated"
+    },
+    "incubation_period": {
+     "value": 9.0,
+     "low": 5.0,
+     "high": 21.0,
+     "source": "CDC. Epidemiology and Prevention of Vaccine-Preventable Diseases (Pink Book), 14th ed., 2021.",
+     "evidence": "curated"
+    },
+    "cfr": {
+     "value": 0.002,
+     "low": 0.0005,
+     "high": 0.01,
+     "source": "CDC. Epidemiology and Prevention of Vaccine-Preventable Diseases (Pink Book), 14th ed., 2021.",
+     "evidence": "curated",
+     "note": "Much higher in infants under 6 months."
+    },
+    "asymptomatic_fraction": {
+     "value": 0.2,
+     "low": 0.1,
+     "high": 0.4,
+     "source": "CDC. Epidemiology and Prevention of Vaccine-Preventable Diseases (Pink Book), 14th ed., 2021.",
+     "evidence": "curated"
+    },
+    "dispersion_k": {
+     "value": 0.5,
+     "low": 0.2,
+     "high": 1.0,
+     "source": "Lloyd-Smith JO, Schreiber SJ, Kopp PE, Getz WM. Superspreading and the effect of individual variation on disease emergence. Nature 2005;438:355-359.",
+     "evidence": "curated"
+    },
+    "immunity_years": {
+     "value": 10.0,
+     "low": 4.0,
+     "high": 20.0,
+     "source": "CDC. Epidemiology and Prevention of Vaccine-Preventable Diseases (Pink Book), 14th ed., 2021.",
+     "evidence": "curated"
+    },
+    "vaccine_efficacy": {
+     "value": 0.85,
+     "low": 0.7,
+     "high": 0.9,
+     "source": "CDC. Epidemiology and Prevention of Vaccine-Preventable Diseases (Pink Book), 14th ed., 2021.",
+     "evidence": "curated"
+    }
+   }
+  },
+  {
+   "key": "plague",
+   "name": "Plague",
+   "pathogen": "",
+   "route": "respiratory",
+   "route_description": "Breathing, coughing and sneezing, including droplets and aerosols.",
+   "notes": "",
+   "person_to_person": true,
+   "severity_by_age": null,
+   "parameters": {
+    "dispersion_k": {
+     "value": 1.37,
+     "low": 1.37,
+     "high": 1.37,
+     "source": "Lloyd-Smith et al. Superspreading and the effect of individual variation on disease emergence. Nature 2005. doi:10.1038/nature04153",
+     "evidence": "published study"
+    },
+    "infectious_period": {
+     "value": 7.0,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "r0": {
+     "value": 2.0,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "latent_period": {
+     "value": 3.0,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "incubation_period": {
+     "value": 4.0,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "cfr": {
+     "value": 0.01,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "asymptomatic_fraction": {
+     "value": 0.2,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "vaccine_efficacy": {
+     "value": 0.0,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "immunity_years": {
+     "value": null,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    }
+   }
+  },
+  {
+   "key": "polio",
+   "name": "Polio",
+   "pathogen": "Poliovirus",
+   "route": "faecal_oral",
+   "route_description": "Contaminated food, water or hands.",
+   "notes": "Most infections cause no symptoms, and about 1 in 200 cause paralysis.",
+   "person_to_person": true,
+   "severity_by_age": null,
+   "parameters": {
+    "r0": {
+     "value": 6.0,
+     "low": 5.0,
+     "high": 7.0,
+     "source": "Anderson RM, May RM. Infectious Diseases of Humans. Oxford University Press, 1991.",
+     "evidence": "curated"
+    },
+    "latent_period": {
+     "value": 4.0,
+     "low": 3.0,
+     "high": 6.0,
+     "source": "CDC. Epidemiology and Prevention of Vaccine-Preventable Diseases (Pink Book), 14th ed., 2021.",
+     "evidence": "curated"
+    },
+    "infectious_period": {
+     "value": 20.0,
+     "low": 14.0,
+     "high": 35.0,
+     "source": "CDC. Epidemiology and Prevention of Vaccine-Preventable Diseases (Pink Book), 14th ed., 2021.",
+     "evidence": "curated"
+    },
+    "incubation_period": {
+     "value": 10.0,
+     "low": 7.0,
+     "high": 21.0,
+     "source": "CDC. Epidemiology and Prevention of Vaccine-Preventable Diseases (Pink Book), 14th ed., 2021.",
+     "evidence": "curated"
+    },
+    "cfr": {
+     "value": 0.001,
+     "low": 0.0005,
+     "high": 0.01,
+     "source": "CDC. Epidemiology and Prevention of Vaccine-Preventable Diseases (Pink Book), 14th ed., 2021.",
+     "evidence": "curated",
+     "note": "Deaths among all infections; among paralytic cases 5-10%."
+    },
+    "asymptomatic_fraction": {
+     "value": 0.95,
+     "low": 0.9,
+     "high": 0.99,
+     "source": "CDC. Epidemiology and Prevention of Vaccine-Preventable Diseases (Pink Book), 14th ed., 2021.",
+     "evidence": "curated"
+    },
+    "dispersion_k": {
+     "value": 0.5,
+     "low": 0.2,
+     "high": 1.0,
+     "source": "Lloyd-Smith JO, Schreiber SJ, Kopp PE, Getz WM. Superspreading and the effect of individual variation on disease emergence. Nature 2005;438:355-359.",
+     "evidence": "curated"
+    },
+    "immunity_years": {
+     "value": null,
+     "low": null,
+     "high": null,
+     "source": "CDC. Epidemiology and Prevention of Vaccine-Preventable Diseases (Pink Book), 14th ed., 2021.",
+     "evidence": "curated",
+     "note": "Lifelong, for the same type of poliovirus."
+    },
+    "vaccine_efficacy": {
+     "value": 0.95,
+     "low": 0.9,
+     "high": 0.99,
+     "source": "CDC. Epidemiology and Prevention of Vaccine-Preventable Diseases (Pink Book), 14th ed., 2021.",
+     "evidence": "curated"
+    }
+   }
+  },
+  {
+   "key": "rhinovirus",
+   "name": "Rhinovirus",
+   "pathogen": "",
+   "route": "respiratory",
+   "route_description": "Breathing, coughing and sneezing, including droplets and aerosols.",
+   "notes": "",
+   "person_to_person": true,
+   "severity_by_age": null,
+   "parameters": {
+    "incubation_period": {
+     "value": 1.9,
+     "low": 1.9,
+     "high": 1.9,
+     "source": "Lessler et al. Incubation periods of acute respiratory viral infections: a systematic review. The Lancet Infectious Diseases 2009. doi:10.1016/S1473-3099(09)70069-6",
+     "evidence": "published study"
+    },
+    "latent_period": {
+     "value": 0.9,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "infectious_period": {
+     "value": 7.0,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "r0": {
+     "value": 2.0,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "cfr": {
+     "value": 0.01,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "asymptomatic_fraction": {
+     "value": 0.2,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "dispersion_k": {
+     "value": 0.5,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "vaccine_efficacy": {
+     "value": 0.0,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "immunity_years": {
+     "value": null,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    }
+   }
+  },
+  {
+   "key": "rift_valley",
+   "name": "Rift Valley",
+   "pathogen": "",
+   "route": "respiratory",
+   "route_description": "Breathing, coughing and sneezing, including droplets and aerosols.",
+   "notes": "",
+   "person_to_person": true,
+   "severity_by_age": null,
+   "parameters": {
+    "incubation_period": {
+     "value": 4,
+     "low": 4,
+     "high": 4,
+     "source": "Rudolph et al. Incubation periods of mosquito-borne viral infections: a systematic review. The American Journal of Tropical Medicine and Hygiene 2014. doi:10.4269/ajtmh.13-0403",
+     "evidence": "published study"
+    },
+    "latent_period": {
+     "value": 3,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "infectious_period": {
+     "value": 7.0,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "r0": {
+     "value": 2.0,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "cfr": {
+     "value": 0.01,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "asymptomatic_fraction": {
+     "value": 0.2,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "dispersion_k": {
+     "value": 0.5,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "vaccine_efficacy": {
+     "value": 0.0,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "immunity_years": {
+     "value": null,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    }
+   }
+  },
+  {
+   "key": "rotavirus",
+   "name": "Rotavirus",
+   "pathogen": "Rotavirus A",
+   "route": "faecal_oral",
+   "route_description": "Contaminated food, water or hands.",
+   "notes": "The main cause of severe diarrhoea in young children before vaccination.",
+   "person_to_person": true,
+   "severity_by_age": null,
+   "parameters": {
+    "r0": {
+     "value": 5.0,
+     "low": 2.0,
+     "high": 10.0,
+     "source": "World Health Organization disease fact sheets (who.int), general clinical description.",
+     "evidence": "curated"
+    },
+    "latent_period": {
+     "value": 1.0,
+     "low": 0.5,
+     "high": 2.0,
+     "source": "World Health Organization disease fact sheets (who.int), general clinical description.",
+     "evidence": "curated"
+    },
+    "infectious_period": {
+     "value": 6.0,
+     "low": 4.0,
+     "high": 10.0,
+     "source": "World Health Organization disease fact sheets (who.int), general clinical description.",
+     "evidence": "curated"
+    },
+    "incubation_period": {
+     "value": 2.0,
+     "low": 1.0,
+     "high": 3.0,
+     "source": "World Health Organization disease fact sheets (who.int), general clinical description.",
+     "evidence": "curated"
+    },
+    "cfr": {
+     "value": 0.001,
+     "low": 0.0,
+     "high": 0.02,
+     "source": "World Health Organization disease fact sheets (who.int), general clinical description.",
+     "evidence": "curated",
+     "note": "Very low with access to rehydration."
+    },
+    "asymptomatic_fraction": {
+     "value": 0.4,
+     "low": 0.2,
+     "high": 0.6,
+     "source": "World Health Organization disease fact sheets (who.int), general clinical description.",
+     "evidence": "curated"
+    },
+    "dispersion_k": {
+     "value": 0.5,
+     "low": 0.2,
+     "high": 1.0,
+     "source": "Lloyd-Smith JO, Schreiber SJ, Kopp PE, Getz WM. Superspreading and the effect of individual variation on disease emergence. Nature 2005;438:355-359.",
+     "evidence": "curated"
+    },
+    "immunity_years": {
+     "value": 2.0,
+     "low": 1.0,
+     "high": 5.0,
+     "source": "World Health Organization disease fact sheets (who.int), general clinical description.",
+     "evidence": "curated",
+     "note": "Partial; later infections are milder."
+    },
+    "vaccine_efficacy": {
+     "value": 0.85,
+     "low": 0.5,
+     "high": 0.95,
+     "source": "CDC. Epidemiology and Prevention of Vaccine-Preventable Diseases (Pink Book), 14th ed., 2021.",
+     "evidence": "curated"
+    }
+   }
+  },
+  {
+   "key": "rsv",
+   "name": "Rsv",
+   "pathogen": "",
+   "route": "respiratory",
+   "route_description": "Breathing, coughing and sneezing, including droplets and aerosols.",
+   "notes": "",
+   "person_to_person": true,
+   "severity_by_age": null,
+   "parameters": {
+    "incubation_period": {
+     "value": 4.41,
+     "low": 4.4,
+     "high": 4.41,
+     "source": "epiparameterDB, median of 3 studies including: Lessler et al. Incubation periods of acute respiratory viral infections: a systematic review. The Lancet Infectious Diseases 2009. doi:10.1016/S1473-3099(09)70069-6",
+     "evidence": "published study"
+    },
+    "latent_period": {
+     "value": 3.41,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "infectious_period": {
+     "value": 7.0,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "r0": {
+     "value": 2.0,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "cfr": {
+     "value": 0.01,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "asymptomatic_fraction": {
+     "value": 0.2,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "dispersion_k": {
+     "value": 0.5,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "vaccine_efficacy": {
+     "value": 0.0,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "immunity_years": {
+     "value": null,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    }
+   }
+  },
+  {
+   "key": "rubella",
+   "name": "Rubella",
+   "pathogen": "Rubella virus",
+   "route": "respiratory",
+   "route_description": "Breathing, coughing and sneezing, including droplets and aerosols.",
+   "notes": "Mild in children, but causes severe birth defects if caught in early pregnancy.",
+   "person_to_person": true,
+   "severity_by_age": null,
+   "parameters": {
+    "r0": {
+     "value": 6.5,
+     "low": 6.0,
+     "high": 7.0,
+     "source": "Anderson RM, May RM. Infectious Diseases of Humans. Oxford University Press, 1991.",
+     "evidence": "curated"
+    },
+    "latent_period": {
+     "value": 10.0,
+     "low": 7.0,
+     "high": 14.0,
+     "source": "CDC. Epidemiology and Prevention of Vaccine-Preventable Diseases (Pink Book), 14th ed., 2021.",
+     "evidence": "curated"
+    },
+    "infectious_period": {
+     "value": 11.0,
+     "low": 7.0,
+     "high": 14.0,
+     "source": "CDC. Epidemiology and Prevention of Vaccine-Preventable Diseases (Pink Book), 14th ed., 2021.",
+     "evidence": "curated"
+    },
+    "incubation_period": {
+     "value": 17.0,
+     "low": 12.0,
+     "high": 23.0,
+     "source": "CDC. Epidemiology and Prevention of Vaccine-Preventable Diseases (Pink Book), 14th ed., 2021.",
+     "evidence": "curated"
+    },
+    "cfr": {
+     "value": 0.0001,
+     "low": 0.0,
+     "high": 0.001,
+     "source": "CDC. Epidemiology and Prevention of Vaccine-Preventable Diseases (Pink Book), 14th ed., 2021.",
+     "evidence": "curated"
+    },
+    "asymptomatic_fraction": {
+     "value": 0.3,
+     "low": 0.2,
+     "high": 0.5,
+     "source": "CDC. Epidemiology and Prevention of Vaccine-Preventable Diseases (Pink Book), 14th ed., 2021.",
+     "evidence": "curated"
+    },
+    "dispersion_k": {
+     "value": 0.5,
+     "low": 0.2,
+     "high": 1.0,
+     "source": "Lloyd-Smith JO, Schreiber SJ, Kopp PE, Getz WM. Superspreading and the effect of individual variation on disease emergence. Nature 2005;438:355-359.",
+     "evidence": "curated"
+    },
+    "immunity_years": {
+     "value": null,
+     "low": null,
+     "high": null,
+     "source": "CDC. Epidemiology and Prevention of Vaccine-Preventable Diseases (Pink Book), 14th ed., 2021.",
+     "evidence": "curated",
+     "note": "Lifelong."
+    },
+    "vaccine_efficacy": {
+     "value": 0.97,
+     "low": 0.9,
+     "high": 0.99,
+     "source": "CDC. Epidemiology and Prevention of Vaccine-Preventable Diseases (Pink Book), 14th ed., 2021.",
+     "evidence": "curated"
+    }
+   }
+  },
+  {
+   "key": "sars",
+   "name": "SARS (review)",
+   "pathogen": "SARS-CoV-1",
+   "route": "respiratory",
+   "route_description": "Breathing, coughing and sneezing, including droplets and aerosols.",
+   "notes": "Values are medians across the published estimates collected in the epireview systematic review of SARS (review).",
+   "person_to_person": true,
+   "severity_by_age": null,
+   "parameters": {
+    "r0": {
+     "value": 2.16,
+     "low": 0.54,
+     "high": 2.65,
+     "source": "epireview systematic review of SARS (review) (289 articles reviewed); median of extracted estimates. Imperial College London, MIT/CC0.",
+     "evidence": "systematic review",
+     "note": "Median across 27 published estimates."
+    },
+    "cfr": {
+     "value": 0.125,
+     "low": 0.089,
+     "high": 0.209,
+     "source": "epireview systematic review of SARS (review) (289 articles reviewed); median of extracted estimates. Imperial College London, MIT/CC0.",
+     "evidence": "systematic review",
+     "note": "Median across 105 published estimates."
+    },
+    "incubation_period": {
+     "value": 5.0,
+     "low": 2.3,
+     "high": 9.0,
+     "source": "epireview systematic review of SARS (review) (289 articles reviewed); median of extracted estimates. Imperial College London, MIT/CC0.",
+     "evidence": "systematic review",
+     "note": "Median across 44 published estimates."
+    },
+    "infectious_period": {
+     "value": 8.8,
+     "low": 8.6,
+     "high": 14.3,
+     "source": "epireview systematic review of SARS (review) (289 articles reviewed); median of extracted estimates. Imperial College London, MIT/CC0.",
+     "evidence": "systematic review",
+     "note": "Median across 6 published estimates."
+    },
+    "latent_period": {
+     "value": 4.745,
+     "low": 3.3474,
+     "high": 8.999,
+     "source": "epireview systematic review of SARS (review) (289 articles reviewed); median of extracted estimates. Imperial College London, MIT/CC0.",
+     "evidence": "systematic review",
+     "note": "Median across 4 published estimates."
+    },
+    "serial_interval": {
+     "value": 9.2,
+     "low": 6.77,
+     "high": 18.55,
+     "source": "epireview systematic review of SARS (review) (289 articles reviewed); median of extracted estimates. Imperial College London, MIT/CC0.",
+     "evidence": "systematic review",
+     "note": "Median across 2 published estimates."
+    },
+    "dispersion_k": {
+     "value": 0.18,
+     "low": 0.11,
+     "high": 0.42,
+     "source": "epireview systematic review of SARS (review) (289 articles reviewed); median of extracted estimates. Imperial College London, MIT/CC0.",
+     "evidence": "systematic review",
+     "note": "Median across 8 published estimates."
+    },
+    "asymptomatic_fraction": {
+     "value": 0.2,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "vaccine_efficacy": {
+     "value": 0.0,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "immunity_years": {
+     "value": null,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    }
+   }
+  },
+  {
+   "key": "sars_2003",
+   "name": "SARS (2003)",
+   "pathogen": "SARS-CoV-1",
+   "route": "respiratory",
+   "route_description": "Breathing, coughing and sneezing, including droplets and aerosols.",
+   "notes": "Contained in 2003. Spread was driven by a few superspreading events.",
+   "person_to_person": true,
+   "severity_by_age": null,
+   "parameters": {
+    "r0": {
+     "value": 2.7,
+     "low": 2.2,
+     "high": 3.7,
+     "source": "Riley S, Fraser C, Donnelly CA, et al. Transmission dynamics of the etiological agent of SARS in Hong Kong. Science 2003;300:1961-1966.",
+     "evidence": "curated"
+    },
+    "latent_period": {
+     "value": 4.0,
+     "low": 2.0,
+     "high": 7.0,
+     "source": "Riley S, Fraser C, Donnelly CA, et al. Transmission dynamics of the etiological agent of SARS in Hong Kong. Science 2003;300:1961-1966.",
+     "evidence": "curated"
+    },
+    "infectious_period": {
+     "value": 7.0,
+     "low": 5.0,
+     "high": 10.0,
+     "source": "Riley S, Fraser C, Donnelly CA, et al. Transmission dynamics of the etiological agent of SARS in Hong Kong. Science 2003;300:1961-1966.",
+     "evidence": "curated"
+    },
+    "incubation_period": {
+     "value": 5.0,
+     "low": 2.0,
+     "high": 10.0,
+     "source": "Riley S, Fraser C, Donnelly CA, et al. Transmission dynamics of the etiological agent of SARS in Hong Kong. Science 2003;300:1961-1966.",
+     "evidence": "curated"
+    },
+    "cfr": {
+     "value": 0.1,
+     "low": 0.07,
+     "high": 0.15,
+     "source": "Riley S, Fraser C, Donnelly CA, et al. Transmission dynamics of the etiological agent of SARS in Hong Kong. Science 2003;300:1961-1966.",
+     "evidence": "curated"
+    },
+    "asymptomatic_fraction": {
+     "value": 0.05,
+     "low": 0.0,
+     "high": 0.2,
+     "source": "Riley S, Fraser C, Donnelly CA, et al. Transmission dynamics of the etiological agent of SARS in Hong Kong. Science 2003;300:1961-1966.",
+     "evidence": "curated"
+    },
+    "dispersion_k": {
+     "value": 0.16,
+     "low": 0.1,
+     "high": 0.3,
+     "source": "Lloyd-Smith JO, Schreiber SJ, Kopp PE, Getz WM. Superspreading and the effect of individual variation on disease emergence. Nature 2005;438:355-359.",
+     "evidence": "curated",
+     "note": "Strong superspreading."
+    },
+    "immunity_years": {
+     "value": 3.0,
+     "low": 1.0,
+     "high": 10.0,
+     "source": "Riley S, Fraser C, Donnelly CA, et al. Transmission dynamics of the etiological agent of SARS in Hong Kong. Science 2003;300:1961-1966.",
+     "evidence": "curated"
+    },
+    "vaccine_efficacy": {
+     "value": 0.0,
+     "low": null,
+     "high": null,
+     "source": "Riley S, Fraser C, Donnelly CA, et al. Transmission dynamics of the etiological agent of SARS in Hong Kong. Science 2003;300:1961-1966.",
+     "evidence": "curated",
+     "note": "No licensed vaccine."
+    }
+   }
+  },
+  {
+   "key": "smallpox",
+   "name": "Smallpox",
+   "pathogen": "Variola major",
+   "route": "respiratory",
+   "route_description": "Breathing, coughing and sneezing, including droplets and aerosols.",
+   "notes": "Eradicated in 1980. Of interest because of its history and deliberate-release planning.",
+   "person_to_person": true,
+   "severity_by_age": null,
+   "parameters": {
+    "r0": {
+     "value": 5.0,
+     "low": 3.5,
+     "high": 7.0,
+     "source": "Gani R, Leach S. Transmission potential of smallpox in contemporary populations. Nature 2001;414:748-751.",
+     "evidence": "curated"
+    },
+    "latent_period": {
+     "value": 12.0,
+     "low": 10.0,
+     "high": 14.0,
+     "source": "Fenner F, Henderson DA, Arita I, Jezek Z, Ladnyi ID. Smallpox and its Eradication. World Health Organization, 1988.",
+     "evidence": "curated"
+    },
+    "infectious_period": {
+     "value": 9.0,
+     "low": 7.0,
+     "high": 12.0,
+     "source": "Fenner F, Henderson DA, Arita I, Jezek Z, Ladnyi ID. Smallpox and its Eradication. World Health Organization, 1988.",
+     "evidence": "curated"
+    },
+    "incubation_period": {
+     "value": 12.0,
+     "low": 7.0,
+     "high": 17.0,
+     "source": "Fenner F, Henderson DA, Arita I, Jezek Z, Ladnyi ID. Smallpox and its Eradication. World Health Organization, 1988.",
+     "evidence": "curated"
+    },
+    "cfr": {
+     "value": 0.3,
+     "low": 0.2,
+     "high": 0.4,
+     "source": "Fenner F, Henderson DA, Arita I, Jezek Z, Ladnyi ID. Smallpox and its Eradication. World Health Organization, 1988.",
+     "evidence": "curated",
+     "note": "Variola major in unvaccinated people."
+    },
+    "asymptomatic_fraction": {
+     "value": 0.0,
+     "low": null,
+     "high": null,
+     "source": "Fenner F, Henderson DA, Arita I, Jezek Z, Ladnyi ID. Smallpox and its Eradication. World Health Organization, 1988.",
+     "evidence": "curated",
+     "note": "Infection almost always caused visible disease."
+    },
+    "dispersion_k": {
+     "value": 0.37,
+     "low": 0.2,
+     "high": 1.0,
+     "source": "Lloyd-Smith JO, Schreiber SJ, Kopp PE, Getz WM. Superspreading and the effect of individual variation on disease emergence. Nature 2005;438:355-359.",
+     "evidence": "curated",
+     "note": "Estimated from outbreak data."
+    },
+    "immunity_years": {
+     "value": null,
+     "low": null,
+     "high": null,
+     "source": "Fenner F, Henderson DA, Arita I, Jezek Z, Ladnyi ID. Smallpox and its Eradication. World Health Organization, 1988.",
+     "evidence": "curated",
+     "note": "Lifelong after infection."
+    },
+    "vaccine_efficacy": {
+     "value": 0.95,
+     "low": 0.9,
+     "high": 0.99,
+     "source": "Fenner F, Henderson DA, Arita I, Jezek Z, Ladnyi ID. Smallpox and its Eradication. World Health Organization, 1988.",
+     "evidence": "curated"
+    }
+   }
+  },
+  {
+   "key": "strep_a",
+   "name": "Group A streptococcus",
+   "pathogen": "Streptococcus pyogenes",
+   "route": "respiratory",
+   "route_description": "Breathing, coughing and sneezing, including droplets and aerosols.",
+   "notes": "Causes sore throat and scarlet fever, and rarely severe invasive disease.",
+   "person_to_person": true,
+   "severity_by_age": null,
+   "parameters": {
+    "r0": {
+     "value": 2.0,
+     "low": 1.2,
+     "high": 3.5,
+     "source": "World Health Organization disease fact sheets (who.int), general clinical description.",
+     "evidence": "curated"
+    },
+    "latent_period": {
+     "value": 1.5,
+     "low": 1.0,
+     "high": 3.0,
+     "source": "CDC. Epidemiology and Prevention of Vaccine-Preventable Diseases (Pink Book), 14th ed., 2021.",
+     "evidence": "curated"
+    },
+    "infectious_period": {
+     "value": 10.0,
+     "low": 5.0,
+     "high": 21.0,
+     "source": "CDC. Epidemiology and Prevention of Vaccine-Preventable Diseases (Pink Book), 14th ed., 2021.",
+     "evidence": "curated",
+     "note": "Shorter with antibiotics."
+    },
+    "incubation_period": {
+     "value": 3.0,
+     "low": 1.0,
+     "high": 5.0,
+     "source": "CDC. Epidemiology and Prevention of Vaccine-Preventable Diseases (Pink Book), 14th ed., 2021.",
+     "evidence": "curated"
+    },
+    "cfr": {
+     "value": 0.0005,
+     "low": 0.0,
+     "high": 0.2,
+     "source": "World Health Organization disease fact sheets (who.int), general clinical description.",
+     "evidence": "curated",
+     "note": "Very low for sore throat; high for invasive disease."
+    },
+    "asymptomatic_fraction": {
+     "value": 0.5,
+     "low": 0.2,
+     "high": 0.8,
+     "source": "World Health Organization disease fact sheets (who.int), general clinical description.",
+     "evidence": "curated"
+    },
+    "dispersion_k": {
+     "value": 0.5,
+     "low": 0.2,
+     "high": 1.0,
+     "source": "Lloyd-Smith JO, Schreiber SJ, Kopp PE, Getz WM. Superspreading and the effect of individual variation on disease emergence. Nature 2005;438:355-359.",
+     "evidence": "curated"
+    },
+    "immunity_years": {
+     "value": 2.0,
+     "low": 0.5,
+     "high": 10.0,
+     "source": "World Health Organization disease fact sheets (who.int), general clinical description.",
+     "evidence": "curated",
+     "note": "Type-specific, so reinfection is common."
+    },
+    "vaccine_efficacy": {
+     "value": 0.0,
+     "low": null,
+     "high": null,
+     "source": "World Health Organization disease fact sheets (who.int), general clinical description.",
+     "evidence": "curated",
+     "note": "No licensed vaccine."
+    }
+   }
+  },
+  {
+   "key": "tuberculosis",
+   "name": "Tuberculosis",
+   "pathogen": "Mycobacterium tuberculosis",
+   "route": "respiratory",
+   "route_description": "Breathing, coughing and sneezing, including droplets and aerosols.",
+   "notes": "Usually slow: most infected people never become ill, and those who do may take years. A model with a few-day infectious period fits it badly.",
+   "person_to_person": true,
+   "severity_by_age": null,
+   "parameters": {
+    "r0": {
+     "value": 2.0,
+     "low": 0.6,
+     "high": 10.0,
+     "source": "Ma Y, Horsburgh CR, White LF, Jenkins HE. Quantifying TB transmission: a systematic review of reproduction number and serial interval estimates. Epidemiol Infect 2018;146:1478-1494.",
+     "evidence": "curated"
+    },
+    "latent_period": {
+     "value": 180.0,
+     "low": 30.0,
+     "high": 3650.0,
+     "source": "Ma Y, Horsburgh CR, White LF, Jenkins HE. Quantifying TB transmission: a systematic review of reproduction number and serial interval estimates. Epidemiol Infect 2018;146:1478-1494.",
+     "evidence": "curated"
+    },
+    "infectious_period": {
+     "value": 365.0,
+     "low": 90.0,
+     "high": 1095.0,
+     "source": "Ma Y, Horsburgh CR, White LF, Jenkins HE. Quantifying TB transmission: a systematic review of reproduction number and serial interval estimates. Epidemiol Infect 2018;146:1478-1494.",
+     "evidence": "curated"
+    },
+    "incubation_period": {
+     "value": 180.0,
+     "low": 21.0,
+     "high": 3650.0,
+     "source": "Ma Y, Horsburgh CR, White LF, Jenkins HE. Quantifying TB transmission: a systematic review of reproduction number and serial interval estimates. Epidemiol Infect 2018;146:1478-1494.",
+     "evidence": "curated"
+    },
+    "cfr": {
+     "value": 0.15,
+     "low": 0.05,
+     "high": 0.5,
+     "source": "Ma Y, Horsburgh CR, White LF, Jenkins HE. Quantifying TB transmission: a systematic review of reproduction number and serial interval estimates. Epidemiol Infect 2018;146:1478-1494.",
+     "evidence": "curated",
+     "note": "With treatment; around 50% without."
+    },
+    "asymptomatic_fraction": {
+     "value": 0.9,
+     "low": 0.8,
+     "high": 0.95,
+     "source": "Ma Y, Horsburgh CR, White LF, Jenkins HE. Quantifying TB transmission: a systematic review of reproduction number and serial interval estimates. Epidemiol Infect 2018;146:1478-1494.",
+     "evidence": "curated",
+     "note": "Most infections never become active disease."
+    },
+    "dispersion_k": {
+     "value": 0.25,
+     "low": 0.1,
+     "high": 0.5,
+     "source": "Lloyd-Smith JO, Schreiber SJ, Kopp PE, Getz WM. Superspreading and the effect of individual variation on disease emergence. Nature 2005;438:355-359.",
+     "evidence": "curated"
+    },
+    "immunity_years": {
+     "value": null,
+     "low": null,
+     "high": null,
+     "source": "Ma Y, Horsburgh CR, White LF, Jenkins HE. Quantifying TB transmission: a systematic review of reproduction number and serial interval estimates. Epidemiol Infect 2018;146:1478-1494.",
+     "evidence": "curated",
+     "note": "Partial at best; reinfection happens."
+    },
+    "vaccine_efficacy": {
+     "value": 0.5,
+     "low": 0.0,
+     "high": 0.8,
+     "source": "CDC. Epidemiology and Prevention of Vaccine-Preventable Diseases (Pink Book), 14th ed., 2021.",
+     "evidence": "curated",
+     "note": "BCG, mainly against severe disease in children."
+    }
+   }
+  },
+  {
+   "key": "typhoid",
+   "name": "Typhoid fever",
+   "pathogen": "Salmonella Typhi",
+   "route": "faecal_oral",
+   "route_description": "Contaminated food, water or hands.",
+   "notes": "Spread by contaminated food and water. A few people carry it for years after recovery.",
+   "person_to_person": true,
+   "severity_by_age": null,
+   "parameters": {
+    "r0": {
+     "value": 2.8,
+     "low": 1.5,
+     "high": 5.0,
+     "source": "World Health Organization disease fact sheets (who.int), general clinical description.",
+     "evidence": "curated"
+    },
+    "latent_period": {
+     "value": 10.0,
+     "low": 6.0,
+     "high": 21.0,
+     "source": "World Health Organization disease fact sheets (who.int), general clinical description.",
+     "evidence": "curated"
+    },
+    "infectious_period": {
+     "value": 21.0,
+     "low": 14.0,
+     "high": 42.0,
+     "source": "World Health Organization disease fact sheets (who.int), general clinical description.",
+     "evidence": "curated"
+    },
+    "incubation_period": {
+     "value": 12.0,
+     "low": 6.0,
+     "high": 30.0,
+     "source": "World Health Organization disease fact sheets (who.int), general clinical description.",
+     "evidence": "curated"
+    },
+    "cfr": {
+     "value": 0.02,
+     "low": 0.001,
+     "high": 0.2,
+     "source": "World Health Organization disease fact sheets (who.int), general clinical description.",
+     "evidence": "curated",
+     "note": "Under 1% with antibiotics."
+    },
+    "asymptomatic_fraction": {
+     "value": 0.3,
+     "low": 0.1,
+     "high": 0.6,
+     "source": "World Health Organization disease fact sheets (who.int), general clinical description.",
+     "evidence": "curated"
+    },
+    "dispersion_k": {
+     "value": 0.5,
+     "low": 0.2,
+     "high": 1.0,
+     "source": "Lloyd-Smith JO, Schreiber SJ, Kopp PE, Getz WM. Superspreading and the effect of individual variation on disease emergence. Nature 2005;438:355-359.",
+     "evidence": "curated"
+    },
+    "immunity_years": {
+     "value": 10.0,
+     "low": 2.0,
+     "high": 30.0,
+     "source": "World Health Organization disease fact sheets (who.int), general clinical description.",
+     "evidence": "curated"
+    },
+    "vaccine_efficacy": {
+     "value": 0.8,
+     "low": 0.5,
+     "high": 0.9,
+     "source": "CDC. Epidemiology and Prevention of Vaccine-Preventable Diseases (Pink Book), 14th ed., 2021.",
+     "evidence": "curated"
+    }
+   }
+  },
+  {
+   "key": "varicella",
+   "name": "Chickenpox",
+   "pathogen": "Varicella-zoster virus",
+   "route": "respiratory",
+   "route_description": "Breathing, coughing and sneezing, including droplets and aerosols.",
+   "notes": "Stays in the body for life and can return later as shingles, which is not modelled here.",
+   "person_to_person": true,
+   "severity_by_age": null,
+   "parameters": {
+    "r0": {
+     "value": 11.0,
+     "low": 10.0,
+     "high": 12.0,
+     "source": "Anderson RM, May RM. Infectious Diseases of Humans. Oxford University Press, 1991.",
+     "evidence": "curated"
+    },
+    "latent_period": {
+     "value": 12.0,
+     "low": 10.0,
+     "high": 15.0,
+     "source": "CDC. Epidemiology and Prevention of Vaccine-Preventable Diseases (Pink Book), 14th ed., 2021.",
+     "evidence": "curated"
+    },
+    "infectious_period": {
+     "value": 7.0,
+     "low": 5.0,
+     "high": 9.0,
+     "source": "CDC. Epidemiology and Prevention of Vaccine-Preventable Diseases (Pink Book), 14th ed., 2021.",
+     "evidence": "curated"
+    },
+    "incubation_period": {
+     "value": 14.0,
+     "low": 10.0,
+     "high": 21.0,
+     "source": "CDC. Epidemiology and Prevention of Vaccine-Preventable Diseases (Pink Book), 14th ed., 2021.",
+     "evidence": "curated"
+    },
+    "cfr": {
+     "value": 0.0001,
+     "low": 0.0,
+     "high": 0.001,
+     "source": "CDC. Epidemiology and Prevention of Vaccine-Preventable Diseases (Pink Book), 14th ed., 2021.",
+     "evidence": "curated"
+    },
+    "asymptomatic_fraction": {
+     "value": 0.05,
+     "low": 0.0,
+     "high": 0.15,
+     "source": "CDC. Epidemiology and Prevention of Vaccine-Preventable Diseases (Pink Book), 14th ed., 2021.",
+     "evidence": "curated"
+    },
+    "dispersion_k": {
+     "value": 0.5,
+     "low": 0.2,
+     "high": 1.0,
+     "source": "Lloyd-Smith JO, Schreiber SJ, Kopp PE, Getz WM. Superspreading and the effect of individual variation on disease emergence. Nature 2005;438:355-359.",
+     "evidence": "curated"
+    },
+    "immunity_years": {
+     "value": null,
+     "low": null,
+     "high": null,
+     "source": "CDC. Epidemiology and Prevention of Vaccine-Preventable Diseases (Pink Book), 14th ed., 2021.",
+     "evidence": "curated",
+     "note": "Lifelong."
+    },
+    "vaccine_efficacy": {
+     "value": 0.92,
+     "low": 0.8,
+     "high": 0.98,
+     "source": "CDC. Epidemiology and Prevention of Vaccine-Preventable Diseases (Pink Book), 14th ed., 2021.",
+     "evidence": "curated"
+    }
+   }
+  },
+  {
+   "key": "west_nile",
+   "name": "West Nile",
+   "pathogen": "",
+   "route": "respiratory",
+   "route_description": "Breathing, coughing and sneezing, including droplets and aerosols.",
+   "notes": "",
+   "person_to_person": true,
+   "severity_by_age": null,
+   "parameters": {
+    "incubation_period": {
+     "value": 2.9,
+     "low": 2.6,
+     "high": 10.8,
+     "source": "epiparameterDB, median of 3 studies including: Rudolph et al. Incubation periods of mosquito-borne viral infections: a systematic review. The American Journal of Tropical Medicine and Hygiene 2014. doi:10.4269/ajtmh.13-0403",
+     "evidence": "published study"
+    },
+    "latent_period": {
+     "value": 1.9,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "infectious_period": {
+     "value": 7.0,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "r0": {
+     "value": 2.0,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "cfr": {
+     "value": 0.01,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "asymptomatic_fraction": {
+     "value": 0.2,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "dispersion_k": {
+     "value": 0.5,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "vaccine_efficacy": {
+     "value": 0.0,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "immunity_years": {
+     "value": null,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    }
+   }
+  },
+  {
+   "key": "yellow_fever",
+   "name": "Yellow Fever",
+   "pathogen": "",
+   "route": "respiratory",
+   "route_description": "Breathing, coughing and sneezing, including droplets and aerosols.",
+   "notes": "",
+   "person_to_person": true,
+   "severity_by_age": null,
+   "parameters": {
+    "incubation_period": {
+     "value": 4.4,
+     "low": 4.4,
+     "high": 4.4,
+     "source": "epiparameterDB, median of 2 studies including: Rudolph et al. Incubation periods of mosquito-borne viral infections: a systematic review. The American Journal of Tropical Medicine and Hygiene 2014. doi:10.4269/ajtmh.13-0403",
+     "evidence": "published study"
+    },
+    "latent_period": {
+     "value": 3.4,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "infectious_period": {
+     "value": 7.0,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "r0": {
+     "value": 2.0,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "cfr": {
+     "value": 0.01,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "asymptomatic_fraction": {
+     "value": 0.2,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "dispersion_k": {
+     "value": 0.5,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "vaccine_efficacy": {
+     "value": 0.0,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "immunity_years": {
+     "value": null,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    }
+   }
+  },
+  {
+   "key": "zika",
+   "name": "Zika",
+   "pathogen": "Zika virus",
+   "route": "vector",
+   "route_description": "Carried by mosquitoes or other animals. These models have no insects in them, so treat any result as a rough analogy only.",
+   "notes": "Values are medians across the published estimates collected in the epireview systematic review of Zika.",
+   "person_to_person": false,
+   "severity_by_age": null,
+   "parameters": {
+    "r0": {
+     "value": 1.9472,
+     "low": 1.59,
+     "high": 2.37,
+     "source": "epireview systematic review of Zika (574 articles reviewed); median of extracted estimates. Imperial College London, MIT/CC0.",
+     "evidence": "systematic review",
+     "note": "Median across 125 published estimates."
+    },
+    "cfr": {
+     "value": 0.084,
+     "low": 0.0835,
+     "high": 0.1065,
+     "source": "epireview systematic review of Zika (574 articles reviewed); median of extracted estimates. Imperial College London, MIT/CC0.",
+     "evidence": "systematic review",
+     "note": "Median across 5 published estimates."
+    },
+    "incubation_period": {
+     "value": 6.0,
+     "low": 4.395,
+     "high": 8.5,
+     "source": "epireview systematic review of Zika (574 articles reviewed); median of extracted estimates. Imperial College London, MIT/CC0.",
+     "evidence": "systematic review",
+     "note": "Median across 8 published estimates."
+    },
+    "infectious_period": {
+     "value": 5.4,
+     "low": 4.1,
+     "high": 6.8,
+     "source": "epireview systematic review of Zika (574 articles reviewed); median of extracted estimates. Imperial College London, MIT/CC0.",
+     "evidence": "systematic review",
+     "note": "Median across 15 published estimates."
+    },
+    "latent_period": {
+     "value": 5.0,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "asymptomatic_fraction": {
+     "value": 0.2,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "dispersion_k": {
+     "value": 0.5,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "vaccine_efficacy": {
+     "value": 0.0,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    },
+    "immunity_years": {
+     "value": null,
+     "low": null,
+     "high": null,
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
+    }
+   }
+  }
+ ],
+ "sources": {
+  "epiparameterDB": {
+   "url": "https://github.com/epiverse-trace/epiparameterDB",
+   "license": "CC0"
+  },
+  "epireview": {
+   "url": "https://github.com/mrc-ide/epireview",
+   "license": "MIT code, CC0 data"
+  }
+ },
+ "warning": "Starting points compiled from published sources, not official values. Check each against its citation before using it in research. Every value can be changed."
+}

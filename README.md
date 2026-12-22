@@ -31,7 +31,10 @@ There are no user accounts, so do not put it on the open internet as it is.
 | Page | Purpose |
 | --- | --- |
 | World | Three years of reported COVID-19 cases on a globe |
-| Simulate | Eight models (SIR, SEIR, SEIRD, SEIAR, SIRS, SIS, births and deaths, two activity groups), with control measures and random runs |
+| Pandemic | A new outbreak spreading across 196 countries along real flight routes, from any start date up to 2080 |
+| Population | Up to millions of people followed one by one, in real households, classrooms, workplaces and neighbourhoods |
+| Diseases | 45 diseases, every value with its source and all of them editable |
+| Models | Eight compartmental models (SIR, SEIR, SEIRD, SEIAR, SIRS, SIS, births and deaths, two activity groups), with control measures and random runs |
 | Networks | Spread on random, small-world and hub-dominated contact networks, with targeted vaccination |
 | Data | Six historical outbreaks and 196 countries, plus checked CSV import |
 | Fit | Maximum likelihood with profile intervals, and Bayesian fits with convergence checks |
@@ -43,6 +46,20 @@ There are no user accounts, so do not put it on the open internet as it is.
 ![Fitting a model to the 1978 school influenza outbreak](docs/images/fit.jpg)
 
 Results are always labelled as simulated or based on real data.
+
+## Scale
+
+| Model | Size | Time |
+| --- | --- | --- |
+| Person by person | 1 million people, 180 days | 8 seconds |
+| Person by person | 20 million people, 180 days | 6 minutes 34 seconds, 2.8 GB |
+| Country by country | 196 countries, 5 years | about 1 second |
+
+Measured on two CPU cores with no GPU; see [docs/SCALE.md](docs/SCALE.md), which also compares this
+with the national models run by government laboratories. Those are larger: EpiCast 2.0 simulates
+324 million agents on a computing cluster. This one runs 20 million on a laptop-class machine, is
+open source, cites a source for every disease value, and also fits models to real data and scores
+its own forecasts.
 
 ## First findings
 
@@ -56,6 +73,10 @@ Not peer reviewed.
    88% of outcomes.
 3. **The model you choose changes the R0 you get.** For the 1978 school influenza outbreak, SIR gives 3.6 and
    SEIR gives 6.5, and the data cannot tell which model is right.
+4. **The two new simulators disagree by a knowable amount.** On one country with one disease, the
+   person-by-person model infects about a quarter more people than the country model, because
+   classes and households run out of people locally while a country-level model lets each age group
+   mix nationwide. Both are checked against each other by a test.
 
 ## How it is checked
 
@@ -88,7 +109,9 @@ print(fit(problem).r0)  # 3.6
 
 ## Code layout
 
-- `src/openepi/models`: models, solvers, random simulation, networks
+- `src/openepi/models`: models, solvers, random simulation, networks, synthetic populations,
+  the person-by-person simulator and the world model
+- `src/openepi/diseases`: the disease catalogue and its sources
 - `src/openepi/stats`: fitting, MCMC, scores, R over time
 - `src/openepi/data`: datasets, checks and cleaning
 - `src/openepi/forecast`: forecasting methods and evaluation
@@ -105,7 +128,12 @@ manuscript.
 
 ## Credits
 
-COVID-19 data: Johns Hopkins University CSSE (CC BY 4.0). Historical outbreaks: the `outbreaks` R package (MIT) and
+Disease parameters: epiparameterDB (CC0) and epireview, Imperial College London (MIT code, CC0 data),
+plus values read from the literature by hand and cited in the catalogue. Population by age now and
+projected: UN World Population Prospects 2024 (CC BY 3.0 IGO). Household sizes: UN Population
+Division 2019, via covasim (MIT). Airline routes: OpenFlights (ODbL 1.0; see
+[LICENSE-flights.txt](src/openepi/data/files/LICENSE-flights.txt)). Income and life expectancy: Our
+World in Data (CC BY 4.0). COVID-19 cases: Johns Hopkins University CSSE (CC BY 4.0). Historical outbreaks: the `outbreaks` R package (MIT) and
 the papers cited with each dataset. Earth imagery: NASA, via `three-globe`
 ([details](frontend/public/textures/SOURCES.md)). Code: MIT License.
 

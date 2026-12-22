@@ -1,5 +1,5 @@
 export type Num = number | null
-export type Kind = 'simulate' | 'fit' | 'network' | 'forecast' | 'rt'
+export type Kind = 'simulate' | 'fit' | 'network' | 'forecast' | 'rt' | 'population' | 'pandemic'
 export interface Parameter { name: string; default: number; low: number; high: number; description: string; unit: string }
 export interface Model {
   key: string; name: string; description: string; compartments: string[]; assumptions: string[]
@@ -54,7 +54,7 @@ export interface RtResult {
   kind: 'rt'; dataset: DatasetInfo; dates: string[]; observed: Num[]; observed_dates: string[]
   low: number[]; median: number[]; high: number[]
 }
-export type Result = SimResult | FitResult | NetResult | ForecastResult | RtResult
+export type Result = SimResult | FitResult | NetResult | ForecastResult | RtResult | PopulationResult | PandemicResult
 export interface ExperimentInfo {
   id: string; name: string; notes: string; kind: Kind; spec: Record<string, unknown>
   fingerprint: string; environment: Record<string, string>; created: string
@@ -76,4 +76,42 @@ export interface Study {
     neural: { training_windows: number }
     example: { country: string; weeks: string[]; observed: Num[]; forecasts: Record<string, Record<string, number[][]>> }
   }
+}
+
+export interface Value { value: number | null; low: number | null; high: number | null; source: string; evidence: string; note?: string }
+export interface DiseaseInfo {
+  key: string; name: string; pathogen: string; route: string; route_description: string
+  notes: string; person_to_person: boolean; parameters: Record<string, Value>
+  severity_by_age: [string, number, number, string] | null
+}
+export interface Diseases { diseases: DiseaseInfo[]; fields: Record<string, { low: number; high: number; label: string }>; warning: string }
+export interface CountryInfo { code: string; name: string; lat: number; lon: number; household_size: number | null; gdp_per_capita: number | null; population: number; ages: Record<string, number[]> }
+export interface Countries { bands: string[]; years: number[]; countries: CountryInfo[]; sources: Record<string, { name: string; license: string; url?: string }> }
+export interface PopulationResult {
+  kind: 'population'
+  disease: { key: string; name: string; values: Record<string, number | null>; changed: string[] }
+  population: { people: number; country: string; year: number; mean_age: number; age_counts: number[]
+    households: number; mean_household_size: number; household_sizes: number[]; schools: number
+    classes: number; mean_class_size: number; workplaces: number; in_school: number; in_work: number
+    mean_school_size: number; mean_workplace_size: number }
+  calibration: { intended_r0: number; measured_r0: number; scale: number }
+  days: number[]; infections: number[]; runs: number[][] | null
+  compartments: Record<string, number[]>; vaccinated: number[]
+  by_setting: Record<string, number[]>; infections_by_age: number[]; deaths_by_age: number[]
+  offspring_counts: number[]; top_fifth_share: number; died_out: number; note: string; run_shown: string
+  totals: { attack_rate: number; deaths: number; peak_day: number; peak_infections: number; people: number; deaths_per_100k: number }
+}
+export interface PandemicCountry {
+  code: string; name: string; infections: number; deaths: number; arrival_day: number
+  peak_day: number; immune_share: number; vaccinated_share: number; population: number
+}
+export interface PandemicResult {
+  kind: 'pandemic'
+  disease: { key: string; name: string; values: Record<string, number | null>; changed: string[] }
+  dates: string[]; infections: number[]; deaths: number[]
+  totals: { infections: number; deaths: number; infections_per_person: number; peak_day: number
+    peak_infections: number; countries_reached: number; days_to_half_the_world: number; population: number }
+  countries: PandemicCountry[]; worst: { code: string; name: string; deaths: number }[]
+  arrival_day: number[]; infections_by_age: number[]; deaths_by_age: number[]
+  daily_by_country: Record<string, number[]>; measures_on: number[]; immune_share: number[]; note: string
 }

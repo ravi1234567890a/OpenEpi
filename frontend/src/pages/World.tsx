@@ -7,7 +7,7 @@ import type { Colors } from '../theme'
 import type { World } from '../types'
 import { Problem } from '../ui'
 
-const Globe = lazy(() => import('../Globe'))
+const Globe = lazy(() => import('../SpreadGlobe'))
 
 function webgl() {
   try { return !!document.createElement('canvas').getContext('webgl2') } catch { return false }
@@ -44,7 +44,9 @@ export default function WorldPage() {
   return (
     <div className="world">
       <div className="globe">
-        {can ? <Suspense fallback={<p className="on-dark">Loading the globe…</p>}><Globe data={data} week={week} selected={country} onSelect={setCountry} /></Suspense>
+        {can ? <Suspense fallback={<p className="on-dark">Loading the globe…</p>}><Globe places={data.places.map((p) => ({ name: p.name, lat: p.lat, lon: p.lon }))}
+            values={data.places.map((p, k) => (1e5 * (data.cases[k][week] ?? 0)) / p.population)}
+            top={3250} unit="per 100,000" selected={country} onSelect={setCountry} /></Suspense>
           : <p className="on-dark">This browser cannot draw the 3D globe. The charts and controls still work.</p>}
         <div className="title"><h1>OpenEpi</h1><p>Simulate outbreaks, fit models to real data, and test how well they predict.</p></div>
         <div className="time">

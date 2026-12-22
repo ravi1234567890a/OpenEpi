@@ -20,6 +20,56 @@ day and draws how many people leave each compartment, which can never give negat
 **R0** is the spectral radius of the next-generation matrix FV⁻¹ (van den Driessche & Watmough 2002),
 computed numerically from the reactions.
 
+## Synthetic populations
+
+A population is built to match published distributions, not copied from anyone's records. Ages come
+from the UN World Population Prospects 2024 medium projection for the chosen country and year, so a
+run set in 2050 uses the age structure projected for 2050. Household sizes are drawn as one person
+plus a Poisson number of others, with the mean taken from the UN household survey compilation, which
+reproduces the usual shape: a peak at two people and a thin tail. Children are placed with adults
+where the household sizes allow. Pupils aged 5 to 18 are sorted into schools and then into classes
+of one age; adults of working age are assigned to workplaces at the employment rate given; and
+neighbourhoods hold whole households.
+
+## Person-by-person model
+
+Each day, an infectious person puts pressure on the others in each of their groups. In a household
+the pressure on each member grows with the square root of the household size; in a class, a
+workplace or a neighbourhood it is divided by the group size, so one case causes about the same
+number of infections whatever the size of the group it is in. Individual infectiousness is drawn
+from a gamma distribution with the dispersion k of the disease, which is what produces
+superspreading: with k = 0.1 a tenth of cases cause most infections.
+
+The transmission rate that gives the R0 asked for cannot be written down in closed form, because two
+infectious people in one small group compete for the same susceptible people. It is measured
+instead: a few short runs in which the second generation is frozen, so the count is exactly the
+number of people one case infects, and a secant search on the scale. The measured value is reported
+with every run.
+
+Interventions close settings, scale transmission in them, isolate people once their symptoms are
+noticed, and vaccinate at a given rate, oldest first or at random.
+
+## Country-by-country model
+
+Each country is split into 21 five-year age bands. Its mixing pattern is worked out from a sample
+synthetic population of that country, using the same household, class, workplace and neighbourhood
+rules as the person-by-person model, so both models describe one society. Travel is a balanced daily
+exchange between countries, in proportion to the number of scheduled routes between them, so hub
+countries do not accumulate people. Measures can switch on by themselves when reported cases pass a
+threshold.
+
+**R0 means the same thing in both models**: the average number of people one randomly chosen case
+infects when nobody is immune. For structured populations there is a second, larger definition, the
+largest eigenvalue of the next-generation matrix, and every country run reports it as well.
+
+**The two models disagree, and the difference is real.** On one country with the same disease and
+the same R0, the person-by-person model infects more people than the country model: at R0 = 2.5,
+about 0.90 of the population against about 0.71. The country model lets children mix with children
+nationwide, so an epidemic can burn through the ages that mix most and then run short of them. The
+person model's classes and households run out of people locally, which pushes transmission back
+across ages. Neither is wrong; the gap is what the extra detail buys. A test checks that the two stay
+within a stated band of each other, so a change that breaks the agreement is caught.
+
 ## Networks
 
 Random (Erdős–Rényi), small-world (Watts–Strogatz) and scale-free (Barabási–Albert) networks, with S(E)IR
@@ -57,7 +107,12 @@ are always computed by the server from the settings, never accepted from the bro
 
 ## Known limits
 
-- No age structure, hospital or vaccination-campaign models yet.
+- The person-by-person model has no travel inside a country, no hospitals, and no behaviour that
+  changes by itself.
+- The country model has no provinces or cities, and treats a country as one mixing pool.
+- Catalogue values marked "assumption" were not found in the sources; they are placeholders.
+- Vector-borne diseases (malaria, dengue, Zika) have no mosquitoes in these models.
+- The compartmental models on the Models page still have no age structure.
 - Exponential stage durations. Real infectious periods vary less, which affects R0 estimates.
 - Case counts are treated as independent given the model; real errors persist from week to week.
 - There are no user accounts. Run it for yourself or a trusted group, not on the open internet.

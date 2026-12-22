@@ -13,15 +13,29 @@ from pydantic import BaseModel
 
 from .. import __version__
 from ..data import Dataset, get_dataset, validate
+from ..data.world import countries as all_countries
+from ..diseases import get_disease
 from ..forecast import evaluate_rolling, summarise
 from ..models import Intervention, get_model, simulate
+from ..models import agents as ag
 from ..models import network as net
+from ..models import world as wd
 from ..models.analysis import basic_reproduction_number, summary
+from ..models.population import make_population
 from ..models.stochastic import chain_binomial
 from ..stats import FitProblem, Free, fit, profile, sample
 from ..stats.metrics import mae, rmse
 from ..stats.rt import estimate_rt
-from .specs import SPECS, FitSpec, ForecastSpec, NetworkSpec, RtSpec, SimulateSpec
+from .specs import (
+    SPECS,
+    FitSpec,
+    ForecastSpec,
+    NetworkSpec,
+    PandemicSpec,
+    PopulationSpec,
+    RtSpec,
+    SimulateSpec,
+)
 
 BANDS = (0.025, 0.25, 0.5, 0.75, 0.975)
 
@@ -37,6 +51,27 @@ def _usable(ds: Dataset):
               if i.level == "error"]
     if errors:
         raise ValueError("This dataset has problems to fix first: " + " ".join(errors))
+
+
+def _disease_values(key: str, overrides: dict) -> tuple[object, dict, list[str]]:
+    """Catalogue values with the user's changes applied, and a note of what was changed."""
+    disease = get_disease(key)
+    values = dict(disease.values)
+    changed = []
+    from ..diseases.catalog import FIELDS
+    for name, value in (overrides or {}).items():
+        if name not in FIELDS:
+            raise ValueError(f"'{name}' is not a quantity of a disease. Choose from: "
+                             f"{', '.join(FIELDS)}.")
+        low, high, _ = FIELDS[name]
+        if value is not None and not low <= value <= high:
+            raise ValueError(f"'{name}' must be between {low} and {high}.")
+        if values.get(name) != value:
+            changed.append(name)
+        values[name] = value
+    if not values.get("r0") or values["r0"] <= 0:
+        raise ValueError("R0 must be above zero.")
+    return disease, values, changed
 
 
 def run_simulate(s: SimulateSpec, _load) -> dict:
@@ -214,7 +249,122 @@ def run_rt(s: RtSpec, load) -> dict:
             "observed_dates": ds.dates, **{k: r[k] for k in ("mean", "low", "median", "high")}}
 
 
-_RUN = {"simulate": run_simulate, "fit": run_fit, "network": run_network,
+def run_population(s: PopulationSpec, _load) -> dict:
+    disease, values, changed = _disease_values(s.disease, s.overrides)
+    pop = make_population(s.people, s.country, s.year, class_size=s.class_size,
+                          workplace_size=s.workplace_size,
+                          neighbourhood_size=s.neighbourhood_size, employment=s.employment,
+                          household_size=s.household_size, seed=s.seed)
+    shared = dict(
+        r0=values["r0"], latent_period=values["latent_period"],
+        infectious_period=values["infectious_period"],
+        incubation_period=values["incubation_period"],
+        asymptomatic_fraction=values["asymptomatic_fraction"],
+        dispersion_k=values["dispersion_k"], weights=s.weights or None)
+    # The rate that gives this R0 depends on the population, so it is measured, not assumed.
+    tuning = ag.calibrate(pop, cases=min(2000, s.people // 20 or 1), seed=s.seed, **shared)
+    policies = tuple(ag.Policy(p.start, p.end, tuple(p.closures), dict(p.reductions), p.isolation,
+                               p.isolation_delay) for p in s.policies)
+    vaccination = None
+    if s.vaccination and s.vaccination.doses_per_day > 0:
+        v = s.vaccination
+        vaccination = ag.Vaccination(v.start, v.doses_per_day, v.efficacy, v.oldest_first,
+                                     v.minimum_age)
+    runs = []
+    for i in range(s.runs):
+        runs.append(ag.run_agents(
+            pop, fatality_by_age=disease.age_fatality(np.arange(101)),
+            cfr=values["cfr"] or 0.0, immunity_years=values["immunity_years"],
+            seasonality=s.seasonality, initial_infections=s.initial_infections, days=s.days,
+            policies=policies, vaccination=vaccination,
+            imported_per_day=s.imported_per_day, rate_scale=tuning["scale"],
+            seed=s.seed + i, **shared))
+    # Report the run that took off, if any did: a reader who sees only a fizzle learns nothing
+    # about the epidemic, and the message below says how often it happened.
+    sizes = [r.attack_rate for r in runs]
+    first = runs[int(np.argsort(sizes)[len(sizes) // 2])]
+    stack = np.stack([r.infections for r in runs])
+    died_out = float(np.mean([a < 0.01 for a in sizes]))
+    return {
+        "kind": "population", "simulated": True,
+        "disease": {"key": disease.key, "name": disease.name, "values": values, "changed": changed},
+        "population": pop.describe(),
+        "calibration": {"intended_r0": values["r0"], "measured_r0": tuning["measured_r0"],
+                        "scale": tuning["scale"]},
+        "days": first.days, "infections": first.infections,
+        "runs": stack if s.runs > 1 else None,
+        "compartments": {"Susceptible": first.susceptible, "Exposed": first.exposed,
+                         "Infectious": first.infectious, "Recovered": first.recovered,
+                         "Died": first.dead},
+        "vaccinated": first.vaccinated,
+        "by_setting": {k: v for k, v in first.by_setting.items() if v.sum() > 0},
+        "infections_by_age": first.infections_by_age, "deaths_by_age": first.deaths_by_age,
+        "offspring_counts": np.bincount(first.offspring, minlength=11)[:11],
+        "top_fifth_share": first.top_fifth_share,
+        "died_out": died_out,
+        "note": (f"The outbreak died out in {died_out:.0%} of {len(runs)} runs. With strong "
+                 "superspreading most introductions fade before they take hold, so a single run "
+                 "says little." if died_out else ""),
+        "run_shown": "the middle run by size" if len(runs) > 1 else "the only run",
+        "totals": {"attack_rate": first.attack_rate, "deaths": first.deaths,
+                   "peak_day": first.peak_day, "peak_infections": float(first.infections.max()),
+                   "people": first.people,
+                   "deaths_per_100k": 1e5 * first.deaths / first.people},
+    }
+
+
+def run_pandemic(s: PandemicSpec, _load) -> dict:
+    disease, values, changed = _disease_values(s.disease, s.overrides)
+    if not disease.person_to_person:
+        raise ValueError(f"{disease.name} does not spread from person to person in the way these "
+                         "models assume, so a pandemic run would be misleading.")
+    known = all_countries()
+    only = [c.upper() for c in s.only] or None
+    for c in (only or []):
+        if c not in known:
+            raise ValueError(f"Unknown country code '{c}'.")
+    fatality = disease.age_fatality(np.arange(0, 105, 5))
+    r = wd.run_world(
+        {"r0": values["r0"], "latent_period": values["latent_period"],
+         "infectious_period": values["infectious_period"],
+         "asymptomatic_fraction": values["asymptomatic_fraction"],
+         "relative_infectiousness": 0.5, "immunity_years": values["immunity_years"],
+         "fatality_by_age": fatality},
+        start=s.start, days=s.days, seed_country=s.seed_country,
+        seed_infections=s.seed_infections, travel_rate=s.travel_rate,
+        trigger=wd.Trigger(**s.trigger.model_dump()) if s.trigger else None,
+        rollout=wd.Rollout(**s.rollout.model_dump()) if s.rollout else None,
+        seasonality=s.seasonality, reporting=s.reporting, only=only, seed=s.seed)
+    order = np.argsort(-r.deaths_by_country.sum(axis=0))[:15]
+    return {
+        "kind": "pandemic", "simulated": True,
+        "disease": {"key": disease.key, "name": disease.name, "values": values, "changed": changed},
+        "dates": r.dates, "infections": r.infections, "deaths": r.deaths,
+        "totals": r.totals,
+        "countries": [{"code": r.codes[i], "name": r.names[i],
+                       "infections": float(r.infections_by_country[:, i].sum()),
+                       "deaths": float(r.deaths_by_country[:, i].sum()),
+                       "arrival_day": int(r.arrival_day[i]),
+                       "peak_day": int(np.argmax(r.infections_by_country[:, i])),
+                       "immune_share": float(r.immune_share[-1, i]),
+                       "vaccinated_share": float(r.vaccinated_by_country[-1, i]),
+                       "population": float(sum(known[r.codes[i]]["ages"][
+                           str(min(known[r.codes[i]]["ages"], key=lambda y: abs(int(y) - 2025)))]))}
+                      for i in range(len(r.codes))],
+        "worst": [{"code": r.codes[i], "name": r.names[i],
+                   "deaths": float(r.deaths_by_country[:, i].sum())} for i in order],
+        "arrival_day": r.arrival_day,
+        "infections_by_age": r.infections_by_age, "deaths_by_age": r.deaths_by_age,
+        "daily_by_country": {r.codes[i]: r.infections_by_country[:, i]
+                             for i in np.argsort(-r.infections_by_country.sum(axis=0))[:12]},
+        "measures_on": r.measures_on.mean(axis=1),
+        "note": "Infections per person can be above one when immunity fades and people are "
+                "infected more than once.",
+        "immune_share": r.immune_share.mean(axis=1),
+    }
+
+
+_RUN = {"simulate": run_simulate, "population": run_population, "pandemic": run_pandemic, "fit": run_fit, "network": run_network,
         "forecast": run_forecast, "rt": run_rt}
 KINDS = tuple(_RUN)
 

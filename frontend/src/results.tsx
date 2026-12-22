@@ -3,7 +3,7 @@ import { useMemo } from 'react'
 import { day, num, pct, word } from './format'
 import { band, Plot } from './Plot'
 import { type Colors, colors, fade, methodColor, stateColor, useDark } from './theme'
-import type { FitResult, ForecastResult, NetResult, Result, RtResult, SimResult } from './types'
+import type { FitResult, ForecastResult, NetResult, PandemicResult, PopulationResult, Result, RtResult, SimResult } from './types'
 import { Facts, Problem } from './ui'
 
 const line = (x: unknown[], y: unknown[], name: string, color: string, extra: object = {}) =>
@@ -235,12 +235,107 @@ function Rt({ r }: { r: RtResult }) {
     </>)
 }
 
+function Pop({ r }: { r: PopulationResult }) {
+  const p = r.population
+  const states = useMemo(() => (c: Colors) => Object.entries(r.compartments)
+    .map(([k, y]) => line(r.days, y, k, stateColor(c, k[0]))), [r])
+  const daily = useMemo(() => (c: Colors) => [
+    ...(r.runs ?? []).slice(1).map((y, i) => line(r.days, y, `Run ${i + 2}`, fade(c.blue, 0.4),
+      { line: { width: 1, color: fade(c.blue, 0.4) }, showlegend: i === 0, hoverinfo: 'skip' })),
+    line(r.days, r.infections, 'New infections', c.blue),
+    ...(r.vaccinated.some((v) => v > 0) ? [line(r.days, r.vaccinated, 'Vaccinated', c.aqua, { yaxis: 'y2' })] : [])], [r])
+  const lay = useMemo(() => (c: Colors) => (r.vaccinated.some((v) => v > 0)
+    ? { yaxis2: { overlaying: 'y' as const, side: 'right' as const, title: { text: 'Vaccinated', font: { color: c.soft, size: 13 } }, showgrid: false, rangemode: 'tozero' as const } } : {}), [r])
+  const setting = useMemo(() => (c: Colors) => Object.entries(r.by_setting).map(([k, y], i) =>
+    ({ x: r.days, y, name: word(k), stackgroup: 'one', mode: 'lines', line: { width: 0 },
+      fillcolor: fade([c.blue, c.orange, c.aqua, c.yellow, c.magenta][i % 5], 0.75) }) as Partial<Data>), [r])
+  const ages = useMemo(() => (c: Colors) => {
+    const labels = r.infections_by_age.map((_, i) => (i === 20 ? '100+' : `${i * 5}-${i * 5 + 4}`))
+    const per = (v: number[], k: number) => v[k] / Math.max(p.age_counts[k], 1)
+    return [{ x: labels, y: r.infections_by_age.map((_, k) => per(r.infections_by_age, k)), type: 'bar', name: 'Infected', marker: { color: c.blue } },
+      { x: labels, y: r.deaths_by_age.map((_, k) => per(r.deaths_by_age, k)), type: 'bar', name: 'Died', marker: { color: c.red }, yaxis: 'y2' }] as Partial<Data>[]
+  }, [r, p])
+  const ageLay = useMemo(() => (c: Colors) => ({ barmode: 'group' as const, yaxis: { tickformat: '.1%' },
+    yaxis2: { overlaying: 'y' as const, side: 'right' as const, tickformat: '.2%', showgrid: false, title: { text: 'Died', font: { color: c.soft, size: 13 } } } }), [])
+  const off = useMemo(() => (c: Colors) => [{ x: r.offspring_counts.map((_, i) => (i === 10 ? '10+' : String(i))),
+    y: r.offspring_counts.map((v) => v / Math.max(r.offspring_counts.reduce((a, b) => a + b, 0), 1)),
+    type: 'bar', name: 'Share of cases', marker: { color: c.orange } } as Partial<Data>], [r])
+  return (
+    <>
+      <Origin simulated />
+      <Facts items={[
+        ['People', num(p.people)], ['Ever infected', pct(r.totals.attack_rate, 1)],
+        ['Deaths', num(r.totals.deaths)], ['Deaths per 100,000', num(r.totals.deaths_per_100k)],
+        ['Peak day', num(r.totals.peak_day)], ['R0 checked', num(r.calibration.measured_r0)]]} />
+      {r.note && <p className="warn"><strong>Note.</strong> {r.note}</p>}
+      {r.disease.changed.length > 0 && <p className="note">Changed from the catalogue: {r.disease.changed.map(word).join(', ')}.</p>}
+      {r.runs && <p className="note">Charts show {r.run_shown}; the pale lines are the others.</p>}
+      <Plot title="New infections each day" x="Day" y="People" traces={daily} layout={lay} />
+      <Plot title="Where infections happened" x="Day" y="Infections" traces={setting}
+        note="Closing a setting moves infections elsewhere as well as preventing them." />
+      <div className="pair">
+        <Plot title="Who was infected, by age" x="Age" y="Share of that age group" traces={ages} layout={ageLay} height={300} />
+        <Plot title="How many people each case infected" x="People infected by one case" y="Share of cases" traces={off} height={300} legend={false}
+          note={`The most infectious fifth of cases caused ${pct(r.top_fifth_share)} of all infections.`} />
+      </div>
+      <Plot title="Everyone's state" x="Day" y="People" traces={states} />
+      <section><h3>The population</h3>
+        <Facts items={[['Households', num(p.households)], ['Average household', num(p.mean_household_size)],
+          ['Schools', num(p.schools)], ['Classes', num(p.classes)], ['Workplaces', num(p.workplaces)],
+          ['Average age', num(p.mean_age)]]} />
+        <p className="note">{p.country} in {p.year}, with ages and household sizes from UN data for that country and year.</p>
+      </section>
+    </>)
+}
+
+function Pan({ r }: { r: PandemicResult }) {
+  const daily = useMemo(() => (c: Colors) => [
+    line(r.dates, r.infections, 'New infections', c.blue),
+    line(r.dates, r.deaths, 'Deaths', c.red, { yaxis: 'y2' })], [r])
+  const lay = useMemo(() => (c: Colors) => ({ yaxis2: { overlaying: 'y' as const, side: 'right' as const, showgrid: false,
+    rangemode: 'tozero' as const, title: { text: 'Deaths', font: { color: c.soft, size: 13 } } } }), [])
+  const curves = useMemo(() => (c: Colors) => Object.entries(r.daily_by_country).slice(0, 8).map(([code, y], i) =>
+    line(r.dates, y, code, [c.blue, c.orange, c.aqua, c.yellow, c.magenta, c.green, c.violet, c.red][i % 8])), [r])
+  const protect = useMemo(() => (c: Colors) => [
+    line(r.dates, r.immune_share, 'Share immune', c.aqua),
+    line(r.dates, r.measures_on, 'Countries with measures on', c.violet)], [r])
+  const arrive = useMemo(() => (c: Colors) => [{
+    x: r.countries.filter((x) => x.arrival_day >= 0).map((x) => x.arrival_day),
+    type: 'histogram', name: 'Countries', marker: { color: c.blue } } as Partial<Data>], [r])
+  return (
+    <>
+      <Origin simulated />
+      <Facts items={[
+        ['Deaths', num(r.totals.deaths)], ['Infections', num(r.totals.infections)],
+        ['Infections per person', num(r.totals.infections_per_person)],
+        ['Countries reached', num(r.totals.countries_reached)],
+        ['Peak day', num(r.totals.peak_day)],
+        ['Half the world reached by day', num(r.totals.days_to_half_the_world)]]} />
+      <p className="note">{r.note}</p>
+      <Plot title="The world, day by day" x="Date" y="New infections" traces={daily} layout={lay} />
+      <div className="pair">
+        <Plot title="The worst-hit countries" x="Date" y="New infections" traces={curves} height={300} />
+        <Plot title="Immunity and measures" x="Date" y="Share" traces={protect} height={300} />
+      </div>
+      <div className="pair">
+        <Plot title="When each country was reached" x="Day the country passed 100 infections" y="Countries" traces={arrive} height={280} legend={false} />
+        <section><h3>Most deaths</h3>
+          <div className="scroll" tabIndex={0}><table><thead><tr><th>Country</th><th>Deaths</th><th>Reached on day</th><th>Immune at the end</th></tr></thead>
+            <tbody>{r.worst.map((w) => { const c = r.countries.find((x) => x.code === w.code)!
+              return <tr key={w.code}><th scope="row">{w.name}</th><td>{num(w.deaths)}</td><td>{c.arrival_day < 0 ? 'never' : num(c.arrival_day)}</td><td>{pct(c.immune_share)}</td></tr> })}</tbody></table></div>
+        </section>
+      </div>
+    </>)
+}
+
 export function ResultView({ r }: { r: Result }) {
   if (r.kind === 'simulate') return <Sim r={r} />
   if (r.kind === 'fit') return <Fit r={r} />
   if (r.kind === 'network') return <Net r={r} />
   if (r.kind === 'forecast') return <Fore r={r} />
   if (r.kind === 'rt') return <Rt r={r} />
+  if (r.kind === 'population') return <Pop r={r} />
+  if (r.kind === 'pandemic') return <Pan r={r} />
   return <Problem>This result type is not supported by this version.</Problem>
 }
 
@@ -252,5 +347,7 @@ export function headline(r: Result): [string, string][] {
     case 'network': { const s = [...r.attack_rate.network].sort((a, b) => a - b); return [['R0', num(r.r0.network)], ['Ever infected', pct(s[Math.floor(s.length / 2)])], ['If evenly mixed', pct(r.attack_rate.well_mixed)]] }
     case 'forecast': return [['Data', r.dataset.name], ...r.scores.map((s) => [`${word(s.method)} error`, num(s.wis)] as [string, string])]
     case 'rt': return [['Data', r.dataset.name], ['Highest R', num(Math.max(...r.median))], ['Period', `${day(r.dates[0])} to ${day(r.dates[r.dates.length - 1])}`]]
+    case 'population': return [['Disease', r.disease.name], ['People', num(r.totals.people)], ['Ever infected', pct(r.totals.attack_rate, 1)], ['Deaths', num(r.totals.deaths)], ['Peak day', num(r.totals.peak_day)]]
+    case 'pandemic': return [['Disease', r.disease.name], ['Deaths', num(r.totals.deaths)], ['Infections per person', num(r.totals.infections_per_person)], ['Countries reached', num(r.totals.countries_reached)], ['Peak day', num(r.totals.peak_day)]]
   }
 }

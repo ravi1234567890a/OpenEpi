@@ -70,6 +70,26 @@ def markdown(e: dict) -> str:
                       [[s["method"], _n(s["wis"]), _n(s["relative_wis"]), f"{s['cover50']:.0%}",
                         f"{s['cover95']:.0%}"] for s in r["scores"]])
         out += ["WIS is the weighted interval score; lower is better.", ""]
+    elif e["kind"] == "population":
+        t = r["totals"]
+        out += _table(["Quantity", "Value"], [
+            ["Disease", r["disease"]["name"]], ["People", _n(t["people"])],
+            ["Ever infected", f"{t['attack_rate']:.1%}"], ["Deaths", _n(t["deaths"])],
+            ["Deaths per 100,000", _n(t["deaths_per_100k"])], ["Peak day", _n(t["peak_day"])],
+            ["R0 asked for", _n(r["calibration"]["intended_r0"])],
+            ["R0 measured in this population", _n(r["calibration"]["measured_r0"])]])
+        if r.get("note"):
+            out += [r["note"], ""]
+    elif e["kind"] == "pandemic":
+        t = r["totals"]
+        out += _table(["Quantity", "Value"], [
+            ["Disease", r["disease"]["name"]], ["Deaths", _n(t["deaths"])],
+            ["Infections", _n(t["infections"])],
+            ["Infections per person", _n(t["infections_per_person"])],
+            ["Countries reached", _n(t["countries_reached"])], ["Peak day", _n(t["peak_day"])],
+            ["R0 (average definition)", _n(t["r0_average"])],
+            ["R0 (eigenvalue definition)", _n(t["r0_eigenvalue"])]])
+        out += _table(["Country", "Deaths"], [[w["name"], _n(w["deaths"])] for w in r["worst"][:8]])
     elif e["kind"] == "rt":
         k = max(range(len(r["median"])), key=lambda i: r["median"][i])
         out += [f"R was highest in the window ending {r['dates'][k]}: {_n(r['median'][k])} "

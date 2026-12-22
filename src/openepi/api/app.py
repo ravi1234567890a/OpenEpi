@@ -19,6 +19,7 @@ from ..experiments.report import markdown
 from ..experiments.run import to_json
 from ..models import MODELS
 from ..stats.fitting import EXTRAS
+from .extra import router as extra_router
 
 MAX_UPLOAD = 2_000_000
 ROOT = Path(__file__).resolve().parents[3]
@@ -68,6 +69,8 @@ def create_app(database_url: str | None = None, frontend: Path | None = None) ->
     @app.exception_handler(RuntimeError)
     def failed(_: Request, e: RuntimeError):
         return JSONResponse({"detail": str(e)}, status_code=422)
+
+    app.include_router(extra_router)
 
     @app.get("/api/health")
     def health():

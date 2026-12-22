@@ -1,17 +1,22 @@
 import { type ComponentType, lazy, Suspense, useEffect, useRef, useState } from 'react'
 import DataPage from './pages/Data'
+import DiseasesPage from './pages/Diseases'
 import Experiments from './pages/Experiments'
 import Fit from './pages/Fit'
 import Forecast, { RtPage } from './pages/Forecast'
 import Networks from './pages/Networks'
+import Pandemic from './pages/Pandemic'
+import Population from './pages/Population'
 import Simulate from './pages/Simulate'
 import WorldPage from './pages/World'
 
 const StudyPage = lazy(() => import('./pages/Study'))
 const PAGES: [string, string, ComponentType<{ query: URLSearchParams }>][] = [
-  ['', 'World', WorldPage], ['simulate', 'Simulate', Simulate], ['networks', 'Networks', Networks],
-  ['data', 'Data', DataPage], ['fit', 'Fit', Fit], ['rt', 'Transmission', RtPage], ['forecast', 'Forecast', Forecast],
-  ['experiments', 'Experiments', Experiments], ['study', 'Findings', StudyPage],
+  ['', 'World', WorldPage], ['pandemic', 'Pandemic', Pandemic], ['population', 'Population', Population],
+  ['diseases', 'Diseases', DiseasesPage], ['simulate', 'Models', Simulate], ['networks', 'Networks', Networks],
+  ['data', 'Data', DataPage], ['fit', 'Fit', Fit], ['rt', 'Transmission', RtPage],
+  ['forecast', 'Forecast', Forecast], ['experiments', 'Experiments', Experiments],
+  ['study', 'Findings', StudyPage],
 ]
 const read = () => window.location.hash.replace(/^#\/?/, '')
 

@@ -120,3 +120,105 @@ class RtSpec(Spec):
 
 SPECS = {"simulate": SimulateSpec, "fit": FitSpec, "network": NetworkSpec,
          "forecast": ForecastSpec, "rt": RtSpec}
+
+
+class PolicySpec(Spec):
+    start: float = Field(0, ge=0)
+    end: float = Field(gt=0)
+    closures: list[Literal["classroom", "workplace", "neighbourhood", "household"]] = []
+    reductions: dict[str, float] = {}
+    isolation: float = Field(0, ge=0, le=1)
+    isolation_delay: float = Field(1, ge=0, le=30)
+
+
+class VaccinationSpec(Spec):
+    start: float = Field(0, ge=0)
+    doses_per_day: float = Field(0, ge=0, le=0.2)
+    efficacy: float = Field(0.9, ge=0, le=1)
+    oldest_first: bool = True
+    minimum_age: int = Field(0, ge=0, le=100)
+
+
+class PopulationSpec(Spec):
+    """Follow every person in a town, city or small country, one by one."""
+
+    disease: str = "covid_ancestral"
+    #: Anything set here replaces the catalogue value.
+    overrides: dict[str, float | None] = {}
+    country: str = "USA"
+    year: int = Field(2025, ge=2024, le=2080)
+    people: int = Field(100_000, ge=1000, le=5_000_000)
+    household_size: float | None = Field(None, gt=1, le=12)
+    class_size: int = Field(25, ge=2, le=200)
+    workplace_size: int = Field(20, ge=2, le=1000)
+    neighbourhood_size: int = Field(500, ge=10, le=5000)
+    employment: float = Field(0.72, ge=0, le=1)
+    initial_infections: int = Field(50, ge=1, le=100_000)
+    imported_per_day: float = Field(0, ge=0, le=1000)
+    days: int = Field(240, ge=10, le=1095)
+    seasonality: float = Field(0, ge=0, le=0.9)
+    policies: list[PolicySpec] = Field([], max_length=8)
+    vaccination: VaccinationSpec | None = None
+    #: Transmission split between home, school, work and neighbourhood.
+    weights: dict[str, float] = {}
+    runs: int = Field(3, ge=1, le=10)
+    seed: int = Field(1, ge=0, lt=2**32)
+
+    @model_validator(mode="after")
+    def _budget(self):
+        if self.people * self.days * self.runs > 3.0e9:
+            raise ValueError("That is too much work for one run: people x days x runs must stay "
+                             "under 3 billion. Use fewer people, fewer days or fewer runs.")
+        if self.policies and any(p.end <= p.start for p in self.policies):
+            raise ValueError("Each measure must end after it starts.")
+        if self.weights and (sum(self.weights.values()) <= 0
+                             or any(v < 0 for v in self.weights.values())):
+            raise ValueError("Setting weights must be zero or more, and not all zero.")
+        return self
+
+
+class TriggerSpec(Spec):
+    cases_per_100k: float = Field(50, ge=0.1, le=100_000)
+    reduction: float = Field(0.4, ge=0, le=0.95)
+    duration: int = Field(60, ge=1, le=1825)
+    afterwards: float = Field(0, ge=0, le=0.95)
+
+
+class RolloutSpec(Spec):
+    start_day: int = Field(120, ge=0, le=3650)
+    doses_per_day: float = Field(0.004, ge=0, le=0.05)
+    efficacy: float = Field(0.8, ge=0, le=1)
+    allocation: Literal["even", "rich_first", "none"] = "even"
+    oldest_first: bool = True
+
+
+class PandemicSpec(Spec):
+    """Spread between countries, with real flight connections, starting on any date."""
+
+    disease: str = "covid_ancestral"
+    overrides: dict[str, float | None] = {}
+    start: str = "2027-03-01"
+    days: int = Field(540, ge=30, le=3650)
+    seed_country: str = "CHN"
+    seed_infections: int = Field(100, ge=1, le=1_000_000)
+    travel_rate: float = Field(0.0015, ge=0, le=0.05)
+    seasonality: float = Field(0.15, ge=0, le=0.9)
+    reporting: float = Field(0.3, gt=0, le=1)
+    trigger: TriggerSpec | None = TriggerSpec()
+    rollout: RolloutSpec | None = None
+    #: Leave empty for every country.
+    only: list[str] = Field([], max_length=200)
+    seed: int = Field(1, ge=0, lt=2**32)
+
+    @model_validator(mode="after")
+    def _dates(self):
+        from datetime import date
+        try:
+            date.fromisoformat(self.start)
+        except ValueError:
+            raise ValueError("The start date must be written as YYYY-MM-DD.") from None
+        return self
+
+
+SPECS["population"] = PopulationSpec
+SPECS["pandemic"] = PandemicSpec
