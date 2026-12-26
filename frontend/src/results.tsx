@@ -45,6 +45,15 @@ function Sim({ r }: { r: SimResult }) {
       <Plot title="People in each state" x="Day" y="People" traces={states} />
       <Plot title="New cases per day" x="Day" y="New cases" traces={cases}
         note={st && `In ${pct(st.died_out)} of ${st.runs} random runs the outbreak stayed under a tenth of the predicted size. The equations cannot show that, because they only describe the average of a large outbreak.`} />
+      {r.by_group && <section>
+        <h3>By age group</h3>
+        <div className="scroll" tabIndex={0}><table>
+          <thead><tr><th>Group</th><th>People</th><th>Ever infected</th><th>Most ill on day</th></tr></thead>
+          <tbody>{r.by_group.map((g) => <tr key={g.label}><th scope="row">{g.label}</th>
+            <td className="num">{num(g.people)}</td><td className="num">{pct(g.attack_rate, 1)}</td>
+            <td className="num">{g.peak_day + 1}</td></tr>)}</tbody>
+        </table></div>
+      </section>}
     </>)
 }
 

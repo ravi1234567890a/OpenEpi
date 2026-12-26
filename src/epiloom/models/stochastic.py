@@ -57,7 +57,7 @@ def gillespie(model: CompartmentModel, params: Mapping[str, float], state0, time
             events += 1
             if events > max_events:
                 raise RuntimeError("Too many events for an exact simulation; use chain_binomial.")
-    return Trajectory(model.key, times, states, model.compartments, ci, cc)
+    return Trajectory(model.key, times, states, model.compartments, ci, cc, model.groups)
 
 
 def chain_binomial(model: CompartmentModel, params: Mapping[str, float], state0, times,
@@ -106,4 +106,5 @@ def chain_binomial(model: CompartmentModel, params: Mapping[str, float], state0,
             counts[1] += events[case].sum(axis=0)
         states[k] = x
         cum[k] = counts
-    return Trajectory(model.key, times, states, model.compartments, cum[:, 0], cum[:, 1])
+    return Trajectory(model.key, times, states, model.compartments, cum[:, 0], cum[:, 1],
+                      model.groups)

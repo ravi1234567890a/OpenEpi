@@ -17,6 +17,26 @@ or off, so accuracy is not lost at the jump.
 **Random simulation.** Gillespie's direct method is exact. The chain-binomial method takes steps of 0.1
 day and draws how many people leave each compartment, which can never give negative counts.
 
+**Stage lengths.** Plain SEIR makes every stage length exponential, so some people stay infectious
+for a day and others for weeks. "SEIR with realistic stage lengths" splits the latent and infectious
+stages into three equal steps each, which makes each length gamma (Erlang) shaped with the same mean
+and a coefficient of variation of 0.58 instead of 1. `staged_seir(m, n)` builds any other number
+of steps. R0 (beta times the infectious period) and the final size do not change, but the epidemic
+grows faster, so the R read off a growth rate does. The exact link, checked by a test, is
+R = (1 + rL/m)^m rD / (1 - (1 + rD/n)^-n); with one step each it is the SEIR formula
+(1 + rL)(1 + rD). Fitting SEIR instead of the staged model to the same curve therefore gives a
+different R0, which is the point of having both.
+
+**Age.** "SEIR by age" has children (0 to 19), adults (20 to 64) and older adults (65 and over),
+each with its own share of the population, contact rate and (for children) susceptibility. Mixing
+is preferred mixing (Jacquez et al. 1988): a share of each person's contacts stays in their own
+group and the rest are spread over everyone in proportion to how many contacts each group makes,
+which keeps contacts reciprocal. A test checks R0 against the next-generation eigenvalue worked out
+by hand, and that with equal groups it is plain SEIR. The default shares are roughly the United
+States in 2025; the contact and mixing values are assumptions. The country model uses 21 bands and
+mixing built from synthetic households, schools and workplaces; this one is for quick what-ifs and
+for teaching.
+
 **R0** is the spectral radius of the next-generation matrix FV⁻¹ (van den Driessche & Watmough 2002),
 computed numerically from the reactions.
 
@@ -142,8 +162,8 @@ long series already takes several minutes at the default size.
 - The country model has no provinces or cities, and treats a country as one mixing pool.
 - Catalogue values marked "assumption" were not found in the sources; they are placeholders.
 - Vector-borne diseases (malaria, dengue, Zika) have no mosquitoes in these models.
-- The compartmental models on the Models page still have no age structure.
-- Exponential stage durations. Real infectious periods vary less, which affects R0 estimates.
+- Only "SEIR by age" on the Models page has age groups, and only three, with assumed mixing values.
+- Most compartmental models still use exponential stage lengths; only the staged SEIR does not.
 - Case counts are treated as independent given the model; real errors persist from week to week.
 - Scenarios assume homogeneous response within a setting; hospital figures are user assumptions.
 - Farrington-style detection and quasi-Poisson growth intervals are approximations, as noted above.
@@ -157,5 +177,8 @@ long series already takes several minutes at the default size.
 - Cori et al. (2013) *Am J Epidemiol* 178:1505.
 - Cramer et al. (2022) *PNAS* 119:e2113561119.
 - Gillespie (1977) *J Phys Chem* 81:2340.
+- Jacquez et al. (1988) *Math Biosci* 92:119.
+- Ma & Earn (2006) *Bull Math Biol* 68:679.
+- Wallinga & Lipsitch (2007) *Proc R Soc B* 274:599.
 - ter Braak (2006) *Stat Comput* 16:239. Vrugt et al. (2009) *Int J Nonlinear Sci Numer Simul* 10:273.
 - van den Driessche & Watmough (2002) *Math Biosci* 180:29.

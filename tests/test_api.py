@@ -21,7 +21,12 @@ def client(tmp_path):
 
 def test_catalogue(client):
     assert client.get("/api/health").json()["ok"]
-    assert len(client.get("/api/models").json()["models"]) == 8
+    models = {m["key"]: m for m in client.get("/api/models").json()["models"]}
+    assert len(models) == 10
+    # Stages and age groups are shown as S, E, I and R, so the interface treats them like SEIR.
+    assert models["seir_gamma"]["compartments"] == models["seir_age"]["compartments"] == [
+        "S", "E", "I", "R"]
+    assert [g["key"] for g in models["seir_age"]["groups"]] == ["child", "adult", "older"]
     d = client.get("/api/datasets").json()
     assert len(d["bundled"]) == 6 and "Germany" in d["covid"]
     assert client.get("/api/datasets/covid:Germany").status_code == 200
@@ -48,6 +53,28 @@ def test_every_kind_runs_saves_reports_and_reproduces(client, kind, spec):
     assert [x["id"] for x in client.get("/api/experiments").json()] == [e["id"]]
     assert client.delete(f"/api/experiments/{e['id']}").status_code == 204
     assert client.get(f"/api/experiments/{e['id']}").status_code == 404
+
+
+def test_age_model_reports_each_group(client):
+    r = client.post("/api/run/simulate", json={
+        "model": "seir_age", "immune_fraction": 0.2, "stochastic_runs": 5,
+        "params": {"child_contacts": 2.0, "older_contacts": 0.5}}).json()["result"]
+    groups = {g["label"].split(",")[0]: g for g in r["by_group"]}
+    assert set(r["compartments"]) == {"S", "E", "I", "R"}
+    assert sum(g["people"] for g in groups.values()) == pytest.approx(1e5, rel=1e-6)
+    # Busier groups are infected more, and nobody can exceed the 80% who started susceptible.
+    assert groups["Children"]["attack_rate"] > groups["Adults"]["attack_rate"] > groups[
+        "Older adults"]["attack_rate"]
+    assert max(g["attack_rate"] for g in groups.values()) < 0.8
+    bad = client.post("/api/run/simulate", json={
+        "model": "seir_age", "params": {"child_share": 0.6, "older_share": 0.4}})
+    assert bad.status_code == 422 and "adults" in bad.text
+
+
+def test_staged_model_fits_prevalence_data(client):
+    r = client.post("/api/run/fit", json={"model": "seir_gamma", "free": FREE, "bayes": False,
+                                         "fixed": {"latent_period": 1.0}}).json()
+    assert r["result"]["r0"] > 1
 
 
 @pytest.mark.parametrize("kind,spec", [

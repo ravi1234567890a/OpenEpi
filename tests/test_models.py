@@ -1,13 +1,16 @@
 import numpy as np
 import pytest
 
+from epiloom.epi.growth import r_from_growth_seir, r_from_growth_staged
 from epiloom.models import MODELS, Intervention, get_model, simulate
 from epiloom.models.analysis import (
+    _linearise,
     basic_reproduction_number,
     final_size,
     growth_rate,
     herd_immunity_threshold,
 )
+from epiloom.models.library import staged_seir
 from epiloom.models.stochastic import chain_binomial, gillespie
 
 ALL = list(MODELS.values())
@@ -134,3 +137,98 @@ def test_bad_inputs_are_refused():
         get_model("sis").initial_state(100, 1, immune_fraction=0.5)
     with pytest.raises(ValueError):
         Intervention(10, 5, 0.5)
+
+
+def test_staged_seir_keeps_r0_and_final_size_but_grows_faster():
+    p = {"beta": 0.6, "latent_period": 3, "infectious_period": 5}
+    plain, staged = get_model("seir"), get_model("seir_gamma")
+    assert basic_reproduction_number(staged, p) == pytest.approx(3)
+    tr = simulate(staged, p, staged.initial_state(1e6, 1), np.arange(601))
+    assert tr["R"][-1] / 1e6 == pytest.approx(final_size(3), abs=1e-4)
+    # Less variable stages shorten the generation interval's spread, so growth is faster.
+    assert growth_rate(staged, p) > growth_rate(plain, p) * 1.05  # 0.201 against 0.185
+    # The stages are read as one group, so the interface still sees S, E, I and R.
+    assert staged.shown == ("S", "E", "I", "R")
+    assert np.allclose(tr["I"], tr.states[:, 4:7].sum(axis=1))
+
+
+@pytest.mark.parametrize("m,n", [(1, 1), (2, 3), (4, 2), (3, 3)])
+def test_growth_rate_of_staged_seir_matches_wallinga_lipsitch(m, n):
+    """The growth rate of the equations, put through the exact formula, gives back R0."""
+    p = {"beta": 0.5, "latent_period": 2.5, "infectious_period": 6}
+    model = staged_seir(m, n)
+    r = growth_rate(model, p)
+    assert r_from_growth_staged(r, 2.5, 6, m, n) == pytest.approx(3, rel=1e-5)
+    if (m, n) == (1, 1):
+        assert r_from_growth_seir(r, 2.5, 6) == pytest.approx(3, rel=1e-5)
+
+
+def test_staged_seir_stage_length_has_the_gamma_spread():
+    """Everyone starting in E1 with no new infections: the time to onset is Erlang(3, L/3)."""
+    m = get_model("seir_gamma")
+    x0 = np.zeros(len(m.compartments))
+    x0[m.compartments.index("S")] = 1.0  # one susceptible so N > 0; beta 0 keeps it there
+    x0[m.compartments.index("E1")] = 1.0
+    t = np.linspace(0, 40, 4001)
+    tr = simulate(m, {"beta": 0.0, "latent_period": 3}, x0, t, rtol=1e-10, atol=1e-12)
+    onset = tr.cumulative_cases
+    density = np.diff(onset) / np.diff(t)
+    mid = (t[1:] + t[:-1]) / 2
+    mean = np.sum(mid * density * np.diff(t))
+    var = np.sum((mid - mean) ** 2 * density * np.diff(t))
+    assert mean == pytest.approx(3, rel=1e-3)
+    assert np.sqrt(var) / mean == pytest.approx(1 / np.sqrt(3), rel=1e-2)
+
+
+def test_age_model_reduces_to_seir_when_groups_are_alike():
+    base = {"beta": 0.5, "latent_period": 3, "infectious_period": 5}
+    same = {**base, "child_contacts": 1.0, "older_contacts": 1.0, "within_group": 0.7}
+    age = get_model("seir_age")
+    assert basic_reproduction_number(age, same) == pytest.approx(2.5)
+    t = np.arange(400)
+    a = simulate(get_model("seir"), base, get_model("seir").initial_state(1e6, 1), t)
+    b = simulate(age, same, age.initial_state(1e6, 1), t)
+    assert b["R"][-1] == pytest.approx(a["R"][-1], rel=1e-3)
+    assert age.shown == ("S", "E", "I", "R")
+
+
+def test_age_model_r0_is_the_next_generation_eigenvalue():
+    """R0 from the reactions equals the eigenvalue worked out by hand from the mixing rule."""
+    age = get_model("seir_age")
+    p = age.complete({"beta": 0.4, "infectious_period": 6, "child_susceptibility": 0.7})
+    share = np.array([p["child_share"], 1 - p["child_share"] - p["older_share"], p["older_share"]])
+    rel = np.array([p["child_contacts"], 1.0, p["older_contacts"]])
+    act = rel / np.sum(share * rel)
+    sus = np.array([p["child_susceptibility"], 1, 1])
+    eps, w = p["within_group"], share * act
+    # Next-generation matrix K[g, h]: new infections in group g caused by one case in group h.
+    k = np.empty((3, 3))
+    for g in range(3):
+        for h in range(3):
+            per_contact = eps * (g == h) / share[h] + (1 - eps) * w[h] / w.sum() / share[h]
+            k[g, h] = p["beta"] * p["infectious_period"] * share[g] * act[g] * sus[g] * per_contact
+    want = np.max(np.abs(np.linalg.eigvals(k)))
+    assert basic_reproduction_number(age, p) == pytest.approx(want, rel=1e-6)
+    # With equal susceptibility, uneven contact raises R0 above the even-mixing value beta * D.
+    assert basic_reproduction_number(age, {"beta": 0.4, "infectious_period": 6}) > 0.4 * 6
+
+
+def test_age_model_contacts_are_reciprocal():
+    """Infections passed from children to older adults per case-pair balance the other way."""
+    age = get_model("seir_age")
+    p = age.complete({"within_group": 0.3})
+    # The linearisation works on shares of a population of one.
+    x0 = age.initial_state(1.0, 0.0, p)
+    f, _ = _linearise(age, p)
+    idx = {c: age.infected.index(c) for c in age.infected}
+    sizes = {g: x0[age.compartments.index(f"S_{g}")] for g in ("child", "adult", "older")}
+    for g, h in [("child", "older"), ("child", "adult"), ("adult", "older")]:
+        # Contacts g->h per pair equals h->g per pair once susceptibility is equal.
+        a = f[idx[f"E_{g}"], idx[f"I_{h}"]] / sizes[g]
+        b = f[idx[f"E_{h}"], idx[f"I_{g}"]] / sizes[h]
+        assert a == pytest.approx(b, rel=1e-6)
+
+
+def test_age_model_refuses_impossible_shares():
+    with pytest.raises(ValueError):
+        get_model("seir_age").complete({"child_share": 0.6, "older_share": 0.4})

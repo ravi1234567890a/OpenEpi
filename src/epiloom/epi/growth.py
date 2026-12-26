@@ -82,6 +82,25 @@ def r_from_growth_seir(r: float, latent: float, infectious: float) -> float:
     return (1 + r * latent) * (1 + r * infectious)
 
 
+def r_from_growth_staged(r: float, latent: float, infectious: float,
+                        latent_stages: int = 1, infectious_stages: int = 1) -> float:
+    """R of an SEIR model whose stages have gamma (Erlang) shapes with the given numbers of steps.
+
+    The generation interval is the latent period plus the time of infection within the infectious
+    period, so R = 1 / M(-r) = (1 + r*L/m)^m * r*D / (1 - (1 + r*D/n)^-n). With one step each this
+    is the plain SEIR formula. Fewer, less variable stages give a larger R for the same growth.
+    """
+    m, n = int(latent_stages), int(infectious_stages)
+    if m < 1 or n < 1 or latent < 0 or infectious <= 0:
+        raise ValueError("Need at least one step per stage and positive periods.")
+    if abs(r) < 1e-12:
+        return 1.0
+    base = 1 + r * infectious / n
+    if base <= 0 or 1 + r * latent / m <= 0:
+        return 0.0
+    return (1 + r * latent / m) ** m * r * infectious / (1 - base ** -n)
+
+
 def reproduction_from_growth(growth: dict, gi_mean: float, gi_sd: float,
                              latent: float | None = None, infectious: float | None = None) -> dict:
     if gi_mean <= 0 or gi_sd <= 0:

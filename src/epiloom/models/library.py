@@ -149,7 +149,142 @@ SIR_TWO_GROUP = CompartmentModel(
                  "Average contact rate matches the plain SIR model with the same beta."),
 )
 
-MODELS = {m.key: m for m in (SIR, SEIR, SEIRD, SEIAR, SIRS, SIS, SIR_DEMOGRAPHY, SIR_TWO_GROUP)}
+def staged_seir(latent_stages: int = 3, infectious_stages: int = 3) -> CompartmentModel:
+    """SEIR with each stage split into equal steps, so stage lengths follow a gamma (Erlang) shape.
+
+    With ``n`` steps of mean D/n each, the time spent in a stage still averages D but its
+    coefficient of variation falls from 1 to 1/sqrt(n). Real latent and infectious periods are
+    much less variable than the exponential of plain SEIR, and that changes the growth rate (and so
+    the R0 read from an epidemic curve) while leaving R0 itself, beta times D, unchanged.
+    """
+    m, n = int(latent_stages), int(infectious_stages)
+    if m < 1 or n < 1:
+        raise ValueError("Each stage needs at least one step.")
+    es = tuple(f"E{k}" for k in range(1, m + 1)) if m > 1 else ("E",)
+    is_ = tuple(f"I{k}" for k in range(1, n + 1)) if n > 1 else ("I",)
+
+    def infect(x, p):
+        return p["beta"] * x["S"] * sum(x[c] for c in is_) / x["N"]
+
+    def step(c, period, count):
+        return lambda x, p: count * x[c] / p[period]
+
+    reactions = [Reaction("infection", infect, {"S": -1, es[0]: 1}, infection=True)]
+    for a, b in zip(es[:-1], es[1:]):
+        reactions.append(Reaction(f"latent_{a}", step(a, "latent_period", m), {a: -1, b: 1}))
+    reactions.append(Reaction("onset", step(es[-1], "latent_period", m), {es[-1]: -1, is_[0]: 1}))
+    for a, b in zip(is_[:-1], is_[1:]):
+        reactions.append(Reaction(f"infectious_{a}", step(a, "infectious_period", n), {a: -1, b: 1}))
+    reactions.append(Reaction("recovery", step(is_[-1], "infectious_period", n), {is_[-1]: -1, "R": 1}))
+    groups = {g: cs for g, cs in (("E", es), ("I", is_)) if len(cs) > 1}
+    cv = lambda k: f"{1 / np.sqrt(k):.2f}"  # noqa: E731
+    return CompartmentModel(
+        "seir_gamma" if (m, n) == (3, 3) else f"seir_gamma_{m}_{n}",
+        "SEIR with realistic stage lengths",
+        "SEIR where the latent and infectious periods vary less, as real ones do.",
+        ("S", *es, *is_, "R"), (*es, *is_), (_BETA, _INC, _INF),
+        tuple(reactions), ("onset",), {is_[0]: 1.0}, groups=groups,
+        assumptions=(_MIXING, _CLOSED, "Recovery gives permanent immunity.",
+                     f"The latent period has a gamma shape with {m} steps (coefficient of "
+                     f"variation {cv(m)}), the infectious period {n} steps ({cv(n)}); plain SEIR "
+                     "is 1 for both.",
+                     "Infectiousness is the same throughout the infectious period."),
+    )
+
+
+SEIR_GAMMA = staged_seir(3, 3)
+
+#: The three age groups of the age-structured model: label and compartment suffix.
+AGE_GROUPS = (("Children, 0 to 19", "child"), ("Adults, 20 to 64", "adult"),
+              ("Older adults, 65 and over", "older"))
+
+
+def _age_shares(p):
+    c, o = p["child_share"], p["older_share"]
+    return {"child": c, "adult": 1 - np.asarray(c) - np.asarray(o), "older": o}
+
+
+def _age_check(p):
+    if np.any(np.asarray(p["child_share"]) + np.asarray(p["older_share"]) >= 0.95):
+        raise ValueError("Children and older adults together must be under 95% of the population, "
+                         "so that adults are at least 5%.")
+
+
+def _age_activity(p):
+    """Contacts per day of each group, scaled so that the population average is 1."""
+    share = _age_shares(p)
+    rel = {"child": p["child_contacts"], "adult": 1.0, "older": p["older_contacts"]}
+    mean = sum(share[g] * rel[g] for g in rel)
+    return {g: rel[g] / mean for g in rel}
+
+
+def _age_force(x, p, g):
+    """Infection pressure on one susceptible person of group g (preferred mixing, Jacquez 1988).
+
+    A share ``within_group`` of each person's contacts is kept for their own group; the rest are
+    spread over everyone in proportion to how many contacts each group makes.
+    """
+    share, act = _age_shares(p), _age_activity(p)
+    eps = p["within_group"]
+    groups = [s for _, s in AGE_GROUPS]
+    size = {h: sum(x[f"{c}_{h}"] for c in "SEIR") for h in groups}
+    weight = {h: share[h] * act[h] for h in groups}
+    total = sum(weight.values())
+    prev = {h: np.divide(x[f"I_{h}"], size[h], out=np.zeros_like(np.asarray(size[h], dtype=float)),
+                         where=np.asarray(size[h]) > 0) for h in groups}
+    mixed = sum(weight[h] * prev[h] for h in groups) / total
+    sus = p["child_susceptibility"] if g == "child" else 1.0
+    return p["beta"] * act[g] * sus * (eps * prev[g] + (1 - eps) * mixed)
+
+
+def _age_reactions():
+    out = []
+    for _, g in AGE_GROUPS:
+        out += [
+            Reaction(f"infection_{g}", lambda x, p, g=g: x[f"S_{g}"] * _age_force(x, p, g),
+                     {f"S_{g}": -1, f"E_{g}": 1}, infection=True),
+            Reaction(f"onset_{g}", lambda x, p, g=g: x[f"E_{g}"] / p["latent_period"],
+                     {f"E_{g}": -1, f"I_{g}": 1}),
+            Reaction(f"recovery_{g}", lambda x, p, g=g: x[f"I_{g}"] / p["infectious_period"],
+                     {f"I_{g}": -1, f"R_{g}": 1}),
+        ]
+    return tuple(out)
+
+
+_SUFFIXES = tuple(s for _, s in AGE_GROUPS)
+
+SEIR_AGE = CompartmentModel(
+    "seir_age", "SEIR by age",
+    "Children, adults and older adults with their own contact rates and partly separate mixing.",
+    tuple(f"{c}_{g}" for c in "SEIR" for g in _SUFFIXES),
+    tuple(f"{c}_{g}" for c in "EI" for g in _SUFFIXES),
+    (_BETA, _INC, _INF,
+     Parameter("child_share", 0.24, 0.01, 0.6, "Share of the population aged 0 to 19"),
+     Parameter("older_share", 0.18, 0.01, 0.4, "Share of the population aged 65 and over"),
+     Parameter("child_contacts", 1.4, 0.1, 5.0,
+               "Contacts per day of children relative to adults"),
+     Parameter("older_contacts", 0.6, 0.1, 5.0,
+               "Contacts per day of older adults relative to adults"),
+     Parameter("within_group", 0.4, 0.0, 1.0,
+               "Share of each person's contacts kept for their own age group"),
+     Parameter("child_susceptibility", 1.0, 0.0, 3.0,
+               "How easily children are infected, relative to adults")),
+    _age_reactions(), tuple(f"onset_{g}" for g in _SUFFIXES), {"I_adult": 1.0},
+    susceptible=lambda p: {f"S_{g}": v for g, v in _age_shares(p).items()},
+    groups={c: tuple(f"{c}_{g}" for g in _SUFFIXES) for c in "SEIR"},
+    strata=AGE_GROUPS, check=_age_check,
+    assumptions=(_EXP, _CLOSED, "Recovery gives permanent immunity.",
+                 "Mixing is preferred mixing: part of each person's contacts stay within their "
+                 "own age group, the rest are spread by how active each group is.",
+                 "Contacts are reciprocal: two groups meet each other equally often.",
+                 "The first infection is an adult.",
+                 "The default shares are roughly those of the United States in 2025; the "
+                 "contact and mixing values are assumptions, so set your own."),
+)
+
+
+MODELS = {m.key: m for m in (SIR, SEIR, SEIR_GAMMA, SEIRD, SEIAR, SIRS, SIS, SIR_DEMOGRAPHY,
+                                   SIR_TWO_GROUP, SEIR_AGE)}
 
 
 def get_model(key: str) -> CompartmentModel:

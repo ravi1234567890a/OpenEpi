@@ -95,15 +95,26 @@ def run_simulate(s: SimulateSpec, _load) -> dict:
     peak = int(np.argmax(new))
     out = {
         "kind": "simulate", "simulated": True, "t": t,
-        "compartments": {c: tr[c] for c in model.compartments},
+        "compartments": {c: tr[c] for c in model.shown},
         "new_cases": new,
         "analysis": summary(model, p),
         "totals": {"infections": tr.cumulative_infections[-1],
                    "cases": tr.cumulative_cases[-1],
                    "attack_rate": tr.cumulative_infections[-1] / s.population,
                    "peak_day": peak, "peak_new_cases": new[peak],
-                   "deaths": tr["D"][-1] if "D" in model.compartments else None},
+                   "deaths": tr["D"][-1] if model.has("D") else None},
     }
+    if model.strata:
+        # Ever infected in each group: those who have left the group's susceptible compartment,
+        # out of everyone who started in the group.
+        out["by_group"] = []
+        for label, k in model.strata:
+            people = float(sum(x0[model.compartments.index(f"{c}_{k}")] for c in "SEIR"))
+            out["by_group"].append({
+                "label": label, "people": people,
+                "attack_rate": float((tr[f"S_{k}"][0] - tr[f"S_{k}"][-1]) / max(people, 1e-12)),
+                "peak_day": int(np.argmax(tr[f"I_{k}"])),
+            })
     if s.stochastic_runs:
         sims = chain_binomial(model, p, x0, t, controls, seed=s.seed, runs=s.stochastic_runs)
         final = sims.cumulative_infections[-1]

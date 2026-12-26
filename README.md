@@ -40,7 +40,7 @@ There are no user accounts, so do not put it on the open internet as it is.
 | Growth | Growth rate and R from a growth rate (gamma and SEIR forms), delay distributions fitted to interval-censored data, and nowcasts for reporting delay |
 | Calculators | Sample size, herd immunity and final size, screening tests and Rogan-Gladen correction, age-standardised rates (direct and indirect) |
 | Diseases | 45 diseases, every value with its source and all of them editable |
-| Models | Eight compartmental models (SIR, SEIR, SEIRD, SEIAR, SIRS, SIS, births and deaths, two activity groups), with control measures and random runs |
+| Models | Ten compartmental models (SIR, SEIR, SEIR with realistic stage lengths, SEIR by age, SEIRD, SEIAR, SIRS, SIS, births and deaths, two activity groups), with control measures and random runs |
 | Networks | Spread on random, small-world and hub-dominated contact networks, with targeted vaccination |
 | Data | Six historical outbreaks and 196 countries, plus checked CSV import |
 | Fit | Maximum likelihood with profile intervals, and Bayesian fits with convergence checks |
@@ -141,8 +141,8 @@ See [docs/METHODS.md](docs/METHODS.md) for the methods and their limits, and [CO
 
 ## Next steps
 
-Age structure, more realistic stage durations, hospital data, the revised-data problem in forecasting, and a
-manuscript.
+Hospital data, the revised-data problem in forecasting, and a manuscript. Age structure and gamma-shaped
+stage lengths are now in the compartmental models; fitting with them is the next check to make.
 
 ## Credits
 

@@ -59,7 +59,9 @@ def herd_immunity_threshold(r0: float) -> float:
 def summary(model: CompartmentModel, params: Mapping[str, float]) -> dict:
     r0 = basic_reproduction_number(model, params)
     g = growth_rate(model, params)
-    homogeneous = model.key in ("sir", "seir")
+    # The final size relation holds for any distribution of stage lengths (Ma & Earn 2006), so the
+    # staged SEIR keeps it.
+    homogeneous = model.key in ("sir", "seir", "seir_gamma")
     return {
         "r0": r0,
         "growth_rate": g,

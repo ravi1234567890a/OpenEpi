@@ -73,7 +73,7 @@ class FitProblem:
         self.free = list(self.free)
         if self.kind not in ("incidence", "prevalence"):
             raise ValueError("Kind must be 'incidence' or 'prevalence'.")
-        if self.kind == "prevalence" and "I" not in self.model.compartments:
+        if self.kind == "prevalence" and not self.model.has("I"):
             raise ValueError(f"{self.model.name} has no single infectious compartment to compare "
                              "with prevalence data.")
         if self.likelihood not in ("negbin", "poisson"):

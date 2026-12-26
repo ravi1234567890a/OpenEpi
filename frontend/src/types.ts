@@ -3,6 +3,7 @@ export type Kind = 'simulate' | 'fit' | 'network' | 'forecast' | 'rt' | 'populat
 export interface Parameter { name: string; default: number; low: number; high: number; description: string; unit: string }
 export interface Model {
   key: string; name: string; description: string; compartments: string[]; assumptions: string[]
+  groups: { label: string; key: string }[]
   parameters: Parameter[]; reactions: { name: string; change: Record<string, number>; infection: boolean }[]
 }
 export interface Models { models: Model[]; extras: Record<string, string> }
@@ -25,6 +26,7 @@ export interface SimResult {
   analysis: { r0: number; growth_rate: number; doubling_time: Num; herd_immunity_threshold: Num; final_size: Num }
   totals: { infections: number; cases: number; attack_rate: number; peak_day: number; peak_new_cases: number; deaths: Num }
   stochastic?: { runs: number; new_cases: Bands; examples: number[][]; final_infections: number[]; died_out: number }
+  by_group?: { label: string; people: number; attack_rate: number; peak_day: number }[]
 }
 export interface Profile { name: string; low: Num; high: Num; threshold: number; values: number[]; log_likelihood: number[] }
 export interface PostSummary { median: number; low: number; high: number; rhat: number; ess: number }

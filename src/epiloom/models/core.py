@@ -77,6 +77,28 @@ class CompartmentModel:
         default=lambda p: {"S": 1.0}
     )
     assumptions: tuple[str, ...] = ()
+    #: Compartments shown and read together under one name, such as the stages E1, E2 and E3 as
+    #: "E". A model with stages or groups still reports S, E, I and R, so fitting to prevalence,
+    #: charts and the interface keep working.
+    groups: Mapping[str, tuple[str, ...]] = field(default_factory=dict)
+    #: Population groups (for example age groups), each a label and its own compartments' suffix.
+    strata: tuple[tuple[str, str], ...] = ()
+    #: Extra check on a complete set of parameters; raises ValueError when they do not fit together.
+    check: Callable[[Mapping[str, float]], None] | None = None
+
+    @property
+    def shown(self) -> tuple[str, ...]:
+        """Compartment names as reported: each group once, in the place of its first member."""
+        member = {c: g for g, cs in self.groups.items() for c in cs}
+        out: list[str] = []
+        for c in self.compartments:
+            name = member.get(c, c)
+            if name not in out:
+                out.append(name)
+        return tuple(out)
+
+    def has(self, name: str) -> bool:
+        return name in self.compartments or name in self.groups
 
     @property
     def defaults(self) -> dict[str, float]:
@@ -101,6 +123,8 @@ class CompartmentModel:
             if self.parameter(name).high == 1 and np.any(np.asarray(value) > 1):
                 raise ValueError(f"Parameter '{name}' is a share and cannot be above 1.")
             out[name] = value
+        if self.check is not None:
+            self.check(out)
         return out
 
     @property
@@ -123,11 +147,17 @@ class CompartmentModel:
         state = np.zeros((len(self.compartments),) + n.shape)
         rest = n - i0
         immune = rest * imm
-        if np.any(imm > 0) and "R" not in self.compartments:
+        if np.any(imm > 0) and not self.has("R"):
             raise ValueError(f"{self.key} has no recovered compartment, so nobody can start immune.")
+        susceptible = self.susceptible(p)
         if "R" in self.compartments:
             state[self.compartments.index("R")] += immune
-        for c, share in self.susceptible(p).items():
+        elif "R" in self.groups:
+            # Immunity is spread over the groups in the same shares as susceptibility, so the
+            # recovered compartments are listed in the same order as the susceptible ones.
+            for c, share in zip(self.groups["R"], susceptible.values()):
+                state[self.compartments.index(c)] += immune * share
+        for c, share in susceptible.items():
             state[self.compartments.index(c)] += (rest - immune) * share
         for c, share in self.seed.items():
             state[self.compartments.index(c)] += i0 * share
@@ -152,8 +182,13 @@ class Trajectory:
     #: Cumulative counts at each output time.
     cumulative_infections: np.ndarray
     cumulative_cases: np.ndarray
+    groups: Mapping[str, tuple[str, ...]] = field(default_factory=dict)
 
     def __getitem__(self, compartment: str) -> np.ndarray:
+        """One compartment, or the sum of a group of them (such as all infectious stages)."""
+        if compartment in self.groups:
+            idx = [self.compartments.index(c) for c in self.groups[compartment]]
+            return self.states[:, idx].sum(axis=1)
         return self.states[:, self.compartments.index(compartment)]
 
     @property
@@ -213,4 +248,5 @@ def simulate(
         seg = integrate(rhs, y, grid, method=method, dt=dt, rtol=rtol, atol=atol)
         out[idx] = seg[np.searchsorted(grid, times[idx])]
         y = seg[-1]
-    return Trajectory(model.key, times, out[:, :n], model.compartments, out[:, n], out[:, n + 1])
+    return Trajectory(model.key, times, out[:, :n], model.compartments, out[:, n], out[:, n + 1],
+                      model.groups)

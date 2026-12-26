@@ -90,7 +90,8 @@ def create_app(database_url: str | None = None, frontend: Path | None = None) ->
         return {
             "models": [{
                 "key": m.key, "name": m.name, "description": m.description,
-                "compartments": m.compartments, "assumptions": m.assumptions,
+                "compartments": m.shown, "assumptions": m.assumptions,
+                "groups": [{"label": label, "key": k} for label, k in m.strata],
                 "parameters": [asdict(p) for p in m.parameters],
                 "reactions": [{"name": r.name, "change": r.change, "infection": r.infection}
                               for r in m.reactions],
