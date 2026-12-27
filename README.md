@@ -65,16 +65,17 @@ Hospital fraction, delay and stay in Scenarios are assumptions you set; the cata
 
 ### Where the disease values come from
 
-The catalogue holds 412 values for 45 diseases. 206 were read from the literature by hand for this
+The catalogue holds 412 values for 45 diseases. 204 were read from the literature by hand for this
 project (curated), 30 are medians from a systematic review (epireview), 20 come from published studies
-(epiparameterDB), and 156 (38%) are assumptions: no source gave a value, so it was set from related
+(epiparameterDB), and 158 (38%) are assumptions: no source gave a value, so it was set from related
 ones. [docs/ASSUMPTIONS.md](docs/ASSUMPTIONS.md) lists every assumption, and the Diseases page marks
 each value by its evidence.
 
 **No R0 in the catalogue comes from a single published study.** Of the 45 R0 values, 24 are curated,
 6 are systematic-review medians and 15 are assumptions. R0 drives most simulations here, so check it
-first. [docs/VALUE_CHECKS.md](docs/VALUE_CHECKS.md) records which R0 and incubation values have been
-checked against their papers, with the page and the value found, and what was corrected.
+first. [docs/VALUE_CHECKS.md](docs/VALUE_CHECKS.md) gives every R0 and incubation value a status
+(checked against its paper, with where and what it says; checked against its database; an assumption;
+or unverified) and records what was corrected.
 
 ## Scale
 

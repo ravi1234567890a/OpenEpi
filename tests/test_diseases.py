@@ -67,3 +67,17 @@ def test_readme_states_the_real_evidence_counts():
     # No R0 comes from a single published study, as the README says.
     r0 = {d.parameters["r0"]["evidence"] for d in list_diseases()}
     assert "published study" not in r0
+
+
+def test_every_r0_and_incubation_value_has_a_check_status():
+    import importlib.util
+    root = Path(__file__).resolve().parents[1]
+    spec = importlib.util.spec_from_file_location("value_checks", root / "scripts/value_checks.py")
+    vc = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(vc)
+    doc = (root / "docs/VALUE_CHECKS.md").read_text()
+    assert doc == vc.report(), "run python scripts/value_checks.py"
+    for key, field in vc.CHECKED:
+        assert field in get_disease(key).parameters
+    rows = [line for line in doc.splitlines() if "| R0 |" in line or "| Incubation (days) |" in line]
+    assert len(rows) == 2 * len(list_diseases())

@@ -165,7 +165,8 @@
      "low": 1.1,
      "high": 2.7,
      "source": "Mukandavire Z, Liao S, Wang J, Gaff H, Smith DL, Morris JG. Estimating the reproductive numbers for the 2008-2009 cholera outbreaks in Zimbabwe. PNAS 2011;108:8767-8772.",
-     "evidence": "curated"
+     "evidence": "curated",
+     "note": "Mukandavire et al., abstract and Table 2: provinces from 1.11 to 2.72; Zimbabwe overall 1.15 (1.08 to 1.23). 2.0 is this project's choice within that range."
     },
     "latent_period": {
      "value": 1.4,
@@ -563,7 +564,8 @@
      "low": 1.7,
      "high": 4.3,
      "source": "Truelove SA, Keegan LT, Moss WJ, et al. Clinical and epidemiological aspects of diphtheria: a systematic review. Clin Infect Dis 2020;71:89-97.",
-     "evidence": "curated"
+     "evidence": "curated",
+     "note": "Truelove et al., Results: R0 ranged from 1.7 to 4.3 across 23 outbreaks (median 2.6)."
     },
     "latent_period": {
      "value": 2.0,
@@ -580,11 +582,12 @@
      "evidence": "curated"
     },
     "incubation_period": {
-     "value": 3.0,
+     "value": 1.4,
      "low": 1.0,
-     "high": 7.0,
+     "high": 1.9,
      "source": "Truelove SA, Keegan LT, Moss WJ, et al. Clinical and epidemiological aspects of diphtheria: a systematic review. Clin Infect Dis 2020;71:89-97.",
-     "evidence": "curated"
+     "evidence": "curated",
+     "note": "Truelove et al., Results (Clinical Course): median 1.4 days (95% CrI 1.0 to 1.9) from infection to prodromal symptoms."
     },
     "cfr": {
      "value": 0.1,
@@ -1365,7 +1368,7 @@
      "high": 3000.0,
      "source": "Smith DL, McKenzie FE, Snow RW, Hay SI. Revisiting the basic reproductive number for malaria and its implications for malaria control. PLoS Biol 2007;5:e42.",
      "evidence": "curated",
-     "note": "Estimates span orders of magnitude between places."
+     "note": "Smith et al., abstract: from around one to more than 3,000; Results: median 115 (IQR 30 to 815) across 121 populations. Capped here at 50, the largest R0 the interface allows; these models have no mosquitoes, so treat malaria results as an analogy only."
     },
     "latent_period": {
      "value": 14.0,
@@ -1386,7 +1389,8 @@
      "low": 7.0,
      "high": 30.0,
      "source": "Smith DL, McKenzie FE, Snow RW, Hay SI. Revisiting the basic reproductive number for malaria and its implications for malaria control. PLoS Biol 2007;5:e42.",
-     "evidence": "curated"
+     "evidence": "curated",
+     "note": "Not found in the abstract of Smith et al. 2007, a paper about R0; unverified."
     },
     "cfr": {
      "value": 0.002,
@@ -1625,10 +1629,11 @@
     },
     "incubation_period": {
      "value": 4.0,
-     "low": 2.0,
+     "low": 1.0,
      "high": 10.0,
      "source": "CDC. Epidemiology and Prevention of Vaccine-Preventable Diseases (Pink Book), 14th ed., 2021.",
-     "evidence": "curated"
+     "evidence": "curated",
+     "note": "Pink Book chapter 14, Clinical Features: typically 3 to 4 days, range 1 to 10."
     },
     "cfr": {
      "value": 0.1,
@@ -2009,7 +2014,7 @@
      "high": 7.2,
      "source": "Gaythorpe KAM, Trotter CL, Lopman B, Steele M, Conlan AJK. Norovirus transmission dynamics: a modelling review. Epidemiol Infect 2018;146:147-158.",
      "evidence": "curated",
-     "note": "Published estimates vary widely by setting."
+     "note": "Gaythorpe et al., Discussion: estimates varied from 1.1 to 7.2; population-based estimates are around 2. 2.5 is this project's choice within that range."
     },
     "latent_period": {
      "value": 1.0,
@@ -2029,8 +2034,9 @@
      "value": 1.2,
      "low": 0.5,
      "high": 2.0,
-     "source": "Gaythorpe KAM, Trotter CL, Lopman B, Steele M, Conlan AJK. Norovirus transmission dynamics: a modelling review. Epidemiol Infect 2018;146:147-158.",
-     "evidence": "curated"
+     "source": "Lee RM, Lessler J, Lee RA, et al. Incubation periods of viral gastroenteritis: a systematic review. BMC Infect Dis 2013;13:446. doi:10.1186/1471-2334-13-446",
+     "evidence": "curated",
+     "note": "Lee et al. 2013: median 1.2 days (95% CI 1.1 to 1.2). Earlier cited to Gaythorpe et al., which gives no incubation period."
     },
     "cfr": {
      "value": 0.0001,
@@ -2178,10 +2184,11 @@
     },
     "incubation_period": {
      "value": 9.0,
-     "low": 5.0,
+     "low": 4.0,
      "high": 21.0,
      "source": "CDC. Epidemiology and Prevention of Vaccine-Preventable Diseases (Pink Book), 14th ed., 2021.",
-     "evidence": "curated"
+     "evidence": "curated",
+     "note": "Pink Book chapter 16, Clinical Features: commonly 7 to 10 days, range 4 to 21."
     },
     "cfr": {
      "value": 0.002,
@@ -2332,7 +2339,8 @@
      "low": 7.0,
      "high": 21.0,
      "source": "CDC. Epidemiology and Prevention of Vaccine-Preventable Diseases (Pink Book), 14th ed., 2021.",
-     "evidence": "curated"
+     "evidence": "curated",
+     "note": "Pink Book chapter 18, Clinical Features: 3 to 6 days for nonparalytic polio; usually 7 to 21 days to paralysis. No average is given; 10 is this project's choice."
     },
     "cfr": {
      "value": 0.001,
@@ -2558,8 +2566,9 @@
      "value": 2.0,
      "low": 1.0,
      "high": 3.0,
-     "source": "World Health Organization disease fact sheets (who.int), general clinical description.",
-     "evidence": "curated"
+     "source": "Lee RM, Lessler J, Lee RA, et al. Incubation periods of viral gastroenteritis: a systematic review. BMC Infect Dis 2013;13:446. doi:10.1186/1471-2334-13-446",
+     "evidence": "curated",
+     "note": "Lee et al. 2013: median 2.0 days (95% CI 1.4 to 2.4). Earlier cited to a WHO fact sheet."
     },
     "cfr": {
      "value": 0.001,
@@ -2707,11 +2716,12 @@
      "evidence": "curated"
     },
     "incubation_period": {
-     "value": 17.0,
+     "value": 14.0,
      "low": 12.0,
      "high": 23.0,
      "source": "CDC. Epidemiology and Prevention of Vaccine-Preventable Diseases (Pink Book), 14th ed., 2021.",
-     "evidence": "curated"
+     "evidence": "curated",
+     "note": "Pink Book chapter 20, Clinical Features: average 14 days, range 12 to 23."
     },
     "cfr": {
      "value": 0.0001,
@@ -3034,8 +3044,9 @@
      "value": 3.0,
      "low": 1.0,
      "high": 5.0,
-     "source": "CDC. Epidemiology and Prevention of Vaccine-Preventable Diseases (Pink Book), 14th ed., 2021.",
-     "evidence": "curated"
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption",
+     "note": "Earlier cited to the CDC Pink Book, which has no chapter on group A streptococcus."
     },
     "cfr": {
      "value": 0.0005,
@@ -3089,10 +3100,11 @@
    "parameters": {
     "r0": {
      "value": 2.0,
-     "low": 0.6,
-     "high": 10.0,
+     "low": 0.24,
+     "high": 4.3,
      "source": "Ma Y, Horsburgh CR, White LF, Jenkins HE. Quantifying TB transmission: a systematic review of reproduction number and serial interval estimates. Epidemiol Infect 2018;146:1478-1494.",
-     "evidence": "curated"
+     "evidence": "curated",
+     "note": "Ma et al., abstract: estimates ranged from 0.24 (the Netherlands) to 4.3 (China, 2012). 2.0 is this project's choice within that range."
     },
     "latent_period": {
      "value": 180.0,
@@ -3112,8 +3124,9 @@
      "value": 180.0,
      "low": 21.0,
      "high": 3650.0,
-     "source": "Ma Y, Horsburgh CR, White LF, Jenkins HE. Quantifying TB transmission: a systematic review of reproduction number and serial interval estimates. Epidemiol Infect 2018;146:1478-1494.",
-     "evidence": "curated"
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption",
+     "note": "Earlier cited to Ma et al. 2018, which reports reproduction numbers and serial intervals (0.57 to 1.65 years), not an incubation period."
     },
     "cfr": {
      "value": 0.15,

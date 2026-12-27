@@ -82,6 +82,8 @@ WU2022 = ("Wu Y, Kang L, Guo Z, et al. Incubation period of COVID-19 caused by u
           "Omicron 3.42 days (95% CI 2.88 to 3.96).")
 LESSLER = ("Lessler et al. Incubation periods of acute respiratory viral infections: a systematic "
            "review. The Lancet Infectious Diseases 2009. doi:10.1016/S1473-3099(09)70069-6")
+LEE2013 = ("Lee RM, Lessler J, Lee RA, et al. Incubation periods of viral gastroenteritis: a "
+           "systematic review. BMC Infect Dis 2013;13:446. doi:10.1186/1471-2334-13-446")
 NOT_FOUND = ("No value for this was found in the sources above. Set from the related values; "
              "change it before relying on it.")
 ENDO = ("Endo A, Abbott S, Kucharski AJ, Funk S. Estimating the overdispersion in COVID-19 "
@@ -205,7 +207,7 @@ CURATED = {
         name="Whooping cough", pathogen="Bordetella pertussis", route="respiratory",
         notes="Most dangerous for babies. Vaccine protection fades over years.",
         r0=v(14.0, A, 12.0, 17.0), latent_period=v(7.0, PINK, 5.0, 10.0),
-        infectious_period=v(21.0, PINK, 14.0, 28.0), incubation_period=v(9.0, PINK, 5.0, 21.0),
+        infectious_period=v(21.0, PINK, 14.0, 28.0), incubation_period=v(9.0, PINK, 4.0, 21.0, "Pink Book chapter 16, Clinical Features: commonly 7 to 10 days, range 4 to 21."),
         cfr=v(0.002, PINK, 0.0005, 0.01, "Much higher in infants under 6 months."),
         asymptomatic_fraction=v(0.2, PINK, 0.1, 0.4), dispersion_k=v(0.5, LLOYD, 0.2, 1.0),
         immunity_years=v(10.0, PINK, 4.0, 20.0), vaccine_efficacy=v(0.85, PINK, 0.7, 0.9),
@@ -223,7 +225,7 @@ CURATED = {
         name="Rubella", pathogen="Rubella virus", route="respiratory",
         notes="Mild in children, but causes severe birth defects if caught in early pregnancy.",
         r0=v(6.5, A, 6.0, 7.0), latent_period=v(10.0, PINK, 7.0, 14.0),
-        infectious_period=v(11.0, PINK, 7.0, 14.0), incubation_period=v(17.0, PINK, 12.0, 23.0),
+        infectious_period=v(11.0, PINK, 7.0, 14.0), incubation_period=v(14.0, PINK, 12.0, 23.0, "Pink Book chapter 20, Clinical Features: average 14 days, range 12 to 23."),
         cfr=v(0.0001, PINK, 0.0, 0.001), asymptomatic_fraction=v(0.3, PINK, 0.2, 0.5),
         dispersion_k=v(0.5, LLOYD, 0.2, 1.0), immunity_years=v(None, PINK, note="Lifelong."),
         vaccine_efficacy=v(0.97, PINK, 0.9, 0.99),
@@ -241,7 +243,7 @@ CURATED = {
         name="Polio", pathogen="Poliovirus", route="faecal_oral",
         notes="Most infections cause no symptoms, and about 1 in 200 cause paralysis.",
         r0=v(6.0, A, 5.0, 7.0), latent_period=v(4.0, PINK, 3.0, 6.0),
-        infectious_period=v(20.0, PINK, 14.0, 35.0), incubation_period=v(10.0, PINK, 7.0, 21.0),
+        infectious_period=v(20.0, PINK, 14.0, 35.0), incubation_period=v(10.0, PINK, 7.0, 21.0, "Pink Book chapter 18, Clinical Features: 3 to 6 days for nonparalytic polio; usually 7 to 21 days to paralysis. No average is given; 10 is this project's choice."),
         cfr=v(0.001, PINK, 0.0005, 0.01, "Deaths among all infections; among paralytic cases 5-10%."),
         asymptomatic_fraction=v(0.95, PINK, 0.9, 0.99),
         dispersion_k=v(0.5, LLOYD, 0.2, 1.0), immunity_years=v(None, PINK, note="Lifelong, for the "
@@ -251,8 +253,8 @@ CURATED = {
     "diphtheria": dict(
         name="Diphtheria", pathogen="Corynebacterium diphtheriae", route="respiratory",
         notes="Rare where vaccination is high, but returns during conflicts and vaccination gaps.",
-        r0=v(2.6, TRUELOVE, 1.7, 4.3), latent_period=v(2.0, TRUELOVE, 1.0, 4.0),
-        infectious_period=v(14.0, TRUELOVE, 7.0, 21.0), incubation_period=v(3.0, TRUELOVE, 1.0, 7.0),
+        r0=v(2.6, TRUELOVE, 1.7, 4.3, "Truelove et al., Results: R0 ranged from 1.7 to 4.3 across 23 outbreaks (median 2.6)."), latent_period=v(2.0, TRUELOVE, 1.0, 4.0),
+        infectious_period=v(14.0, TRUELOVE, 7.0, 21.0), incubation_period=v(1.4, TRUELOVE, 1.0, 1.9, "Truelove et al., Results (Clinical Course): median 1.4 days (95% CrI 1.0 to 1.9) from infection to prodromal symptoms."),
         cfr=v(0.1, TRUELOVE, 0.05, 0.3, "Without antitoxin; lower with treatment."),
         asymptomatic_fraction=v(0.5, TRUELOVE, 0.3, 0.7), dispersion_k=v(0.5, LLOYD, 0.2, 1.0),
         immunity_years=v(10.0, PINK, 5.0, 20.0), vaccine_efficacy=v(0.87, TRUELOVE, 0.8, 0.95),
@@ -261,8 +263,8 @@ CURATED = {
         name="Tuberculosis", pathogen="Mycobacterium tuberculosis", route="respiratory",
         notes="Usually slow: most infected people never become ill, and those who do may take years. "
               "A model with a few-day infectious period fits it badly.",
-        r0=v(2.0, MA, 0.6, 10.0), latent_period=v(180.0, MA, 30.0, 3650.0),
-        infectious_period=v(365.0, MA, 90.0, 1095.0), incubation_period=v(180.0, MA, 21.0, 3650.0),
+        r0=v(2.0, MA, 0.24, 4.3, "Ma et al., abstract: estimates ranged from 0.24 (the Netherlands) to 4.3 (China, 2012). 2.0 is this project's choice within that range."), latent_period=v(180.0, MA, 30.0, 3650.0),
+        infectious_period=v(365.0, MA, 90.0, 1095.0), incubation_period=v(180.0, NOT_FOUND, 21.0, 3650.0, kind="assumption", note="Earlier cited to Ma et al. 2018, which reports reproduction numbers and serial intervals (0.57 to 1.65 years), not an incubation period."),
         cfr=v(0.15, MA, 0.05, 0.5, "With treatment; around 50% without."),
         asymptomatic_fraction=v(0.9, MA, 0.8, 0.95, "Most infections never become active disease."),
         dispersion_k=v(0.25, LLOYD, 0.1, 0.5), immunity_years=v(None, MA, note="Partial at best; "
@@ -272,9 +274,9 @@ CURATED = {
     "malaria": dict(
         name="Malaria", pathogen="Plasmodium falciparum", route="vector",
         notes="Carried by mosquitoes. These models have no mosquitoes, so results are only an analogy.",
-        r0=v(50.0, SMITH, 1.0, 3000.0, "Estimates span orders of magnitude between places."),
+        r0=v(50.0, SMITH, 1.0, 3000.0, "Smith et al., abstract: from around one to more than 3,000; Results: median 115 (IQR 30 to 815) across 121 populations. Capped here at 50, the largest R0 the interface allows; these models have no mosquitoes, so treat malaria results as an analogy only."),
         latent_period=v(14.0, SMITH, 10.0, 21.0), infectious_period=v(180.0, SMITH, 30.0, 365.0),
-        incubation_period=v(12.0, SMITH, 7.0, 30.0), cfr=v(0.002, SMITH, 0.001, 0.2),
+        incubation_period=v(12.0, SMITH, 7.0, 30.0, "Not found in the abstract of Smith et al. 2007, a paper about R0; unverified."), cfr=v(0.002, SMITH, 0.001, 0.2),
         asymptomatic_fraction=v(0.5, SMITH, 0.2, 0.8), dispersion_k=v(0.5, LLOYD, 0.1, 1.0),
         immunity_years=v(1.0, SMITH, 0.5, 5.0, "Partial immunity that fades without exposure."),
         vaccine_efficacy=v(0.35, SMITH, 0.2, 0.6),
@@ -296,16 +298,16 @@ CURATED_EXTRA = {
         name="Norovirus", pathogen="Norovirus", route="faecal_oral",
         notes="Causes winter vomiting outbreaks in schools, ships and hospitals. Very few virus "
               "particles are needed to infect someone.",
-        r0=v(2.5, GAYTHORPE, 1.1, 7.2, "Published estimates vary widely by setting."),
+        r0=v(2.5, GAYTHORPE, 1.1, 7.2, "Gaythorpe et al., Discussion: estimates varied from 1.1 to 7.2; population-based estimates are around 2. 2.5 is this project's choice within that range."),
         latent_period=v(1.0, GAYTHORPE, 0.5, 2.0), infectious_period=v(2.0, GAYTHORPE, 1.0, 4.0),
-        incubation_period=v(1.2, GAYTHORPE, 0.5, 2.0), cfr=v(0.0001, WHO, 0.0, 0.001),
+        incubation_period=v(1.2, LEE2013, 0.5, 2.0, "Lee et al. 2013: median 1.2 days (95% CI 1.1 to 1.2). Earlier cited to Gaythorpe et al., which gives no incubation period."), cfr=v(0.0001, WHO, 0.0, 0.001),
         asymptomatic_fraction=v(0.3, GAYTHORPE, 0.1, 0.5), dispersion_k=v(0.3, LLOYD, 0.1, 1.0),
         immunity_years=v(0.5, GAYTHORPE, 0.2, 2.0), vaccine_efficacy=v(0.0, WHO, note="No licensed vaccine."),
     ),
     "cholera": dict(
         name="Cholera", pathogen="Vibrio cholerae", route="faecal_oral",
         notes="Spreads through contaminated water. Deadly without rehydration, survivable with it.",
-        r0=v(2.0, MUKANDAVIRE, 1.1, 2.7), latent_period=v(1.4, WHO, 0.5, 3.0),
+        r0=v(2.0, MUKANDAVIRE, 1.1, 2.7, "Mukandavire et al., abstract and Table 2: provinces from 1.11 to 2.72; Zimbabwe overall 1.15 (1.08 to 1.23). 2.0 is this project's choice within that range."), latent_period=v(1.4, WHO, 0.5, 3.0),
         infectious_period=v(5.0, MUKANDAVIRE, 3.0, 14.0), incubation_period=v(1.4, WHO, 0.5, 5.0),
         cfr=v(0.02, WHO, 0.001, 0.5, "Under 1% with prompt rehydration, far higher without."),
         asymptomatic_fraction=v(0.75, WHO, 0.5, 0.9), dispersion_k=v(0.5, LLOYD, 0.2, 1.0),
@@ -315,7 +317,7 @@ CURATED_EXTRA = {
         name="Rotavirus", pathogen="Rotavirus A", route="faecal_oral",
         notes="The main cause of severe diarrhoea in young children before vaccination.",
         r0=v(5.0, WHO, 2.0, 10.0), latent_period=v(1.0, WHO, 0.5, 2.0),
-        infectious_period=v(6.0, WHO, 4.0, 10.0), incubation_period=v(2.0, WHO, 1.0, 3.0),
+        infectious_period=v(6.0, WHO, 4.0, 10.0), incubation_period=v(2.0, LEE2013, 1.0, 3.0, "Lee et al. 2013: median 2.0 days (95% CI 1.4 to 2.4). Earlier cited to a WHO fact sheet."),
         cfr=v(0.001, WHO, 0.0, 0.02, "Very low with access to rehydration."),
         asymptomatic_fraction=v(0.4, WHO, 0.2, 0.6), dispersion_k=v(0.5, LLOYD, 0.2, 1.0),
         immunity_years=v(2.0, WHO, 1.0, 5.0, "Partial; later infections are milder."),
@@ -362,7 +364,7 @@ CURATED_EXTRA = {
         r0=v(1.4, WHO, 1.0, 2.5, "For carriage, not for disease."),
         latent_period=v(2.0, WHO, 1.0, 4.0), infectious_period=v(30.0, WHO, 7.0, 180.0,
                                                                  "Carriage can last months."),
-        incubation_period=v(4.0, PINK, 2.0, 10.0),
+        incubation_period=v(4.0, PINK, 1.0, 10.0, "Pink Book chapter 14, Clinical Features: typically 3 to 4 days, range 1 to 10."),
         cfr=v(0.1, WHO, 0.05, 0.5, "Among people who develop invasive disease, with treatment."),
         asymptomatic_fraction=v(0.99, WHO, 0.95, 0.999, "Carriage is far more common than disease."),
         dispersion_k=v(0.3, LLOYD, 0.1, 1.0), immunity_years=v(5.0, PINK, 1.0, 20.0),
@@ -373,7 +375,7 @@ CURATED_EXTRA = {
         notes="Causes sore throat and scarlet fever, and rarely severe invasive disease.",
         r0=v(2.0, WHO, 1.2, 3.5), latent_period=v(1.5, PINK, 1.0, 3.0),
         infectious_period=v(10.0, PINK, 5.0, 21.0, "Shorter with antibiotics."),
-        incubation_period=v(3.0, PINK, 1.0, 5.0), cfr=v(0.0005, WHO, 0.0, 0.2,
+        incubation_period=v(3.0, NOT_FOUND, 1.0, 5.0, kind="assumption", note="Earlier cited to the CDC Pink Book, which has no chapter on group A streptococcus."), cfr=v(0.0005, WHO, 0.0, 0.2,
                                                         "Very low for sore throat; high for invasive disease."),
         asymptomatic_fraction=v(0.5, WHO, 0.2, 0.8), dispersion_k=v(0.5, LLOYD, 0.2, 1.0),
         immunity_years=v(2.0, WHO, 0.5, 10.0, "Type-specific, so reinfection is common."),
