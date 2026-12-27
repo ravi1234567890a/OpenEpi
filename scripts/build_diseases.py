@@ -67,6 +67,21 @@ LLOYD = ("Lloyd-Smith JO, Schreiber SJ, Kopp PE, Getz WM. Superspreading and the
          "individual variation on disease emergence. Nature 2005;438:355-359.")
 FENNER = ("Fenner F, Henderson DA, Arita I, Jezek Z, Ladnyi ID. Smallpox and its Eradication. "
           "World Health Organization, 1988.")
+LIU2020 = ("Liu Y, Gayle AA, Wilder-Smith A, Rocklov J. The reproductive number of COVID-19 is "
+           "higher compared to SARS coronavirus. J Travel Med 2020;27(2):taaa021. Median of 12 "
+           "estimates 2.79 (IQR 1.16; range 1.4 to 6.49).")
+LIU2022 = ("Liu Y, Rocklov J. The effective reproductive number of the Omicron variant of "
+           "SARS-CoV-2 is several times relative to Delta. J Travel Med 2022;29(3):taac037. Text "
+           "gives an average basic reproduction number of 9.5, range 5.5 to 24; the abstract "
+           "gives 8.2, so the paper is not consistent.")
+LAUER = ("Lauer SA, Grantz KH, Bi Q, et al. The incubation period of coronavirus disease 2019 "
+         "(COVID-19) from publicly reported confirmed cases: estimation and application. "
+         "Ann Intern Med 2020;172:577-582. Median 5.1 days.")
+WU2022 = ("Wu Y, Kang L, Guo Z, et al. Incubation period of COVID-19 caused by unique SARS-CoV-2 "
+          "strains: a systematic review and meta-analysis. JAMA Netw Open 2022;5(8):e2228008. "
+          "Omicron 3.42 days (95% CI 2.88 to 3.96).")
+NOT_FOUND = ("No value for this was found in the sources above. Set from the related values; "
+             "change it before relying on it.")
 ENDO = ("Endo A, Abbott S, Kucharski AJ, Funk S. Estimating the overdispersion in COVID-19 "
         "transmission using outbreak sizes outside China. Wellcome Open Res 2020;5:67.")
 
@@ -81,12 +96,14 @@ CURATED = {
     "measles": dict(
         name="Measles", pathogen="Measles morbillivirus", route="respiratory",
         notes="One of the most contagious human diseases. Immunity after infection is lifelong.",
-        r0=v(15, GUERRA, 12, 18, "A systematic review found estimates from 3.7 to over 200, with a "
-             "median near 15.9. The classic textbook range is 12-18."),
+        r0=v(15, GUERRA, 12, 18, "The review (58 estimates from 18 studies) found that estimates vary "
+             "more than the often cited 12 to 18; 15 is the middle of that textbook range, not a "
+             "value from the review."),
         latent_period=v(10, PINK, 7, 12, "Rash appears about 14 days after exposure; people are "
                         "infectious from about 4 days before the rash."),
         infectious_period=v(8, PINK, 6, 10),
-        incubation_period=v(13, PINK, 7, 21),
+        incubation_period=v(11.5, PINK, 7, 21, "Pink Book chapter 13, Clinical Features: exposure to "
+                             "prodrome averages 11 to 12 days; to rash 14 days (7 to 21)."),
         cfr=v(0.0015, PINK, 0.0001, 0.05, "About 1-3 per 1,000 cases in high-income countries, but "
               "far higher where malnutrition and poor access to care are common."),
         asymptomatic_fraction=v(0.02, PINK, 0.0, 0.05),
@@ -135,7 +152,7 @@ CURATED = {
     "smallpox": dict(
         name="Smallpox", pathogen="Variola major", route="respiratory",
         notes="Eradicated in 1980. Of interest because of its history and deliberate-release planning.",
-        r0=v(5.0, GANI, 3.5, 7.0), latent_period=v(12.0, FENNER, 10.0, 14.0),
+        r0=v(5.0, GANI, 3.5, 6.0, "Abstract: R0 between 3.5 and 6."), latent_period=v(12.0, FENNER, 10.0, 14.0),
         infectious_period=v(9.0, FENNER, 7.0, 12.0), incubation_period=v(12.0, FENNER, 7.0, 17.0),
         cfr=v(0.3, FENNER, 0.2, 0.4, "Variola major in unvaccinated people."),
         asymptomatic_fraction=v(0.0, FENNER, note="Infection almost always caused visible disease."),
@@ -147,7 +164,7 @@ CURATED = {
         name="SARS (2003)", pathogen="SARS-CoV-1", route="respiratory",
         notes="Contained in 2003. Spread was driven by a few superspreading events.",
         r0=v(2.7, RILEY, 2.2, 3.7), latent_period=v(4.0, RILEY, 2.0, 7.0),
-        infectious_period=v(7.0, RILEY, 5.0, 10.0), incubation_period=v(5.0, RILEY, 2.0, 10.0),
+        infectious_period=v(7.0, RILEY, 5.0, 10.0), incubation_period=v(5.0, NOT_FOUND, 2.0, 10.0, kind="assumption", note="Earlier cited to Riley et al. 2003, which shows the distribution (Fig. 1D) but gives no number."),
         cfr=v(0.1, RILEY, 0.07, 0.15), asymptomatic_fraction=v(0.05, RILEY, 0.0, 0.2),
         dispersion_k=v(0.16, LLOYD, 0.1, 0.3, "Strong superspreading."),
         immunity_years=v(3.0, RILEY, 1.0, 10.0), vaccine_efficacy=v(0.0, RILEY, note="No licensed vaccine."),
@@ -155,12 +172,14 @@ CURATED = {
     "covid_ancestral": dict(
         name="COVID-19 (2020 virus)", pathogen="SARS-CoV-2 (ancestral)", route="respiratory",
         notes="The virus as it spread in early 2020, before vaccines and before later variants.",
-        r0=v(2.8, VERITY, 2.0, 3.6), latent_period=v(3.0, VERITY, 2.0, 5.0),
-        infectious_period=v(7.0, VERITY, 5.0, 10.0), incubation_period=v(5.1, VERITY, 4.0, 7.0),
+        r0=v(2.8, LIU2020, 2.0, 3.6, "2.8 is the median of the review; the "
+             "2.0 to 3.6 band is this project's choice."), latent_period=v(3.0, VERITY, 2.0, 5.0),
+        infectious_period=v(7.0, VERITY, 5.0, 10.0), incubation_period=v(5.1, LAUER, 4.0, 7.0),
         cfr=v(0.01, LEVIN, 0.005, 0.02, "Deaths per infection, averaged over all ages."),
         asymptomatic_fraction=v(0.3, VERITY, 0.15, 0.45),
         dispersion_k=v(0.1, ENDO, 0.05, 0.2, "About 10% of cases caused 80% of transmission."),
-        immunity_years=v(1.0, LEVIN, 0.5, 3.0), vaccine_efficacy=v(0.9, LEVIN, 0.7, 0.95),
+        immunity_years=v(1.0, NOT_FOUND, 0.5, 3.0, kind="assumption"),
+        vaccine_efficacy=v(0.9, NOT_FOUND, 0.7, 0.95, kind="assumption"),
         severity_by_age=("exponential", 5.37e-6, 0.1207, "Levin et al. fitted "
                          "log10(IFR percent) = -3.27 + 0.0524 x age, which is this curve exactly: "
                          "0.046% at 45, 4.6% at 75, 15% at 85."),
@@ -169,11 +188,14 @@ CURATED = {
         name="COVID-19 (Omicron)", pathogen="SARS-CoV-2 (B.1.1.529)", route="respiratory",
         notes="Far more transmissible than the 2020 virus and better at evading immunity, but less "
               "severe for each infection.",
-        r0=v(9.5, VERITY, 5.0, 14.0, "Estimates vary widely and depend on existing immunity."),
-        latent_period=v(2.0, VERITY, 1.0, 3.0), infectious_period=v(5.0, VERITY, 3.0, 8.0),
-        incubation_period=v(3.4, VERITY, 2.0, 5.0), cfr=v(0.001, LEVIN, 0.0003, 0.003),
-        asymptomatic_fraction=v(0.4, VERITY, 0.25, 0.6), dispersion_k=v(0.3, ENDO, 0.1, 0.6),
-        immunity_years=v(0.5, LEVIN, 0.25, 1.5), vaccine_efficacy=v(0.5, LEVIN, 0.2, 0.7,
+        r0=v(9.5, LIU2022, 5.5, 24.0, "Estimates vary widely and depend on existing immunity."),
+        latent_period=v(2.0, NOT_FOUND, 1.0, 3.0, kind="assumption"),
+        infectious_period=v(5.0, NOT_FOUND, 3.0, 8.0, kind="assumption"),
+        incubation_period=v(3.42, WU2022, 2.0, 5.0),
+        cfr=v(0.001, NOT_FOUND, 0.0003, 0.003, kind="assumption"),
+        asymptomatic_fraction=v(0.4, NOT_FOUND, 0.25, 0.6, kind="assumption"), dispersion_k=v(0.3, ENDO, 0.1, 0.6),
+        immunity_years=v(0.5, NOT_FOUND, 0.25, 1.5, kind="assumption"),
+        vaccine_efficacy=v(0.5, NOT_FOUND, 0.2, 0.7, kind="assumption", note=
                                                                     "Against infection; higher against severe disease."),
         severity_by_age=("exponential", 5.37e-7, 0.1207, "The same shape as the 2020 virus, shifted down "
                          "roughly tenfold, as reported for Omicron."),

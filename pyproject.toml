@@ -18,7 +18,8 @@ dependencies = [
 [project.optional-dependencies]
 ml = ["torch>=2.2"]
 postgres = ["psycopg[binary]>=3.1"]
-dev = ["pytest>=8", "httpx>=0.27", "ruff>=0.4", "matplotlib>=3.8", "pyreadr>=0.5"]
+dev = ["pytest>=8", "httpx>=0.27", "ruff>=0.4", "matplotlib>=3.8", "pyreadr>=0.5",
+       "rdata>=1.1"]
 
 [project.scripts]
 epiloom = "epiloom.cli:main"
@@ -27,7 +28,7 @@ epiloom = "epiloom.cli:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-epiloom = ["data/files/*.csv", "data/files/*.json"]
+epiloom = ["data/files/*.csv", "data/files/*.json", "data/files/SHA256SUMS"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

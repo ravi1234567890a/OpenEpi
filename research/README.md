@@ -39,6 +39,15 @@ either model. An interval from one model understates what is really unknown.
 Measles hit the upper limit for infectious period (20 days) and Zika the lower limit for initial infections, so treat
 those two rows with extra care.
 
+The measles values are much lower than the 12 to 18 usually quoted for measles (the catalogue uses 15). They
+are not estimates of measles R0. The Hagelloch data list only the children who caught measles, so the fitted
+population is the 188 cases themselves, and the models must explain an outbreak that infected everyone. No SIR
+or SEIR run does that exactly, which is why the fit ran into its limits. Use this row to compare SIR with SEIR
+on the same data, not to learn how contagious measles is.
+
+The Ebola SEIR value, 1.83, matches Chowell et al. (2004), who used the same model, but other published
+estimates for this outbreak run from 1.36 to 3.65 (Drake et al. 2015, *Emerg Infect Dis* 21(8), Table 2).
+
 ## 3. Can the fitting be trusted?
 
 In 200 simulated outbreaks, 95% intervals held the true value 94% of the time for transmission rate and
@@ -50,4 +59,5 @@ infectious period and 91% for initial infections. Typical estimates were within 
 - Countries shared variants and timing, so the intervals are too narrow.
 - Reported cases reflect testing as well as infection.
 - Final revised counts were used, which forecasters at the time did not have.
-- The neural network learned from 2020 to mid-2021. Nothing here shows it would work for another disease.
+- The neural network learned from 2020 to mid-2021 and was tested only on COVID-19 case forecasts, scored
+  against final revised counts. Nothing here shows it would work for another disease, or in real time.

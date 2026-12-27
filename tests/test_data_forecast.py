@@ -101,3 +101,15 @@ def test_a_series_of_zeros_is_refused():
     from epiloom.data import validate
     issues = validate([f"2024-01-{d:02d}" for d in range(1, 11)], [0.0] * 10, 1000)
     assert any(i.level == "error" and "zero" in i.message for i in issues)
+
+
+def test_bundled_files_match_their_recorded_checksums():
+    import hashlib
+    from pathlib import Path
+
+    import epiloom.data
+    files = Path(epiloom.data.__file__).parent / "files"
+    sums = dict(reversed(line.split("  ")) for line in (files / "SHA256SUMS").read_text().splitlines())
+    assert len(sums) == len(list(files.glob("*.csv"))) == 11
+    for name, sha in sums.items():
+        assert hashlib.sha256((files / name).read_bytes()).hexdigest() == sha, name

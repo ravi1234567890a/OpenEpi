@@ -320,8 +320,9 @@
      "value": 2.8,
      "low": 2.0,
      "high": 3.6,
-     "source": "Verity R, Okell LC, Dorigatti I, et al. Estimates of the severity of coronavirus disease 2019: a model-based analysis. Lancet Infect Dis 2020;20:669-677.",
-     "evidence": "curated"
+     "source": "Liu Y, Gayle AA, Wilder-Smith A, Rocklov J. The reproductive number of COVID-19 is higher compared to SARS coronavirus. J Travel Med 2020;27(2):taaa021. Median of 12 estimates 2.79 (IQR 1.16; range 1.4 to 6.49).",
+     "evidence": "curated",
+     "note": "2.8 is the median of the review; the 2.0 to 3.6 band is this project's choice."
     },
     "latent_period": {
      "value": 3.0,
@@ -341,7 +342,7 @@
      "value": 5.1,
      "low": 4.0,
      "high": 7.0,
-     "source": "Verity R, Okell LC, Dorigatti I, et al. Estimates of the severity of coronavirus disease 2019: a model-based analysis. Lancet Infect Dis 2020;20:669-677.",
+     "source": "Lauer SA, Grantz KH, Bi Q, et al. The incubation period of coronavirus disease 2019 (COVID-19) from publicly reported confirmed cases: estimation and application. Ann Intern Med 2020;172:577-582. Median 5.1 days.",
      "evidence": "curated"
     },
     "cfr": {
@@ -371,15 +372,15 @@
      "value": 1.0,
      "low": 0.5,
      "high": 3.0,
-     "source": "Levin AT, Hanage WP, Owusu-Boaitey N, et al. Assessing the age specificity of infection fatality rates for COVID-19. Eur J Epidemiol 2020;35:1123-1138.",
-     "evidence": "curated"
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
     },
     "vaccine_efficacy": {
      "value": 0.9,
      "low": 0.7,
      "high": 0.95,
-     "source": "Levin AT, Hanage WP, Owusu-Boaitey N, et al. Assessing the age specificity of infection fatality rates for COVID-19. Eur J Epidemiol 2020;35:1123-1138.",
-     "evidence": "curated"
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
     },
     "serial_interval": {
      "value": 4.6,
@@ -407,9 +408,9 @@
    "parameters": {
     "r0": {
      "value": 9.5,
-     "low": 5.0,
-     "high": 14.0,
-     "source": "Verity R, Okell LC, Dorigatti I, et al. Estimates of the severity of coronavirus disease 2019: a model-based analysis. Lancet Infect Dis 2020;20:669-677.",
+     "low": 5.5,
+     "high": 24.0,
+     "source": "Liu Y, Rocklov J. The effective reproductive number of the Omicron variant of SARS-CoV-2 is several times relative to Delta. J Travel Med 2022;29(3):taac037. Text gives an average basic reproduction number of 9.5, range 5.5 to 24; the abstract gives 8.2, so the paper is not consistent.",
      "evidence": "curated",
      "note": "Estimates vary widely and depend on existing immunity."
     },
@@ -417,36 +418,36 @@
      "value": 2.0,
      "low": 1.0,
      "high": 3.0,
-     "source": "Verity R, Okell LC, Dorigatti I, et al. Estimates of the severity of coronavirus disease 2019: a model-based analysis. Lancet Infect Dis 2020;20:669-677.",
-     "evidence": "curated"
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
     },
     "infectious_period": {
      "value": 5.0,
      "low": 3.0,
      "high": 8.0,
-     "source": "Verity R, Okell LC, Dorigatti I, et al. Estimates of the severity of coronavirus disease 2019: a model-based analysis. Lancet Infect Dis 2020;20:669-677.",
-     "evidence": "curated"
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
     },
     "incubation_period": {
-     "value": 3.4,
+     "value": 3.42,
      "low": 2.0,
      "high": 5.0,
-     "source": "Verity R, Okell LC, Dorigatti I, et al. Estimates of the severity of coronavirus disease 2019: a model-based analysis. Lancet Infect Dis 2020;20:669-677.",
+     "source": "Wu Y, Kang L, Guo Z, et al. Incubation period of COVID-19 caused by unique SARS-CoV-2 strains: a systematic review and meta-analysis. JAMA Netw Open 2022;5(8):e2228008. Omicron 3.42 days (95% CI 2.88 to 3.96).",
      "evidence": "curated"
     },
     "cfr": {
      "value": 0.001,
      "low": 0.0003,
      "high": 0.003,
-     "source": "Levin AT, Hanage WP, Owusu-Boaitey N, et al. Assessing the age specificity of infection fatality rates for COVID-19. Eur J Epidemiol 2020;35:1123-1138.",
-     "evidence": "curated"
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
     },
     "asymptomatic_fraction": {
      "value": 0.4,
      "low": 0.25,
      "high": 0.6,
-     "source": "Verity R, Okell LC, Dorigatti I, et al. Estimates of the severity of coronavirus disease 2019: a model-based analysis. Lancet Infect Dis 2020;20:669-677.",
-     "evidence": "curated"
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
     },
     "dispersion_k": {
      "value": 0.3,
@@ -459,15 +460,15 @@
      "value": 0.5,
      "low": 0.25,
      "high": 1.5,
-     "source": "Levin AT, Hanage WP, Owusu-Boaitey N, et al. Assessing the age specificity of infection fatality rates for COVID-19. Eur J Epidemiol 2020;35:1123-1138.",
-     "evidence": "curated"
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption"
     },
     "vaccine_efficacy": {
      "value": 0.5,
      "low": 0.2,
      "high": 0.7,
-     "source": "Levin AT, Hanage WP, Owusu-Boaitey N, et al. Assessing the age specificity of infection fatality rates for COVID-19. Eur J Epidemiol 2020;35:1123-1138.",
-     "evidence": "curated",
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption",
      "note": "Against infection; higher against severe disease."
     }
    }
@@ -1520,7 +1521,7 @@
      "high": 18,
      "source": "Guerra FM, Bolotin S, Lim G, et al. The basic reproduction number (R0) of measles: a systematic review. Lancet Infect Dis 2017;17:e420-e428.",
      "evidence": "curated",
-     "note": "A systematic review found estimates from 3.7 to over 200, with a median near 15.9. The classic textbook range is 12-18."
+     "note": "The review (58 estimates from 18 studies) found that estimates vary more than the often cited 12 to 18; 15 is the middle of that textbook range, not a value from the review."
     },
     "latent_period": {
      "value": 10,
@@ -1538,11 +1539,12 @@
      "evidence": "curated"
     },
     "incubation_period": {
-     "value": 13,
+     "value": 11.5,
      "low": 7,
      "high": 21,
      "source": "CDC. Epidemiology and Prevention of Vaccine-Preventable Diseases (Pink Book), 14th ed., 2021.",
-     "evidence": "curated"
+     "evidence": "curated",
+     "note": "Pink Book chapter 13, Clinical Features: exposure to prodrome averages 11 to 12 days; to rash 14 days (7 to 21)."
     },
     "cfr": {
      "value": 0.0015,
@@ -2870,8 +2872,9 @@
      "value": 5.0,
      "low": 2.0,
      "high": 10.0,
-     "source": "Riley S, Fraser C, Donnelly CA, et al. Transmission dynamics of the etiological agent of SARS in Hong Kong. Science 2003;300:1961-1966.",
-     "evidence": "curated"
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption",
+     "note": "Earlier cited to Riley et al. 2003, which shows the distribution (Fig. 1D) but gives no number."
     },
     "cfr": {
      "value": 0.1,
@@ -2925,9 +2928,10 @@
     "r0": {
      "value": 5.0,
      "low": 3.5,
-     "high": 7.0,
+     "high": 6.0,
      "source": "Gani R, Leach S. Transmission potential of smallpox in contemporary populations. Nature 2001;414:748-751.",
-     "evidence": "curated"
+     "evidence": "curated",
+     "note": "Abstract: R0 between 3.5 and 6."
     },
     "latent_period": {
      "value": 12.0,
