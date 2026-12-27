@@ -80,6 +80,8 @@ LAUER = ("Lauer SA, Grantz KH, Bi Q, et al. The incubation period of coronavirus
 WU2022 = ("Wu Y, Kang L, Guo Z, et al. Incubation period of COVID-19 caused by unique SARS-CoV-2 "
           "strains: a systematic review and meta-analysis. JAMA Netw Open 2022;5(8):e2228008. "
           "Omicron 3.42 days (95% CI 2.88 to 3.96).")
+LESSLER = ("Lessler et al. Incubation periods of acute respiratory viral infections: a systematic "
+           "review. The Lancet Infectious Diseases 2009. doi:10.1016/S1473-3099(09)70069-6")
 NOT_FOUND = ("No value for this was found in the sources above. Set from the related values; "
              "change it before relying on it.")
 ENDO = ("Endo A, Abbott S, Kucharski AJ, Funk S. Estimating the overdispersion in COVID-19 "
@@ -102,8 +104,7 @@ CURATED = {
         latent_period=v(10, PINK, 7, 12, "Rash appears about 14 days after exposure; people are "
                         "infectious from about 4 days before the rash."),
         infectious_period=v(8, PINK, 6, 10),
-        incubation_period=v(11.5, PINK, 7, 21, "Pink Book chapter 13, Clinical Features: exposure to "
-                             "prodrome averages 11 to 12 days; to rash 14 days (7 to 21)."),
+        incubation_period=v(12.5, LESSLER, 7, 21, "Lessler et al. 2009, abstract and Table 3: median 12.5 days (11.8 to 13.3) to first symptoms. The Pink Book (chapter 13) gives 11 to 12 days to prodrome, 14 to rash."),
         cfr=v(0.0015, PINK, 0.0001, 0.05, "About 1-3 per 1,000 cases in high-income countries, but "
               "far higher where malnutrition and poor access to care are common."),
         asymptomatic_fraction=v(0.02, PINK, 0.0, 0.05),
@@ -118,7 +119,7 @@ CURATED = {
         r0=v(1.28, BIG, 1.19, 1.37, "Median of published estimates for seasonal influenza."),
         latent_period=v(1.0, VINK, 0.5, 2.0),
         infectious_period=v(3.8, BIG, 2.0, 6.0),
-        incubation_period=v(1.9, VINK, 1.0, 4.0),
+        incubation_period=v(1.9, LESSLER, 1.0, 4.0, "Lessler et al. 2009, abstract and Table 3: influenza A median 1.4 days (1.3 to 1.5), or 1.9 (1.8 to 2.0) without the one experimental study."),
         cfr=v(0.001, PINK, 0.0001, 0.01, "Strongly dependent on age."),
         asymptomatic_fraction=v(0.33, BIG, 0.1, 0.5),
         dispersion_k=v(1.0, LLOYD, 0.5, 2.0),
@@ -133,7 +134,7 @@ CURATED = {
         r0=v(2.0, MILLS, 1.5, 3.0, "Estimated from mortality data in US cities."),
         latent_period=v(1.0, MILLS, 0.5, 2.0),
         infectious_period=v(3.0, MILLS, 2.0, 5.0),
-        incubation_period=v(2.0, VINK, 1.0, 4.0),
+        incubation_period=v(2.0, NOT_FOUND, 1.0, 4.0, kind="assumption", note="Set from influenza A in general (Lessler et al. 2009, Table 3: 1.4 to 1.9 days); no estimate for this strain was checked. Earlier cited to Vink et al. 2014, a review of serial intervals."),
         cfr=v(0.025, MILLS, 0.01, 0.1),
         asymptomatic_fraction=v(0.3, BIG, 0.1, 0.5),
         dispersion_k=v(1.0, LLOYD, 0.5, 2.0),
@@ -145,7 +146,7 @@ CURATED = {
         notes="Spread worldwide in 2009 but was mild for most people.",
         r0=v(1.46, BIG, 1.3, 1.7, "Median of published estimates for the 2009 pandemic."),
         latent_period=v(1.0, VINK, 0.5, 2.0), infectious_period=v(4.0, BIG, 2.0, 6.0),
-        incubation_period=v(2.0, VINK, 1.0, 4.0), cfr=v(0.0002, BIG, 0.0001, 0.001),
+        incubation_period=v(2.0, NOT_FOUND, 1.0, 4.0, kind="assumption", note="Set from influenza A in general (Lessler et al. 2009, Table 3: 1.4 to 1.9 days); no estimate for this strain was checked. Earlier cited to Vink et al. 2014, a review of serial intervals."), cfr=v(0.0002, BIG, 0.0001, 0.001),
         asymptomatic_fraction=v(0.35, BIG, 0.2, 0.5), dispersion_k=v(1.0, LLOYD, 0.5, 2.0),
         immunity_years=v(5.0, PINK, 2.0, 10.0), vaccine_efficacy=v(0.6, PINK, 0.4, 0.8),
     ),
@@ -164,7 +165,7 @@ CURATED = {
         name="SARS (2003)", pathogen="SARS-CoV-1", route="respiratory",
         notes="Contained in 2003. Spread was driven by a few superspreading events.",
         r0=v(2.7, RILEY, 2.2, 3.7), latent_period=v(4.0, RILEY, 2.0, 7.0),
-        infectious_period=v(7.0, RILEY, 5.0, 10.0), incubation_period=v(5.0, NOT_FOUND, 2.0, 10.0, kind="assumption", note="Earlier cited to Riley et al. 2003, which shows the distribution (Fig. 1D) but gives no number."),
+        infectious_period=v(7.0, RILEY, 5.0, 10.0), incubation_period=v(4.0, LESSLER, 2.0, 10.0, "Lessler et al. 2009, abstract and Table 3: median 4.0 days (3.6 to 4.4)."),
         cfr=v(0.1, RILEY, 0.07, 0.15), asymptomatic_fraction=v(0.05, RILEY, 0.0, 0.2),
         dispersion_k=v(0.16, LLOYD, 0.1, 0.3, "Strong superspreading."),
         immunity_years=v(3.0, RILEY, 1.0, 10.0), vaccine_efficacy=v(0.0, RILEY, note="No licensed vaccine."),

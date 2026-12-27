@@ -984,8 +984,9 @@
      "value": 2.0,
      "low": 1.0,
      "high": 4.0,
-     "source": "Vink MA, Bootsma MCJ, Wallinga J. Serial intervals of respiratory infectious diseases: a systematic review and analysis. Am J Epidemiol 2014;180:865-875.",
-     "evidence": "curated"
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption",
+     "note": "Set from influenza A in general (Lessler et al. 2009, Table 3: 1.4 to 1.9 days); no estimate for this strain was checked. Earlier cited to Vink et al. 2014, a review of serial intervals."
     },
     "cfr": {
      "value": 0.025,
@@ -1062,8 +1063,9 @@
      "value": 2.0,
      "low": 1.0,
      "high": 4.0,
-     "source": "Vink MA, Bootsma MCJ, Wallinga J. Serial intervals of respiratory infectious diseases: a systematic review and analysis. Am J Epidemiol 2014;180:865-875.",
-     "evidence": "curated"
+     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
+     "evidence": "assumption",
+     "note": "Set from influenza A in general (Lessler et al. 2009, Table 3: 1.4 to 1.9 days); no estimate for this strain was checked. Earlier cited to Vink et al. 2014, a review of serial intervals."
     },
     "cfr": {
      "value": 0.0002,
@@ -1143,8 +1145,9 @@
      "value": 1.9,
      "low": 1.0,
      "high": 4.0,
-     "source": "Vink MA, Bootsma MCJ, Wallinga J. Serial intervals of respiratory infectious diseases: a systematic review and analysis. Am J Epidemiol 2014;180:865-875.",
-     "evidence": "curated"
+     "source": "Lessler et al. Incubation periods of acute respiratory viral infections: a systematic review. The Lancet Infectious Diseases 2009. doi:10.1016/S1473-3099(09)70069-6",
+     "evidence": "curated",
+     "note": "Lessler et al. 2009, abstract and Table 3: influenza A median 1.4 days (1.3 to 1.5), or 1.9 (1.8 to 2.0) without the one experimental study."
     },
     "cfr": {
      "value": 0.001,
@@ -1539,12 +1542,12 @@
      "evidence": "curated"
     },
     "incubation_period": {
-     "value": 11.5,
+     "value": 12.5,
      "low": 7,
      "high": 21,
-     "source": "CDC. Epidemiology and Prevention of Vaccine-Preventable Diseases (Pink Book), 14th ed., 2021.",
+     "source": "Lessler et al. Incubation periods of acute respiratory viral infections: a systematic review. The Lancet Infectious Diseases 2009. doi:10.1016/S1473-3099(09)70069-6",
      "evidence": "curated",
-     "note": "Pink Book chapter 13, Clinical Features: exposure to prodrome averages 11 to 12 days; to rash 14 days (7 to 21)."
+     "note": "Lessler et al. 2009, abstract and Table 3: median 12.5 days (11.8 to 13.3) to first symptoms. The Pink Book (chapter 13) gives 11 to 12 days to prodrome, 14 to rash."
     },
     "cfr": {
      "value": 0.0015,
@@ -2869,12 +2872,12 @@
      "evidence": "curated"
     },
     "incubation_period": {
-     "value": 5.0,
+     "value": 4.0,
      "low": 2.0,
      "high": 10.0,
-     "source": "No value for this was found in the sources above. Set from the related values; change it before relying on it.",
-     "evidence": "assumption",
-     "note": "Earlier cited to Riley et al. 2003, which shows the distribution (Fig. 1D) but gives no number."
+     "source": "Lessler et al. Incubation periods of acute respiratory viral infections: a systematic review. The Lancet Infectious Diseases 2009. doi:10.1016/S1473-3099(09)70069-6",
+     "evidence": "curated",
+     "note": "Lessler et al. 2009, abstract and Table 3: median 4.0 days (3.6 to 4.4)."
     },
     "cfr": {
      "value": 0.1,
