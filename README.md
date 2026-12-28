@@ -155,7 +155,7 @@ print(fit(problem).r0)  # 3.6
 - `frontend`: React and TypeScript interface
 - `research`: study protocol, code and results
 
-See [docs/METHODS.md](docs/METHODS.md) for the methods and their limits, and [CONTRIBUTING.md](CONTRIBUTING.md) to help.
+See [docs/METHODS.md](docs/METHODS.md) for the methods and their limits, [ROADMAP.md](ROADMAP.md) for the improvement list and what is done, and [CONTRIBUTING.md](CONTRIBUTING.md) to help.
 
 ## Next steps
 
