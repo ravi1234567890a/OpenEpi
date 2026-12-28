@@ -113,6 +113,48 @@ write("sars_canada_2003", d.date, d.filter(like="cases_").sum(axis=1), src,
             "waves, so a single-epidemic model should fit badly. The population is the "
             "approximate size of Greater Toronto.")
 
+def weekly_from_mixed(d):
+    """The dengue series mix weekly rows (in the quiet tails) with daily ones (during the outbreak),
+    so they are summed into weeks counted from the first date."""
+    s = pd.Series(d.value.values, index=pd.to_datetime(d.onset_date))
+    s = s.reindex(pd.date_range(s.index[0], s.index[-1]), fill_value=0)
+    return weekly(s)
+
+
+d, src = rdata("dengue_yap_2011")
+c, starts = weekly_from_mixed(d)
+write("dengue_yap_2011", starts, c.values, src,
+      name="Dengue on Yap, 2011-12", disease="Dengue", place="Micronesia",
+      kind="incidence", interval=7, population=7391,
+      citation="Funk et al. (2016). PLoS Negl Trop Dis 10:e0005173.",
+      notes="Weekly suspected cases (WHO 2009 definition), serotype 2. About 9% were reported on "
+            "outer islands and are included. The same island as the 2007 Zika outbreak, so the two "
+            "can be compared. Mosquitoes carry the virus: use the model with mosquitoes. The source "
+            "mixes weekly and daily rows, so the series is summed into weeks.")
+
+d, src = rdata("dengue_fais_2011")
+c, starts = weekly_from_mixed(d)
+write("dengue_fais_2011", starts, c.values, src,
+      name="Dengue on Fais, 2011-12", disease="Dengue", place="Micronesia",
+      kind="incidence", interval=7, population=294,
+      citation="Funk et al. (2016). PLoS Negl Trop Dis 10:e0005173.",
+      notes="Weekly clinical cases on a small island of 294 people, thought to have had no "
+            "immunity. The first case is thought to be the index case. The package describes 157 "
+            "cases; the series it holds adds up to 155. The source mixes weekly and daily rows, "
+            "so the series is summed into weeks.")
+
+for n, place, people, first in (("zika_girardot_2015", "Girardot, Colombia", 102225, "2015-10-19"),
+                                ("zika_sanandres_2015", "San Andres, Colombia", 54513, "2015-09-06")):
+    d, src = rdata(n)
+    s = daily(d.set_index(pd.to_datetime(d.date)).cases.repeat(d.cases.values).index)
+    write(n, s.index, s.values, src,
+          name=f"Zika in {place.split(',')[0]}, 2015-16", disease="Zika", place=place,
+          kind="incidence", interval=1, population=people,
+          citation="Rojas et al. (2016). Euro Surveill 21(28):30283.",
+          notes="Daily cases reported to the health authorities, some confirmed by RT-PCR. Days "
+                "with no reported case are filled with zero. Mosquitoes carry the virus: use the "
+                "model with mosquitoes.")
+
 # COVID-19: weekly new cases by country
 url = JHU + "csse_covid_19_time_series/time_series_covid19_confirmed_global.csv"
 raw, sha = fetch(url)

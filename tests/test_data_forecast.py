@@ -110,6 +110,6 @@ def test_bundled_files_match_their_recorded_checksums():
     import epiloom.data
     files = Path(epiloom.data.__file__).parent / "files"
     sums = dict(reversed(line.split("  ")) for line in (files / "SHA256SUMS").read_text().splitlines())
-    assert len(sums) == len(list(files.glob("*.csv"))) == 11
+    assert len(sums) == len(list(files.glob("*.csv"))) == 15
     for name, sha in sums.items():
         assert hashlib.sha256((files / name).read_bytes()).hexdigest() == sha, name

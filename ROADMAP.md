@@ -38,7 +38,8 @@ code, such as an outside reviewer, and cannot be finished from here.
 - [ ] Add uncertainty ranges to all catalogue values. Only some values have ranges. Ranges should flow into simulations so results show their uncertainty.
 - [ ] Add a "how to add a disease" guide. Make it easy for an epidemiologist to add a disease with sources, and have the code reject entries with missing sources.
 - [ ] Include a systematic-review step for R0. Use the systematic-review medians where they exist, and state which review each one comes from.
-- [ ] Add more outbreak datasets. Each dataset should come with its source, license and checksum. The project already has 11 files, so start there.
+- [x] Add more outbreak datasets. Each dataset should come with its source, license and checksum. The project already has 11 files, so start there.
+  *Done: four added (dengue on Yap and Fais 2011, Zika in Girardot and San Andres 2015), each rebuilt by `scripts/build_datasets.py` with its source URL, license and SHA-256, and listed in docs/DATA_CHECKSUMS.md. The first eleven rebuilt unchanged. More can follow the same way.*
 
 ## 3. Fitting and validation
 

@@ -3,7 +3,9 @@
 Every bundled outbreak file is rebuilt from its original source by `scripts/build_datasets.py` and
 `scripts/build_linelists.py`, which download the source and record its SHA-256. On 27 December 2026
 all eleven files were rebuilt from freshly downloaded sources: each source still had the checksum
-recorded here, and each rebuilt file was identical, byte for byte, to the one in the repository.
+recorded here, and each rebuilt file was identical, byte for byte, to the one in the repository. On
+28 December 2026 four more were added (dengue on Yap and Fais, Zika in Girardot and San Andres), and
+the rebuild left the first eleven unchanged.
 `src/epiloom/data/files/SHA256SUMS` holds the files' own checksums, and a test checks them.
 
 This shows the files match their sources, not that the sources match the printed papers. The
@@ -23,4 +25,8 @@ they cite.
 | linelist_hagelloch_1861.csv | `14d5b67bebb6478545060e7fa35f19c0dcf848b338a5e7c3b2484dc8f5bc5e85` | https://raw.githubusercontent.com/reconverse/outbreaks/master/data/measles_hagelloch_1861.RData | `96bee14f621ce18c490e0c4c9f8b6c00c6f3e55c31105e3bcb868adddebaee04` |
 | linelist_mers_korea_2015.csv | `20971abf3b41adbc98481238d0984559c76656ecd62be98c69d4df790c8b533b` | https://raw.githubusercontent.com/reconverse/outbreaks/master/data/mers_korea_2015.RData | `2a08976a01d41ca6c4e800684c3606813dcadbac6e633483ef513b3f9f182b88` |
 | linelist_h7n9_china_2013.csv | `0026d16b287835ce7a197304c52dd78fe34827a409db2d6d1551008ea9c33f7e` | https://raw.githubusercontent.com/reconverse/outbreaks/master/data/fluH7N9_china_2013.RData | `985b0bc7ab295cad644b0170562e9568b4e0469431e5ff5f4f88d30ceadcf6b1` |
+| dengue_yap_2011.csv | `ec0646fe10daf44626dc06bb6e140e6adc4fc31e786e5cc848983828e87fa17e` | https://raw.githubusercontent.com/reconverse/outbreaks/master/data/dengue_yap_2011.RData | `f6a2a705e9c733f14a2ce4219aae8f879c47498e60e045f491017a0fdd2b0f7f` |
+| dengue_fais_2011.csv | `2b553d5e816c5ac768843853fc8c0af5d775f4a0bc86f707d267fdc1e0417772` | https://raw.githubusercontent.com/reconverse/outbreaks/master/data/dengue_fais_2011.RData | `6db0eeeca041076004a8e27ff42d295c089172332981dbffb2bf89a5c432baa1` |
+| zika_girardot_2015.csv | `3dd91323f4f8a70e89a1d49feb8917a75259ec511d51965a8feeee87b18c94d2` | https://raw.githubusercontent.com/reconverse/outbreaks/master/data/zika_girardot_2015.RData | `d6ecfbd418ec09155ebbce303053b7843456b890a25b3047e8d72514196d0122` |
+| zika_sanandres_2015.csv | `e914a43b83f2f42c1fe978c23ec56fd989c3487ac3c90fe4a3297456895c03a9` | https://raw.githubusercontent.com/reconverse/outbreaks/master/data/zika_sanandres_2015.RData | `13069213d9e4acb30d6234371fbe01c93b9ec0c431aa303735f121b5fafc4663` |
 | covid_weekly.csv | `6bdc0932f4eda0eff43844eb068ff961decbe43b66f163e78d2ceef721c201d6` | https://raw.githubusercontent.com/CSSEGISandData/COVID-19/master/csse_covid_19_data/csse_covid_19_time_series/time_series_covid19_confirmed_global.csv | `e6234a59eec4359d2577358b5220e1a7e3da74c162913cdb7d882db1413f98c2` |

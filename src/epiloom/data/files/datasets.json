@@ -95,5 +95,69 @@
    "sha256": "ce066aaa024b58a61391094a458eb33911270203da342daccbd0ee485b2ce74b",
    "license": "MIT (reconverse/outbreaks R package)"
   }
+ },
+ {
+  "key": "dengue_yap_2011",
+  "name": "Dengue on Yap, 2011-12",
+  "disease": "Dengue",
+  "place": "Micronesia",
+  "kind": "incidence",
+  "interval": 7,
+  "population": 7391,
+  "citation": "Funk et al. (2016). PLoS Negl Trop Dis 10:e0005173.",
+  "notes": "Weekly suspected cases (WHO 2009 definition), serotype 2. About 9% were reported on outer islands and are included. The same island as the 2007 Zika outbreak, so the two can be compared. Mosquitoes carry the virus: use the model with mosquitoes. The source mixes weekly and daily rows, so the series is summed into weeks.",
+  "source": {
+   "url": "https://raw.githubusercontent.com/reconverse/outbreaks/master/data/dengue_yap_2011.RData",
+   "sha256": "f6a2a705e9c733f14a2ce4219aae8f879c47498e60e045f491017a0fdd2b0f7f",
+   "license": "MIT (reconverse/outbreaks R package)"
+  }
+ },
+ {
+  "key": "dengue_fais_2011",
+  "name": "Dengue on Fais, 2011-12",
+  "disease": "Dengue",
+  "place": "Micronesia",
+  "kind": "incidence",
+  "interval": 7,
+  "population": 294,
+  "citation": "Funk et al. (2016). PLoS Negl Trop Dis 10:e0005173.",
+  "notes": "Weekly clinical cases on a small island of 294 people, thought to have had no immunity. The first case is thought to be the index case. The package describes 157 cases; the series it holds adds up to 155. The source mixes weekly and daily rows, so the series is summed into weeks.",
+  "source": {
+   "url": "https://raw.githubusercontent.com/reconverse/outbreaks/master/data/dengue_fais_2011.RData",
+   "sha256": "6db0eeeca041076004a8e27ff42d295c089172332981dbffb2bf89a5c432baa1",
+   "license": "MIT (reconverse/outbreaks R package)"
+  }
+ },
+ {
+  "key": "zika_girardot_2015",
+  "name": "Zika in Girardot, 2015-16",
+  "disease": "Zika",
+  "place": "Girardot, Colombia",
+  "kind": "incidence",
+  "interval": 1,
+  "population": 102225,
+  "citation": "Rojas et al. (2016). Euro Surveill 21(28):30283.",
+  "notes": "Daily cases reported to the health authorities, some confirmed by RT-PCR. Days with no reported case are filled with zero. Mosquitoes carry the virus: use the model with mosquitoes.",
+  "source": {
+   "url": "https://raw.githubusercontent.com/reconverse/outbreaks/master/data/zika_girardot_2015.RData",
+   "sha256": "d6ecfbd418ec09155ebbce303053b7843456b890a25b3047e8d72514196d0122",
+   "license": "MIT (reconverse/outbreaks R package)"
+  }
+ },
+ {
+  "key": "zika_sanandres_2015",
+  "name": "Zika in San Andres, 2015-16",
+  "disease": "Zika",
+  "place": "San Andres, Colombia",
+  "kind": "incidence",
+  "interval": 1,
+  "population": 54513,
+  "citation": "Rojas et al. (2016). Euro Surveill 21(28):30283.",
+  "notes": "Daily cases reported to the health authorities, some confirmed by RT-PCR. Days with no reported case are filled with zero. Mosquitoes carry the virus: use the model with mosquitoes.",
+  "source": {
+   "url": "https://raw.githubusercontent.com/reconverse/outbreaks/master/data/zika_sanandres_2015.RData",
+   "sha256": "13069213d9e4acb30d6234371fbe01c93b9ec0c431aa303735f121b5fafc4663",
+   "license": "MIT (reconverse/outbreaks R package)"
+  }
  }
 ]

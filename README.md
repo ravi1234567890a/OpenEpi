@@ -42,7 +42,7 @@ There are no user accounts, so do not put it on the open internet as it is.
 | Diseases | 45 diseases with their starting values, each marked by where it came from, and all of them editable |
 | Models | Eleven compartmental models (SIR, SEIR, SEIR with realistic stage lengths, SEIR by age, SEIRD, SEIAR, SIRS, SIS, births and deaths, two activity groups, mosquitoes), with control measures and random runs. Any of them can add gamma-shaped stages, eight age bands mixing as the POLYMOD survey measured, regions linked by travel, hospitals with limited beds, vaccination with fading protection, fading immunity, seasons, and people cutting contacts when cases rise |
 | Networks | Spread on random, small-world and hub-dominated contact networks, with targeted vaccination |
-| Data | Six historical outbreaks and 196 countries, plus checked CSV import |
+| Data | Ten historical outbreaks (including dengue and Zika on islands and in Colombia) and 196 countries, plus checked CSV import |
 | Fit | Maximum likelihood with profile intervals, and Bayesian fits with convergence checks |
 | Transmission | Reproduction number over time |
 | Forecast | Forecasts from past dates, scored against what happened |

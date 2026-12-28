@@ -110,8 +110,10 @@ class FitProblem:
         if self.dt is None:
             low = {**self.model.defaults, **self.fixed, **{f.name: f.low for f in self.free}}
             high = {**self.model.defaults, **self.fixed, **{f.name: f.high for f in self.free}}
-            shortest = min(v for k, v in low.items() if k.endswith("_period"))
-            self.dt = float(np.clip(min(shortest / 2, 1 / high["beta"]), 0.25, 1.0))
+            shortest = min(v for k, v in low.items()
+                           if k in self.model.defaults and self.model.parameter(k).unit == "days")
+            fastest = high.get("beta", high.get("biting_rate", 1.0))
+            self.dt = float(np.clip(min(shortest / 2, 1 / fastest), 0.25, 1.0))
 
     @property
     def names(self) -> list[str]:

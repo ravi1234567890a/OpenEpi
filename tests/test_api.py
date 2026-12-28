@@ -28,7 +28,7 @@ def test_catalogue(client):
         "S", "E", "I", "R"]
     assert [g["key"] for g in models["seir_age"]["groups"]] == ["child", "adult", "older"]
     d = client.get("/api/datasets").json()
-    assert len(d["bundled"]) == 6 and "Germany" in d["covid"]
+    assert len(d["bundled"]) == 10 and "Germany" in d["covid"]
     assert client.get("/api/datasets/covid:Germany").status_code == 200
     assert client.get("/api/datasets/nope").status_code == 404
     w = client.get("/api/world").json()
