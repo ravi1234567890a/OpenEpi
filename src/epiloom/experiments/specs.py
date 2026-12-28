@@ -108,7 +108,7 @@ class FitSpec(Spec):
     #: Use only observations [start, end) of the series.
     start: int = Field(0, ge=0)
     end: int | None = Field(None, gt=0)
-    likelihood: Literal["negbin", "poisson"] = "negbin"
+    likelihood: Literal["negbin", "poisson", "negbin_ar"] = "negbin"
     bayes: bool = True
     chains: int = Field(32, ge=8, le=64)
     iterations: int = Field(1500, ge=200, le=6000)

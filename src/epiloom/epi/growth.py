@@ -12,12 +12,19 @@ DISTRIBUTIONS = ("lognormal", "gamma", "weibull")
 
 # ------------------------------------------------------------------ growth rate ----------------
 
-def fit_growth(counts, start: int = 0, end: int | None = None, level: float = 0.95) -> dict:
-    """Exponential growth rate of daily counts by quasi-Poisson regression with a log link.
+def fit_growth(counts, start: int = 0, end: int | None = None, level: float = 0.95,
+               method: str = "quasi") -> dict:
+    """Exponential growth rate of daily counts with a log link.
 
-    Fitted by iteratively reweighted least squares. The dispersion is estimated from the Pearson
-    residuals so overdispersed counts (the usual case) get honest, wider intervals.
+    ``method="quasi"``: quasi-Poisson regression by iteratively reweighted least squares, with the
+    dispersion from the Pearson residuals and a t-based Wald interval. It is an approximation: in
+    simulation its interval covered 87 to 95% (see ``growth_coverage``).
+
+    ``method="negbin"``: negative binomial regression by maximum likelihood, with the dispersion
+    estimated jointly and a profile-likelihood interval for the growth rate.
     """
+    if method not in ("quasi", "negbin"):
+        raise ValueError("Method must be 'quasi' or 'negbin'.")
     y_all = np.asarray(counts, float)
     if not np.all(np.isfinite(y_all)) or (y_all < 0).any():
         raise ValueError("Counts must be non-negative numbers.")
@@ -51,6 +58,8 @@ def fit_growth(counts, start: int = 0, end: int | None = None, level: float = 0.
     r, se = float(beta[1]), float(math.sqrt(cov[1, 1]))
     q = stats.t.ppf(0.5 + level / 2, n - 2)
     lo, hi = r - q * se, r + q * se
+    if method == "negbin":
+        r, lo, hi, mu, phi, se = _negbin_growth(y, X, beta, level)
 
     def doubling(rate):
         return math.log(2) / rate if rate > 0 else (-math.log(2) / rate if rate < 0 else math.inf)
@@ -63,8 +72,75 @@ def fit_growth(counts, start: int = 0, end: int | None = None, level: float = 0.
         "halving_time": doubling(r) if r < 0 else None,
         "doubling_time_ci": [doubling(hi), doubling(lo)] if lo > 0 else None,
         "fitted": mu.tolist(), "start": start, "end": end,
-        "weekly_change": math.expm1(7 * r),
+        "weekly_change": math.expm1(7 * r), "method": method,
     }
+
+
+def _nb_loglik(y, mu, k):
+    from scipy.special import gammaln
+
+    return np.sum(gammaln(y + k) - gammaln(k) - gammaln(y + 1)
+                  + k * np.log(k / (k + mu)) + y * np.log(np.maximum(mu, 1e-300) / (k + mu)))
+
+
+def _negbin_growth(y, X, start, level):
+    """Negative binomial log-linear fit; profile-likelihood interval for the slope."""
+    from scipy.optimize import brentq, minimize
+
+    def nll(th, slope=None):
+        b0, b1, logk = (th[0], slope, th[1]) if slope is not None else th
+        mu = np.exp(np.clip(b0 + b1 * X[:, 1], -30, 30))
+        return -_nb_loglik(y, mu, math.exp(logk))
+
+    best = minimize(nll, [start[0], start[1], math.log(10.0)], method="Nelder-Mead",
+                    options={"xatol": 1e-9, "fatol": 1e-10, "maxiter": 20_000})
+    best = minimize(nll, best.x, method="BFGS")
+    b0, r, logk = best.x
+    top = -best.fun
+    cut = stats.chi2.ppf(level, 1) / 2
+
+    def drop(slope):
+        inner = minimize(lambda th: nll(th, slope), [b0, logk], method="Nelder-Mead",
+                         options={"xatol": 1e-9, "fatol": 1e-10, "maxiter": 20_000})
+        return top + inner.fun - cut
+
+    # Step out from the estimate until the likelihood has fallen enough, then solve.
+    step = max(abs(r), 0.01) * 0.25 + 1e-3
+    ends = []
+    for sign in (-1, 1):
+        a, b = r, r + sign * step
+        for _ in range(60):
+            if drop(b) > 0:
+                break
+            a, b = b, b + sign * step
+            step *= 1.5
+        ends.append(brentq(drop, min(a, b), max(a, b)) if drop(b) > 0 else math.inf * sign)
+    mu = np.exp(b0 + r * X[:, 1])
+    k = math.exp(logk)
+    se = (ends[1] - ends[0]) / (2 * stats.norm.ppf(0.5 + level / 2))
+    # Report the dispersion on the same scale as the quasi-Poisson one: variance over mean.
+    return float(r), float(ends[0]), float(ends[1]), mu, float(1 + mu.mean() / k), float(se)
+
+
+def growth_coverage(method: str = "quasi", rate: float = 0.08, start_level: float = 20.0,
+                    days: int = 21, dispersion: float = 10.0, runs: int = 300,
+                    level: float = 0.95, seed: int = 0) -> dict:
+    """How often the interval holds the true growth rate, on simulated negative binomial counts.
+
+    This is how far off the quasi-Poisson approximation is, measured rather than assumed.
+    """
+    rng = np.random.default_rng(seed)
+    t = np.arange(days)
+    hit = 0
+    width = []
+    for _ in range(runs):
+        mu = start_level * np.exp(rate * t)
+        y = rng.poisson(rng.gamma(dispersion, mu / dispersion))
+        g = fit_growth(y, level=level, method=method)
+        hit += g["ci"][0] <= rate <= g["ci"][1]
+        width.append(g["ci"][1] - g["ci"][0])
+    return {"method": method, "coverage": hit / runs, "nominal": level, "runs": runs,
+            "mean_width": float(np.mean(width))}
 
 
 def r_from_growth_gamma(r: float, shape: float, scale: float) -> float:

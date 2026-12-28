@@ -133,3 +133,42 @@ def test_rt_recovers_a_constant_r():
     r = estimate_rt(y, 5, 2)
     assert np.allclose(r["mean"][-20:], 1.3, atol=0.02)
     assert w.sum() == pytest.approx(1) and w[0] == 0
+
+
+def test_autoregressive_likelihood_widens_intervals_when_errors_persist():
+    """Counts whose departures from the model persist give overconfident fits under the plain
+    negative binomial; the Markov regression likelihood (Zeger and Qaqish 1988) finds the
+    persistence and widens the interval."""
+    from epiloom.models import get_model
+    from epiloom.stats import FitProblem, Free, fit, profile
+
+    m = get_model("sir")
+    truth = FitProblem(m, np.ones(40), 1, "incidence",
+                       [Free("beta", 0.1, 2)], {"infectious_period": 5, "population": 5e4,
+                                                "initial_infected": 5, "dispersion": 50})
+    mu = truth.predict(np.log([0.5]))
+    rng = np.random.default_rng(4)
+    noise = np.zeros(40)
+    for t in range(1, 40):
+        noise[t] = 0.8 * noise[t - 1] + rng.normal(0, 0.25)
+    y = rng.poisson(mu * np.exp(noise)).astype(float)
+    free = [Free("beta", 0.1, 2), Free("initial_infected", 0.5, 100)]
+    fixed = {"infectious_period": 5, "population": 5e4}
+    plain = fit(FitProblem(m, y, 1, "incidence", free, fixed), seed=1)
+    ar = fit(FitProblem(m, y, 1, "incidence", free, fixed, likelihood="negbin_ar"), seed=1)
+    assert ar.estimates["autocorrelation"] > 0.3
+    a, b = profile(plain, "beta"), profile(ar, "beta")
+    assert (b["high"] - b["low"]) > 1.3 * (a["high"] - a["low"])
+
+
+def test_negative_binomial_growth_interval_and_measured_coverage():
+    from epiloom.epi.growth import fit_growth, growth_coverage
+
+    rng = np.random.default_rng(3)
+    y = rng.poisson(rng.gamma(5, 30 * np.exp(0.07 * np.arange(25)) / 5))
+    q, nb = fit_growth(y), fit_growth(y, method="negbin")
+    assert nb["method"] == "negbin" and nb["ci"][0] < nb["growth_rate"] < nb["ci"][1]
+    assert abs(q["growth_rate"] - nb["growth_rate"]) < 0.02
+    for method in ("quasi", "negbin"):
+        c = growth_coverage(method, dispersion=3, runs=150, seed=5)
+        assert 0.88 <= c["coverage"] <= 0.99

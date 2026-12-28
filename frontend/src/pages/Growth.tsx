@@ -25,6 +25,7 @@ function GrowthRate() {
   const [dataset, setDataset] = useState('sars_canada_2003')
   const d = useLoad(() => once<Dataset>(`/datasets/${encodeURIComponent(dataset)}`), [dataset]).data
   const [s, set] = useState<Record<string, number | null>>({ start: 1, end: 20, gi_mean: 8.4, gi_sd: 3.8 })
+  const [method, setMethod] = useState<'quasi' | 'negbin'>('quasi')
   const g = useTool('growth')
   const counts = (d?.counts ?? []).map((c) => c ?? 0)
   const r = g.r as J
@@ -37,9 +38,10 @@ function GrowthRate() {
   return (
     <Panel title="Growth rate, doubling time and R" intro="Fits exponential growth to a stretch of daily counts, allowing for noisier-than-chance data, and converts the rate to R using an assumed generation interval.">
       <div className="bench">
-        <form className="controls" noValidate onSubmit={(e) => { e.preventDefault(); if (ok) void g.go({ counts, start: (s.start ?? 1) - 1, end: s.end, gi_mean: s.gi_mean, gi_sd: s.gi_sd }) }}>
+        <form className="controls" noValidate onSubmit={(e) => { e.preventDefault(); if (ok) void g.go({ counts, start: (s.start ?? 1) - 1, end: s.end, gi_mean: s.gi_mean, gi_sd: s.gi_sd, method }) }}>
           <DatasetSelect value={dataset} onChange={(k) => { setDataset(k); set({ ...s, start: 1, end: 20 }) }} only="daily" />
           <fieldset><legend>Days to fit</legend>{f('start', 'First day', 1, 3650)}{f('end', 'Last day', 2, 3650, undefined, d ? `The data has ${counts.length} days. Choose the stretch where growth looks steady.` : undefined)}</fieldset>
+          <Select label="Method" value={method} onChange={setMethod} options={[['quasi', 'Quasi-Poisson (fast, approximate interval)'], ['negbin', 'Negative binomial (likelihood interval)']]} />
           <fieldset><legend>Time from one case to the cases it causes</legend>{f('gi_mean', 'Average', 0.5, 100, 'days')}{f('gi_sd', 'Standard deviation', 0.1, 100, 'days', 'R depends on this assumption, not only on the data.')}</fieldset>
           <div className="run"><button className="primary" disabled={!ok || g.busy}>Estimate</button></div>
         </form>

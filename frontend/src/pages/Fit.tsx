@@ -37,7 +37,7 @@ export default function Fit({ query }: { query: URLSearchParams }) {
   const [rows, setRows] = useState<Rows>({})
   const [win, setWin] = useState<{ start: number | null; end: number | null }>({ start: 0, end: null })
   const [bayes, setBayes] = useState(true)
-  const [likelihood, setLikelihood] = useState<'negbin' | 'poisson'>('negbin')
+  const [likelihood, setLikelihood] = useState<'negbin' | 'poisson' | 'negbin_ar'>('negbin')
   const run = useRun<FitResult>('fit')
   const m = models.data?.models.find((x) => x.key === model)
   const d = data.data
@@ -77,7 +77,7 @@ export default function Fit({ query }: { query: URLSearchParams }) {
             <NumberField label="First observation" integer min={1} value={win.start === null ? null : win.start + 1} onChange={(v) => setWin({ ...win, start: v === null ? null : Math.max(0, v - 1) })} />
             <NumberField label="Last observation" integer min={5} max={d?.counts.length} value={win.end} onChange={(end) => setWin({ ...win, end })} /></div>
           <Select label="Noise in the counts" value={likelihood} onChange={setLikelihood}
-            options={[['negbin', 'Negative binomial (allows extra noise)'], ['poisson', 'Poisson']]} />
+            options={[['negbin', 'Negative binomial (allows extra noise)'], ['negbin_ar', 'Negative binomial, errors carry week to week'], ['poisson', 'Poisson']]} />
           <Check label="Also run a Bayesian fit" value={bayes} onChange={setBayes} />
         </fieldset>
       </>}>

@@ -165,3 +165,30 @@ def test_reading_pasted_data():
         linelist.as_binary(df["id"].replace({"1": "maybe"}), None, "x")
     with pytest.raises(ValueError, match="empty"):
         linelist.read_csv("  ")
+
+
+def test_quasi_poisson_regression_matches_maximum_likelihood():
+    from scipy.optimize import minimize
+
+    from epiloom.epi.surveillance import _quasipoisson
+
+    rng = np.random.default_rng(0)
+    x = np.arange(40.0)
+    y = rng.poisson(np.exp(2 + 0.03 * x)).astype(float)
+    X = np.column_stack([np.ones(40), x])
+    beta, *_ = _quasipoisson(X, y, np.ones(40))
+    best = minimize(lambda b: -np.sum(y * (X @ b) - np.exp(X @ b)), [1, 0], method="BFGS").x
+    assert np.allclose(beta, best, atol=1e-4)
+
+
+def test_published_farrington_algorithm_finds_outbreaks_with_few_false_alarms():
+    from epiloom.epi.surveillance import evaluate, farrington_1996
+
+    rng = np.random.default_rng(1)
+    y = rng.poisson(20 * (1 + 0.3 * np.cos(2 * np.pi * np.arange(330) / 52)))
+    y[320] += 60
+    r = farrington_1996(y)
+    assert r["alarm"][320] and not any(r["alarm"][:264])
+    assert sum(r["alarm"][264:320]) <= 5
+    e = evaluate("farrington_1996", n=52 * 6, trials=40, dispersion=0.0, alpha=0.02)
+    assert e["sensitivity"] > 0.8 and e["false_alarm_rate"] < 0.03

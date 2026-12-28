@@ -145,11 +145,12 @@ class GrowthBody(Body):
     gi_sd: float | None = Field(None, gt=0, le=100)
     latent: float | None = Field(None, gt=0, le=100)
     infectious: float | None = Field(None, gt=0, le=100)
+    method: Literal["quasi", "negbin"] = "quasi"
 
 
 @router.post("/growth")
 def growth_rate(b: GrowthBody):
-    g = growth.fit_growth(b.counts, b.start, b.end, b.level)
+    g = growth.fit_growth(b.counts, b.start, b.end, b.level, b.method)
     if b.gi_mean and b.gi_sd:
         g["reproduction"] = growth.reproduction_from_growth(g, b.gi_mean, b.gi_sd, b.latent, b.infectious)
     return to_json(g)
@@ -189,7 +190,8 @@ def nowcast(b: NowcastBody):
 
 class DetectBody(Body):
     counts: list[float] = Field(min_length=10, max_length=20_000)
-    method: Literal["ears_c1", "ears_c2", "ears_c3", "cusum", "farrington"] = "ears_c2"
+    method: Literal["ears_c1", "ears_c2", "ears_c3", "cusum", "farrington",
+                    "farrington_1996"] = "ears_c2"
     period: int = Field(52, ge=2, le=366)
     alpha: float = Field(0.01, gt=0, lt=0.5)
     threshold: float | None = Field(None, gt=0, le=20)
@@ -200,13 +202,17 @@ def detect(b: DetectBody):
     kw: dict = {}
     if b.method == "farrington":
         kw = {"period": b.period, "alpha": b.alpha}
+    elif b.method == "farrington_1996":
+        # alpha is one-sided here, as for the other methods; the published method is two-sided.
+        kw = {"period": b.period, "alpha": 2 * b.alpha}
     elif b.threshold is not None and b.method.startswith("ears"):
         kw = {"threshold": b.threshold}
     return to_json(surveillance.detect(b.counts, b.method, **kw))
 
 
 class EvaluateBody(Body):
-    methods: list[Literal["ears_c1", "ears_c2", "ears_c3", "cusum", "farrington"]] = Field(
+    methods: list[Literal["ears_c1", "ears_c2", "ears_c3", "cusum", "farrington",
+                          "farrington_1996"]] = Field(
         ["ears_c1", "ears_c2", "ears_c3", "cusum"], min_length=1, max_length=5)
     base: float = Field(20, gt=0, le=10_000)
     season_amp: float = Field(0.3, ge=0, le=0.95)
@@ -225,6 +231,9 @@ def evaluate(b: EvaluateBody):
     if "farrington" in b.methods:
         d["trials"] = min(d["trials"], 100)
         d["n"] = max(d["n"], 2 * d["period"] + 20)
+    if "farrington_1996" in b.methods:
+        d["trials"] = min(d["trials"], 100)
+        d["n"] = max(d["n"], 5 * d["period"] + 20)
     return to_json([surveillance.evaluate(m, **d) for m in b.methods])
 
 

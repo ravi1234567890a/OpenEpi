@@ -26,9 +26,13 @@ EXTRAS = {
     "immune_fraction": "Share immune at the start",
     "control_reduction": "Drop in transmission after control measures began",
     "dispersion": "Negative binomial dispersion (smaller means noisier)",
+    "autocorrelation": "How much of one period's departure from the model carries into the next",
 }
 _SHARES = {"reporting", "immune_fraction", "control_reduction", "fatality", "asymptomatic",
-           "relative_infectiousness", "high_fraction"}
+           "relative_infectiousness", "high_fraction", "autocorrelation"}
+#: Floor for counts in the autoregressive term, so a zero does not send the log to minus infinity
+#: (the constant c of Zeger and Qaqish 1988).
+_AR_FLOOR = 0.5
 
 
 @dataclass(frozen=True)
@@ -76,8 +80,8 @@ class FitProblem:
         if self.kind == "prevalence" and not self.model.has("I"):
             raise ValueError(f"{self.model.name} has no single infectious compartment to compare "
                              "with prevalence data.")
-        if self.likelihood not in ("negbin", "poisson"):
-            raise ValueError("Likelihood must be 'negbin' or 'poisson'.")
+        if self.likelihood not in ("negbin", "poisson", "negbin_ar"):
+            raise ValueError("Likelihood must be 'negbin', 'negbin_ar' or 'poisson'.")
         if np.any(self.counts[~np.isnan(self.counts)] < 0):
             raise ValueError("Counts cannot be negative.")
         if np.sum(~np.isnan(self.counts)) < 4:
@@ -88,10 +92,15 @@ class FitProblem:
         known = set(self.model.defaults) | set(EXTRAS)
         if not (set(names) | set(self.fixed)) <= known:
             raise ValueError(f"Unknown quantity: {sorted((set(names) | set(self.fixed)) - known)}.")
-        if self.likelihood == "negbin" and "dispersion" not in names and "dispersion" not in self.fixed:
+        if self.likelihood != "poisson" and "dispersion" not in names and "dispersion" not in self.fixed:
             self.free.append(Free("dispersion", 0.1, 1000.0))
         if self.likelihood == "poisson":
             self.free = [f for f in self.free if f.name != "dispersion"]
+        if (self.likelihood == "negbin_ar" and "autocorrelation" not in names
+                and "autocorrelation" not in self.fixed):
+            self.free.append(Free("autocorrelation", 0.0, 0.95))
+        if self.likelihood != "negbin_ar":
+            self.free = [f for f in self.free if f.name != "autocorrelation"]
         names = [f.name for f in self.free]
         for need in ("population", "initial_infected"):
             if need not in names and need not in self.fixed:
@@ -142,9 +151,25 @@ class FitProblem:
         mu = tr.incidence if self.kind == "incidence" else tr["I"]
         return np.maximum(mu * v.get("reporting", 1.0), 1e-9)
 
+    def carried(self, mu, theta, y=None) -> np.ndarray:
+        """Expected counts after the autoregressive term: each period's departure from the model
+        carries into the next, mu*[t] = mu[t] (y*[t-1] / mu[t-1]) ^ rho with y* = max(y, c)
+        (a Markov regression model, Zeger and Qaqish 1988). Unchanged for other likelihoods."""
+        if self.likelihood != "negbin_ar":
+            return mu
+        rho = np.asarray(self.values(theta)["autocorrelation"], dtype=float)
+        y = self.counts if y is None else y
+        y = np.asarray(y, dtype=float).reshape((-1,) + (1,) * (mu.ndim - 1))
+        n = min(len(y), len(mu))
+        prev = np.log(np.maximum(y[: n - 1], _AR_FLOOR)) - np.log(mu[: n - 1])
+        prev = np.where(np.isnan(prev), 0.0, prev)
+        out = mu.copy()
+        out[1:n] = mu[1:n] * np.exp(rho * prev)
+        return out
+
     def log_likelihood(self, theta) -> np.ndarray:
         with np.errstate(over="ignore", invalid="ignore"):
-            mu = self.predict(theta)
+            mu = self.carried(self.predict(theta), theta)
             y = self.counts.reshape((-1,) + (1,) * (mu.ndim - 1))
             if self.likelihood == "poisson":
                 ll = y * np.log(mu) - mu - gammaln(y + 1)
@@ -156,11 +181,22 @@ class FitProblem:
         return np.where(np.isfinite(total), total, -1e12)
 
     def draw_counts(self, mu, theta, rng) -> np.ndarray:
-        """Random observations around the expected counts."""
+        """Random observations around the expected counts. With the autoregressive likelihood
+        each period is drawn given the one drawn before it."""
         if self.likelihood == "poisson":
             return rng.poisson(mu).astype(float)
         k = self.values(theta)["dispersion"]
-        return rng.poisson(rng.gamma(k, mu / k)).astype(float)
+        if self.likelihood != "negbin_ar":
+            return rng.poisson(rng.gamma(k, mu / k)).astype(float)
+        rho = np.asarray(self.values(theta)["autocorrelation"], dtype=float)
+        out = np.empty_like(np.asarray(mu, dtype=float))
+        m = mu[0]
+        for t in range(len(mu)):
+            if t:
+                m = mu[t] * np.exp(rho * (np.log(np.maximum(out[t - 1], _AR_FLOOR))
+                                          - np.log(mu[t - 1])))
+            out[t] = rng.poisson(rng.gamma(k, m / k))
+        return out
 
 
 @dataclass

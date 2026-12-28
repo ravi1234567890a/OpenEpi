@@ -211,6 +211,16 @@ def run_fit(s: FitSpec, load) -> dict:
     f = fit(problem, seed=s.seed)
     mu = problem.predict(f.theta)
     warnings = []
+    # Errors that persist from one period to the next make a fit look more precise than it is.
+    k = f.estimates.get("dispersion")
+    pearson = (y - mu) / np.sqrt(mu + (mu ** 2 / k if k else 0.0))
+    ok = ~np.isnan(pearson)
+    lag1 = (float(np.corrcoef(pearson[ok][:-1], pearson[ok][1:])[0, 1])
+            if ok.sum() > 4 and np.std(pearson[ok]) > 0 else None)
+    if lag1 is not None and lag1 > 0.3 and s.likelihood != "negbin_ar":
+        warnings.append(f"The model's errors carry over from one period to the next (lag-1 "
+                        f"correlation {lag1:.2f}), so these intervals are too narrow. Fit again with "
+                        "the autoregressive likelihood (negbin_ar).")
     if f.at_bounds:
         warnings.append("At the edge of its search range: " + ", ".join(f.at_bounds) +
                         ". The data do not pin it down, or the range is too narrow.")
@@ -227,6 +237,7 @@ def run_fit(s: FitSpec, load) -> dict:
         "estimates": f.estimates, "fixed": fixed, "r0": f.r0,
         "log_likelihood": f.log_likelihood, "aic": f.aic, "aicc": f.aicc, "bic": f.bic,
         "rmse": rmse(y, mu), "mae": mae(y, mu), "profiles": profiles,
+        "residual_autocorrelation": lag1,
     }
     if s.bayes:
         post = sample(problem, f.theta, chains=s.chains, iterations=s.iterations, seed=s.seed)

@@ -1,7 +1,8 @@
 """Aberration detection for routine surveillance counts.
 
-Methods follow the ones health departments actually run: the CDC's EARS C1, C2 and C3, a CUSUM, and
-a Farrington-style regression with seasonality. Each returns an alarm flag per period, so the same
+Methods follow the ones health departments actually run: the CDC's EARS C1, C2 and C3, a CUSUM, the
+Farrington et al. (1996) algorithm as published, and an older, simpler Farrington-style regression
+kept for comparison. Each returns an alarm flag per period, so the same
 evaluation (:func:`evaluate`) can compare them on simulated outbreaks.
 """
 
@@ -12,7 +13,7 @@ import math
 import numpy as np
 from scipy import stats
 
-METHODS = ("ears_c1", "ears_c2", "ears_c3", "cusum", "farrington")
+METHODS = ("ears_c1", "ears_c2", "ears_c3", "cusum", "farrington", "farrington_1996")
 
 
 def _check(counts) -> np.ndarray:
@@ -73,9 +74,10 @@ def cusum(counts, baseline: int = 14, k: float = 0.5, h: float = 4.0, guard: int
 
 def farrington(counts, period: int = 52, years: int = 5, window: int = 3, alpha: float = 0.01,
                trend: bool = True) -> dict:
-    """A Farrington-style baseline. For each period, fit an overdispersed Poisson regression with a
-    trend to the same weeks (plus or minus ``window``) of the previous years, reweight to downweight
-    past outbreaks, and flag a count above the upper prediction limit (2/3-power scale)."""
+    """A Farrington-style baseline, kept for comparison: an approximation of the published method.
+    It fits log(y + 1) by weighted least squares rather than a quasi-Poisson model, reweights with
+    Pearson rather than Anscombe residuals, and always keeps the trend. Use ``farrington_1996`` for
+    the published algorithm; ``evaluate`` shows how far apart the two are on a given series."""
     y = _check(counts)
     n = len(y)
     out_u = np.full(n, np.nan)
@@ -120,10 +122,108 @@ def farrington(counts, period: int = 52, years: int = 5, window: int = 3, alpha:
     return {"statistic": out_u.tolist(), "expected": out_e.tolist(), "threshold": alpha, "alarm": alarm}
 
 
+def _quasipoisson(X, y, w):
+    """Quasi-Poisson log-linear regression with prior weights, by iteratively reweighted least
+    squares. Returns coefficients, fitted means, the dispersion estimate and (X'WX)^-1."""
+    beta = np.zeros(X.shape[1])
+    beta[0] = math.log(max(np.average(y, weights=w), 0.5))
+    for _ in range(100):
+        mu = np.exp(np.clip(X @ beta, -30, 30))
+        z = X @ beta + (y - mu) / mu
+        ww = w * mu
+        new = np.linalg.solve(X.T @ (ww[:, None] * X), X.T @ (ww * z))
+        if np.max(np.abs(new - beta)) < 1e-10:
+            beta = new
+            break
+        beta = new
+    mu = np.exp(np.clip(X @ beta, -30, 30))
+    df = max(len(y) - X.shape[1], 1)
+    dispersion = float(np.sum(w * (y - mu) ** 2 / mu) / df)
+    inv = np.linalg.inv(X.T @ ((w * mu)[:, None] * X))
+    return beta, mu, dispersion, inv
+
+
+def _farrington_fit(X, y, reweight):
+    """Steps 1 to 5 of Farrington et al. (1996): fit, estimate overdispersion, downweight past
+    outbreaks by their Anscombe residuals, refit, re-estimate overdispersion."""
+    w = np.ones(len(y))
+    beta, mu, disp, inv = _quasipoisson(X, y, w)
+    phi = max(disp, 1.0)
+    if reweight:
+        hat = np.einsum("ij,jk,ik->i", X, inv, X) * mu
+        s = 1.5 * (y ** (2 / 3) * mu ** (-1 / 6) - mu ** 0.5) / np.sqrt(
+            phi * np.maximum(1 - hat, 1e-12))
+        big = s > 1
+        shrink = np.where(big, 1.0 / np.maximum(s, 1.0) ** 2, 1.0)
+        gamma = len(s) / np.sum(shrink)
+        w = gamma * shrink
+        beta, mu, disp, inv = _quasipoisson(X, y, w)
+    return beta, mu, disp, max(disp, 1.0), inv
+
+
+def farrington_1996(counts, period: int = 52, years: int = 5, window: int = 3,
+                    alpha: float = 0.05, trend: bool = True, reweight: bool = True,
+                    minimum: tuple[int, int] = (5, 4)) -> dict:
+    """The outbreak detection algorithm of Farrington et al. (1996, J R Stat Soc A 159:547).
+
+    For each period, the same period of each of the previous ``years`` years, plus or minus
+    ``window`` periods, is fitted by quasi-Poisson regression with a log link and a linear trend.
+    Past outbreaks are downweighted by their Anscombe residuals and the model refitted. The trend is
+    dropped unless it is significant at 5%, at least three years are used, and the prediction is no
+    higher than any baseline count. The threshold is the upper end of a two-sided (1 - alpha)
+    prediction interval on the 2/3-power scale; an alarm needs an exceedance score above 1 and at
+    least ``minimum[0]`` cases in the last ``minimum[1]`` periods, current one included. These are
+    the defaults of the R package surveillance (algo.farrington).
+    """
+    y = _check(counts)
+    n = len(y)
+    upper = np.full(n, np.nan)
+    expected = np.full(n, np.nan)
+    score = np.zeros(n)
+    alarm = [False] * n
+    trended = [False] * n
+    z = stats.norm.ppf(1 - alpha / 2)
+    for t in range(n):
+        idx = [t - k * period + j for k in range(1, years + 1) for j in range(-window, window + 1)]
+        idx = [i for i in idx if 0 <= i < t]
+        if len(idx) < years * (2 * window + 1):
+            continue
+        idx = np.array(idx)
+        Y = y[idx]
+        X = np.column_stack([np.ones(len(idx)), idx.astype(float)])
+        use_trend = trend
+        if use_trend:
+            beta, mu, disp, phi, inv = _farrington_fit(X, Y, reweight)
+            se = math.sqrt(max(disp * inv[1, 1], 1e-300))
+            p = 2 * stats.t.sf(abs(beta[1]) / se, len(Y) - 2)
+            mu0 = math.exp(beta[0] + beta[1] * t)
+            use_trend = years >= 3 and p < 0.05 and mu0 <= Y.max()
+        if use_trend:
+            x0 = np.array([1.0, float(t)])
+        else:
+            X = X[:, :1]
+            beta, mu, disp, phi, inv = _farrington_fit(X, Y, reweight)
+            x0 = np.array([1.0])
+        mu0 = math.exp(float(x0 @ beta))
+        # Variance of the fitted mean on the response scale, with the overdispersion used.
+        var_mu = mu0 ** 2 * phi * float(x0 @ inv @ x0)
+        tau = phi + var_mu / mu0
+        sd = math.sqrt(4 / 9 * mu0 ** (1 / 3) * tau)
+        u = (mu0 ** (2 / 3) + z * sd) ** 1.5
+        enough = y[max(0, t - minimum[1] + 1):t + 1].sum() >= minimum[0]
+        x = (y[t] - mu0) / (u - mu0) if enough and u > mu0 else 0.0
+        expected[t], upper[t], score[t], trended[t] = mu0, u, x, use_trend
+        alarm[t] = bool(x > 1)
+    return {"statistic": upper.tolist(), "expected": expected.tolist(), "threshold": alpha,
+            "alarm": alarm, "exceedance": score.tolist(), "trend": trended}
+
+
 def detect(counts, method: str = "ears_c2", **kw) -> dict:
     y = _check(counts)
     if method == "farrington":
         res = farrington(y, **kw)
+    elif method == "farrington_1996":
+        res = farrington_1996(y, **kw)
     elif method == "cusum":
         res = cusum(y, **kw)
     elif method.startswith("ears_"):
@@ -155,7 +255,7 @@ def evaluate(method: str = "ears_c2", base: float = 20, season_amp: float = 0.3,
     if trials > 2000:
         raise ValueError("Use at most 2,000 trials.")
     rng = np.random.default_rng(seed)
-    start = max(2 * period if method == "farrington" else 20, 20)
+    start = max({"farrington": 2 * period, "farrington_1996": 5 * period + 4}.get(method, 20), 20)
     hit = fa_periods = fa = 0
     delay_list = []
     for _ in range(trials):

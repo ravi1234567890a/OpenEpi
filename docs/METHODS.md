@@ -161,6 +161,16 @@ from the best 6 of 2,048 points spread over the search box, then uses L-BFGS-B. 
 likelihoods with a χ² cut-off. When a side never reaches the cut-off, the interface says there is no
 limit instead of reporting the edge of the search range.
 
+**Errors that persist.** The plain likelihood treats each count as independent given the model, but a
+model's misses usually last several weeks, which makes its intervals too narrow. Every fit now reports
+the lag-1 correlation of its Pearson residuals and warns above 0.3. The `negbin_ar` likelihood is a
+Markov regression model for counts (Zeger and Qaqish 1988): the expected count is multiplied by
+(y*[t-1] / μ[t-1])^ρ, with y* = max(y, 0.5), so a share ρ of each period's departure (on the log
+scale) carries into the next, and ρ is estimated with the rest. On the 2014 Sierra Leone Ebola series
+an SEIR fit had a residual correlation of 0.76; with `negbin_ar` (ρ = 0.69, 95% interval 0.54 to
+0.84) the profile interval for β roughly doubled in width while the estimate barely moved. A test
+checks this on simulated data with known persistence.
+
 Bayesian fits use differential evolution MCMC (ter Braak 2006), with outlier chains reset during warm-up
 only (Vrugt et al. 2009). Priors are uniform between the bounds: on the log scale for positive
 quantities and on the natural scale for shares. **The bounds are therefore part of the prior.** The
@@ -195,15 +205,28 @@ long series already takes several minutes at the default size.
   because the smallest p-value among many is expected to be small. Stratified analysis uses
   Mantel-Haenszel with the Robins-Breslow-Greenland variance and the Breslow-Day-Tarone test.
   Checked on the Berkeley admissions data (MH OR 0.905) and Oswego (vanilla ice cream, RR 5.6).
-- **Growth and R.** The growth rate comes from a quasi-Poisson log-linear fit (hand-written IRLS; its
-  interval covered about 87 to 95% in simulation, so slightly liberal). R follows Wallinga and Lipsitch
+- **Growth and R.** The growth rate comes from a quasi-Poisson log-linear fit (hand-written IRLS, t-based
+  Wald interval) or, as the exact alternative, a negative binomial fit by maximum likelihood with a
+  profile-likelihood interval. `growth_coverage` measures how often each interval holds the true rate
+  on simulated negative binomial counts: on 21 days of counts starting at 20 a day and growing 8% a
+  day, over 400 runs, the quasi-Poisson interval held it 93 to 96% of the time and the negative
+  binomial one 92 to 96% (dispersion k from 20 down to 1). So the approximation is not the weak point
+  at this length of series; both are slightly liberal when the data are close to Poisson. R follows Wallinga and Lipsitch
   for gamma and SEIR generation times; on a continuous SEIR with R 2.5 it returned 2.48.
 - **Delays.** Lognormal, gamma and Weibull fitted by maximum likelihood to interval-censored values
   (a reported day means the delay lies in an interval of the stated width), bootstrap intervals, AIC.
-- **Surveillance.** EARS C1 to C3 and CUSUM are standard. The Farrington-style method is a
-  regression with an estimation-variance term, not the exact published algorithm. Its false alarm
-  rate in simulation was 2.5% (Poisson) to 6.7% (heavy overdispersion) against a nominal 1%, which is
-  why the evaluator exists: judge a method on your series, not on its name.
+- **Surveillance.** EARS C1 to C3 and CUSUM are standard. "Farrington (1996)" is the published
+  algorithm (Farrington et al. 1996) with the defaults of the R package surveillance: quasi-Poisson
+  regression on the same weeks of the past five years plus or minus three, Anscombe-residual
+  reweighting, the trend kept only when significant, based on three or more years and not
+  extrapolating, a 2/3-power threshold and no alarm with fewer than five cases in four weeks. It was
+  written from the paper's description and the package's documented steps, and has not been compared
+  number for number with the R package. The older "Farrington-style" method, a simplified
+  regression, is kept for comparison. In the evaluator (seven years of seasonal weekly counts around
+  20, one-sided 1%, 150 trials) the published method raised false alarms on 1.3%, 4.0% and 4.9% of
+  quiet weeks at no, moderate and heavy overdispersion, against 1.7%, 7.1% and 8.3% for the simplified
+  one, with the same or better sensitivity. Both still exceed the nominal 1% when counts are
+  overdispersed, which is why the evaluator exists: judge a method on your series, not on its name.
 - **Standardisation.** Direct (Fay-Feuer interval; coverage 95.2% in simulation) and indirect (SMR with
   exact Poisson interval). Only the Segi 1960 standard and weights you supply are offered; WHO weights
   were left out because they could not be verified here.
@@ -223,11 +246,12 @@ long series already takes several minutes at the default size.
 - Mosquitoes are only in "SEIR with mosquitoes", with illustrative values, and it has no age groups
   or regions yet.
 - Age groups use POLYMOD contacts, measured in eight European countries in 2005 and 2006.
-- Case counts are treated as independent given the model; real errors persist from week to week.
+- Fits warn when errors persist from week to week, and `negbin_ar` allows for it, but only through
+  the previous period.
 - The Scenarios page models one place, so every part of it responds the same way; regions,
   cities and split countries in the other models can each respond differently. Hospital figures are
   user assumptions.
-- Farrington-style detection and quasi-Poisson growth intervals are approximations, as noted above.
+- The published Farrington algorithm has not been compared number for number with the R package.
 - There are no user accounts. Run it for yourself or a trusted group, not on the open internet.
 
 ## References
@@ -238,7 +262,9 @@ long series already takes several minutes at the default size.
 - Sattenspiel & Dietz (1995) *Math Biosci* 128:71.
 - Smith et al. (2012) *PLoS Pathog* 8:e1002588.
 - Viboud et al. (2006) *Science* 312:447.
-- Weitz et al. (2020) *PNAS* 117:32764. Watts & Strogatz (1998) *Nature* 393:440.
+- Weitz et al. (2020) *PNAS* 117:32764.
+- Farrington et al. (1996) *J R Stat Soc A* 159:547.
+- Zeger & Qaqish (1988) *Biometrics* 44:1019. Watts & Strogatz (1998) *Nature* 393:440.
 - Bracher et al. (2021) *PLoS Comput Biol* 17:e1008618.
 - Chowell et al. (2004) *J Theor Biol* 229:119.
 - Cori et al. (2013) *Am J Epidemiol* 178:1505.

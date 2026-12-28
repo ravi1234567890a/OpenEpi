@@ -20,10 +20,12 @@ code, such as an outside reviewer, and cannot be finished from here.
   *Done: any compartmental model can be split into eight ten-year bands with the country's population (UN WPP) and POLYMOD contacts (CC BY-NC 4.0). Not for the mosquito model yet.*
 - [x] Use gamma-shaped stage lengths in every compartmental model. Most still use exponential stage lengths. The README says this is the next check to make.
   *Done: any latent or infectious stage of any model can be split into steps; checked against the hand-written staged SEIR.*
-- [ ] Model errors that persist from week to week. Case counts are treated as independent, which overstates how precise the fits are.
+- [x] Model errors that persist from week to week. Case counts are treated as independent, which overstates how precise the fits are.
+  *Done: every fit reports the residual autocorrelation and warns when it is high, and the new `negbin_ar` likelihood (Zeger and Qaqish 1988) estimates how much of each week's miss carries into the next.*
 - [x] Allow heterogeneous response. Scenarios assume every place responds the same way. Let users set different response levels by region.
   *Done in three models: compartmental regions each follow measures to their own degree, person-by-person measures can apply to some cities only, and split countries' cities trigger their own measures. The Scenarios page still models one place.*
-- [ ] Replace the approximations. Farrington-style detection and quasi-Poisson growth intervals are noted as approximations. Replace them with the exact methods, or show how far off they are.
+- [x] Replace the approximations. Farrington-style detection and quasi-Poisson growth intervals are noted as approximations. Replace them with the exact methods, or show how far off they are.
+  *Done: the published Farrington (1996) algorithm is added beside the old one, with measured false alarm rates for both; a negative binomial growth fit with a profile-likelihood interval is added, and `growth_coverage` measures both intervals (they hold 92 to 96%). The new Farrington code has not been compared number for number with the R package.*
 - [x] Add vaccination with waning. The catalogue has vaccine efficacy and immunity duration, but the models should be able to run a vaccination campaign with immunity that fades over time.
   *Done for every model with an S compartment: a campaign with a leaky vaccine whose protection fades.*
 - [x] Add seasonal forcing. Influenza, measles and RSV have clear seasonal patterns that the models ignore.

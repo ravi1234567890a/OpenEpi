@@ -12,7 +12,8 @@ import type { Data } from 'plotly.js'
 const METHODS: [string, string][] = [
   ['ears_c1', 'EARS C1: today against the last 7 periods'], ['ears_c2', 'EARS C2: same, skipping the last 2 periods'],
   ['ears_c3', 'EARS C3: C2 summed over 3 periods, for slow rises'], ['cusum', 'CUSUM: builds up small sustained excesses'],
-  ['farrington', 'Farrington-style: seasonal baseline from past years (needs 2+ years)']]
+  ['farrington', 'Farrington-style: seasonal baseline from past years, simplified (needs 2+ years)'],
+  ['farrington_1996', 'Farrington (1996): the published algorithm (needs 5 years and a month)']]
 
 export default function Surveillance({ query }: { query: URLSearchParams }) {
   const [mode, setMode] = useState<'dataset' | 'paste'>('dataset')
@@ -54,7 +55,7 @@ export default function Surveillance({ query }: { query: URLSearchParams }) {
               {mode === 'dataset' ? <DatasetSelect value={dataset} onChange={setDataset} only="incidence" />
                 : <Parse label="Counts in order, one per period" text={text} onChange={setText} rows={6} hint="Separated by spaces, commas or new lines." />}
               <Select label="Method" value={method} onChange={setMethod} options={METHODS} />
-              {method === 'farrington' && <NumberField label="Periods in a year" integer min={2} max={366} value={period} onChange={setPeriod} hint="52 for weekly counts, 12 for monthly." />}
+              {method.startsWith('farrington') && <NumberField label="Periods in a year" integer min={2} max={366} value={period} onChange={setPeriod} hint="52 for weekly counts, 12 for monthly." />}
               <div className="run"><button className="primary" disabled={!input.counts || det.busy}>Detect</button></div>
             </form>
             <div className="results">
