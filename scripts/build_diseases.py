@@ -32,8 +32,8 @@ ROUTES = {
     "respiratory": "Breathing, coughing and sneezing, including droplets and aerosols.",
     "contact": "Close physical contact or body fluids.",
     "faecal_oral": "Contaminated food, water or hands.",
-    "vector": "Carried by mosquitoes or other animals. These models have no insects in them, so "
-              "treat any result as a rough analogy only.",
+    "vector": "Carried by mosquitoes or other insects. Only the 'SEIR with mosquitoes' model has "
+              "insects in it; treat results from the other models as a rough analogy only.",
     "sexual": "Sexual contact. Spread depends on partnership patterns these models do not have.",
     "animal": "Caught from animals. Person-to-person spread is limited or absent.",
 }
@@ -489,6 +489,15 @@ def from_epiparameter(catalog):
     return catalog
 
 
+#: Routes for entries that come from the parameter databases without one. Without this they would
+#: default to respiratory, which is wrong for every disease listed here.
+ROUTE_FIXES = {
+    "chikungunya": "vector", "dengue": "vector", "japanese_encephalitis": "vector",
+    "rift_valley": "vector", "west_nile": "vector", "yellow_fever": "vector",
+    "marburg": "contact", "mpox": "contact", "hantavirus": "animal",
+}
+
+
 def finish(catalog):
     """Fill the gaps every simulator needs, and record that these are assumptions."""
     guess = "No value for this was found in the sources above. Set from the related values; change it before relying on it."
@@ -497,7 +506,8 @@ def finish(catalog):
         d = dict(d)
         name = d.pop("name", key.replace("_", " ").title())
         pathogen = d.pop("pathogen", "")
-        route = d.pop("route", "respiratory")
+        route = ROUTE_FIXES.get(key, d.pop("route", "respiratory"))
+        d.pop("route", None)
         notes = d.pop("notes", "")
         severity = d.pop("severity_by_age", None)
         if "latent_period" not in d and "incubation_period" in d:

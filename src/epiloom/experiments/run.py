@@ -335,7 +335,9 @@ def run_population(s: PopulationSpec, _load) -> dict:
     pop = make_population(s.people, s.country, s.year, class_size=s.class_size,
                           workplace_size=s.workplace_size,
                           neighbourhood_size=s.neighbourhood_size, employment=s.employment,
-                          household_size=s.household_size, seed=s.seed)
+                          household_size=s.household_size, seed=s.seed,
+                          cities=[c.share for c in s.cities] or None, commuting=s.commuting,
+                          city_names=[c.name for c in s.cities] or None)
     shared = dict(
         r0=values["r0"], latent_period=values["latent_period"],
         infectious_period=values["infectious_period"],
@@ -345,7 +347,7 @@ def run_population(s: PopulationSpec, _load) -> dict:
     # The rate that gives this R0 depends on the population, so it is measured, not assumed.
     tuning = ag.calibrate(pop, cases=min(2000, s.people // 20 or 1), seed=s.seed, **shared)
     policies = tuple(ag.Policy(p.start, p.end, tuple(p.closures), dict(p.reductions), p.isolation,
-                               p.isolation_delay) for p in s.policies)
+                               p.isolation_delay, tuple(p.cities)) for p in s.policies)
     vaccination = None
     if s.vaccination and s.vaccination.doses_per_day > 0:
         v = s.vaccination
@@ -359,7 +361,8 @@ def run_population(s: PopulationSpec, _load) -> dict:
             seasonality=s.seasonality, initial_infections=s.initial_infections, days=s.days,
             policies=policies, vaccination=vaccination,
             imported_per_day=s.imported_per_day, rate_scale=tuning["scale"],
-            seed=s.seed + i, **shared))
+            behaviour_threshold=s.behaviour_threshold, behaviour_steepness=s.behaviour_steepness,
+            seed_city=s.seed_city, seed=s.seed + i, **shared))
     # Report the run that took off, if any did: a reader who sees only a fizzle learns nothing
     # about the epidemic, and the message below says how often it happened.
     sizes = [r.attack_rate for r in runs]
@@ -382,6 +385,10 @@ def run_population(s: PopulationSpec, _load) -> dict:
         "infections_by_age": first.infections_by_age, "deaths_by_age": first.deaths_by_age,
         "offspring_counts": np.bincount(first.offspring, minlength=11)[:11],
         "top_fifth_share": first.top_fifth_share,
+        "by_city": ([{"name": nm, "infections": first.by_city[:, i],
+                      "attack_rate": float(first.by_city[:, i].sum()
+                                           / max(1, int((pop.city == i).sum())))}
+                     for i, nm in enumerate(pop.city_names)] if pop.city_names else None),
         "died_out": died_out,
         "note": (f"The outbreak died out in {died_out:.0%} of {len(runs)} runs. With strong "
                  "superspreading most introductions fade before they take hold, so a single run "
@@ -422,7 +429,9 @@ def run_pandemic(s: PandemicSpec, _load) -> dict:
         seed_infections=s.seed_infections, travel_rate=s.travel_rate,
         trigger=wd.Trigger(**s.trigger.model_dump()) if s.trigger else None,
         rollout=wd.Rollout(**s.rollout.model_dump()) if s.rollout else None,
-        seasonality=s.seasonality, reporting=s.reporting, only=only, seed=s.seed)
+        seasonality=s.seasonality, reporting=s.reporting, only=only,
+        split=[c.upper() for c in s.split], cities_per_country=s.cities_per_country,
+        domestic_travel=s.domestic_travel, seed=s.seed)
     order = np.argsort(-r.deaths_by_country.sum(axis=0))[:15]
     return {
         "kind": "pandemic", "simulated": True,
@@ -449,6 +458,7 @@ def run_pandemic(s: PandemicSpec, _load) -> dict:
         "note": "Infections per person can be above one when immunity fades and people are "
                 "infected more than once.",
         "immune_share": r.immune_share.mean(axis=1),
+        "places": r.places,
     }
 
 

@@ -108,6 +108,16 @@ with every run.
 Interventions close settings, scale transmission in them, isolate people once their symptoms are
 noticed, and vaccinate at a given rate, oldest first or at random.
 
+**Towns and cities.** A population can be split into cities, each with its share of the people.
+Homes and neighbourhoods belong to one city; a set share of pupils and working-age people study or
+work in another city (chosen in proportion to its population), and their classroom or workplace is
+there, which is the only way infection travels between cities. The outbreak can be started in one
+city, and each measure can apply to the people of some cities only. With one city the population is
+built exactly as before, which a test checks.
+
+**Behaviour.** Optionally, transmission outside the home is multiplied by 1 / (1 + (share of the
+city ill / threshold)^steepness), the same rule as the compartmental models.
+
 ## Country-by-country model
 
 Each country is split into 21 five-year age bands. Its mixing pattern is worked out from a sample
@@ -116,6 +126,15 @@ rules as the person-by-person model, so both models describe one society. Travel
 exchange between countries, in proportion to the number of scheduled routes between them, so hub
 countries do not accumulate people. Measures can switch on by themselves when reported cases pass a
 threshold.
+
+**Cities inside countries.** Up to 20 countries can be split into their largest cities (one to ten)
+and the rest of the country, using Natural Earth's populated places (public domain; its city
+populations are approximate metropolitan estimates of mixed years, so they are used only to share a
+country's people out). Each place mixes like its country but on its own, and switches its own
+measures on and off. International travellers arrive and leave through the cities, in proportion to
+their populations; domestic travel joins all the places of a country by a gravity model with a set
+share of people travelling each day. Without a split the model gives exactly the same numbers as
+before, which a test checks.
 
 **R0 means the same thing in both models**: the average number of people one randomly chosen case
 infects when nobody is immune. For structured populations there is a second, larger definition, the
@@ -196,15 +215,18 @@ long series already takes several minutes at the default size.
 
 ## Known limits
 
-- The person-by-person model has no travel inside a country, no hospitals, and no behaviour that
-  changes by itself. The compartmental models now have all three as additions.
-- The country model has no provinces or cities, and treats a country as one mixing pool.
+- The person-by-person model has no hospitals. Its cities are linked by commuting only, not by
+  other trips.
+- The country model splits a country only into its largest cities and the rest; the cities mix like
+  the country as a whole, and their populations are approximate.
 - Catalogue values marked "assumption" were not found in the sources; they are placeholders.
 - Mosquitoes are only in "SEIR with mosquitoes", with illustrative values, and it has no age groups
   or regions yet.
 - Age groups use POLYMOD contacts, measured in eight European countries in 2005 and 2006.
 - Case counts are treated as independent given the model; real errors persist from week to week.
-- Scenarios assume homogeneous response within a setting; hospital figures are user assumptions.
+- The Scenarios page models one place, so every part of it responds the same way; regions,
+  cities and split countries in the other models can each respond differently. Hospital figures are
+  user assumptions.
 - Farrington-style detection and quasi-Poisson growth intervals are approximations, as noted above.
 - There are no user accounts. Run it for yourself or a trusted group, not on the open internet.
 

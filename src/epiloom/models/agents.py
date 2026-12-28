@@ -40,6 +40,9 @@ class Policy:
     reductions: dict[str, float] = field(default_factory=dict)
     isolation: float = 0.0
     isolation_delay: float = 1.0
+    #: Cities (by number) where the measure applies, to the people who live there. Empty means
+    #: everywhere.
+    cities: tuple[int, ...] = ()
 
     def __post_init__(self):
         if self.end <= self.start:
@@ -94,6 +97,8 @@ class AgentResult:
     attack_rate: float
     deaths: int
     people: int
+    #: New infections each day in each city, (days + 1, cities), when there are cities.
+    by_city: np.ndarray | None = None
 
     def to_dict(self) -> dict:
         return {
@@ -105,6 +110,7 @@ class AgentResult:
             "offspring_counts": np.bincount(self.offspring, minlength=11)[:11],
             "top_fifth_share": self.top_fifth_share, "peak_day": self.peak_day,
             "attack_rate": self.attack_rate, "deaths": self.deaths, "people": self.people,
+            "by_city": self.by_city,
         }
 
 
@@ -176,11 +182,17 @@ def run_agents(pop: Population, r0: float = 2.5, latent_period: float = 3.0,
                policies: tuple[Policy, ...] = (), vaccination: Vaccination | None = None,
                weights: dict[str, float] | None = None, imported_per_day: float = 0.0,
                track_offspring: bool = True, index_only: bool = False, rate_scale: float = 1.0,
-               seed: int = 0) -> AgentResult:
+               behaviour_threshold: float | None = None, behaviour_steepness: float = 2.0,
+               seed_city: int | None = None, seed: int = 0) -> AgentResult:
     """Run one epidemic through a population. Returns daily counts and summaries.
 
     With ``index_only``, people infected during the run never become infectious themselves. That
     leaves exactly the first generation of infections, which is how R0 is measured.
+
+    With ``behaviour_threshold``, people outside their homes cut contacts as illness becomes common:
+    transmission outside the household is multiplied by 1 / (1 + (share ill in their city /
+    threshold) ^ steepness), the same rule as the compartmental models. ``seed_city`` starts the
+    outbreak in one city of a population that has several.
     """
     n = len(pop)
     if not 1 <= initial_infections <= n:
@@ -227,8 +239,26 @@ def run_agents(pop: Population, r0: float = 2.5, latent_period: float = 3.0,
             infector[who] = source
             np.add.at(offspring, source[source >= 0], 1)
 
-    first = rng.choice(n, min(initial_infections, n), replace=False)
+    n_cities = len(pop.city_names) if pop.city_names else 1
+    city = pop.city if pop.city is not None else np.zeros(n, dtype=np.int16)
+    city_size = np.bincount(city, minlength=n_cities).astype(float)
+    by_city = np.zeros((days + 1, n_cities)) if pop.city_names else None
+    if behaviour_threshold is not None and behaviour_threshold <= 0:
+        raise ValueError("The behaviour threshold must be above zero.")
+    for p in policies:
+        if any(not 0 <= c < n_cities for c in p.cities):
+            raise ValueError(f"A measure names a city that is not there (there are {n_cities}).")
+
+    if seed_city is None:
+        first = rng.choice(n, min(initial_infections, n), replace=False)
+    else:
+        if not 0 <= seed_city < n_cities:
+            raise ValueError("The first infections must start in one of the cities.")
+        home = np.flatnonzero(city == seed_city)
+        first = rng.choice(home, min(initial_infections, len(home)), replace=False)
     infect(first, 0, first_generation=True)
+    if by_city is not None:
+        by_city[0] += np.bincount(city[first], minlength=n_cities)
     band = np.minimum(pop.age // 5, 20).astype(int)
     out = {key: np.zeros(days + 1) for key in
            ("susceptible", "exposed", "infectious", "recovered", "dead", "infections",
@@ -262,22 +292,40 @@ def run_agents(pop: Population, r0: float = 2.5, latent_period: float = 3.0,
                 vaccinated_so_far += len(eligible)
 
         active = [p for p in policies if p.start <= day < p.end]
-        closed = {s for p in active for s in p.closures}
-        reduce = {s: float(np.prod([1 - p.reductions.get(s, 0.0) for p in active]))
-                  for s in SETTINGS}
-        isolation = float(np.prod([1 - p.isolation for p in active]))
+        local = any(p.cities for p in active)
+        if not local:
+            closed = {s for p in active for s in p.closures}
+            reduce = {s: float(np.prod([1 - p.reductions.get(s, 0.0) for p in active]))
+                      for s in SETTINGS}
+        else:
+            # Measures that apply only in some cities: a factor for each city, given to the
+            # people who live there.
+            per_city = {s: np.ones(n_cities, dtype=np.float32) for s in SETTINGS}
+            for p in active:
+                where = list(p.cities) or list(range(n_cities))
+                for s in SETTINGS:
+                    per_city[s][where] *= 0.0 if s in p.closures else 1 - p.reductions.get(s, 0.0)
+            closed = {s for s in SETTINGS if not per_city[s].any()}
+            reduce = {s: per_city[s][city] for s in SETTINGS}
+        iso_city = np.ones(n_cities)
+        for p in active:
+            iso_city[list(p.cities) or slice(None)] *= 1 - p.isolation
         delay = min((p.isolation_delay for p in active if p.isolation > 0), default=0.0)
 
         sick = state == I
         weight = np.where(sick, infectiousness, 0).astype(np.float32)
-        if isolation < 1:
+        if (iso_city < 1).any():
             noticed = sick & symptomatic & (day >= symptom_day + delay)
-            weight[noticed] *= isolation
+            weight[noticed] *= iso_city[city[noticed]].astype(np.float32)
+        caution = 1.0
+        if behaviour_threshold is not None and infectious_now:
+            ill = np.bincount(city[sick], minlength=n_cities) / np.maximum(city_size, 1)
+            caution = (1.0 / (1.0 + (ill / behaviour_threshold) ** behaviour_steepness))[city]
         season = 1.0 + seasonality * np.cos(2 * np.pi * (day - peak_day) / 365.25)
         force = np.zeros(n, dtype=np.float32)
         contributions = {}
         for s in SETTINGS:
-            if s in closed or reduce[s] <= 0 or rates[s] <= 0 or not infectious_now:
+            if s in closed or np.all(reduce[s] <= 0) or rates[s] <= 0 or not infectious_now:
                 continue
             g = groups[s]
             total = np.bincount(np.maximum(g, 0), weights=weight, minlength=len(sizes[s]))
@@ -286,7 +334,10 @@ def run_agents(pop: Population, r0: float = 2.5, latent_period: float = 3.0,
                 denom = np.maximum(sizes[s][np.maximum(g, 0)] - 1, 1) ** HOUSEHOLD_EXPONENT
             else:
                 denom = np.maximum(sizes[s][np.maximum(g, 0)], 1)
-            part = (rates[s] * reduce[s] * season * here / denom).astype(np.float32)
+            part = rates[s] * reduce[s] * season * here / denom
+            if s != "household":
+                part = part * caution
+            part = part.astype(np.float32)
             force += part
             contributions[s] = part
 
@@ -317,9 +368,13 @@ def run_agents(pop: Population, r0: float = 2.5, latent_period: float = 3.0,
                 who = rng.choice(free, min(arrivals, len(free)), replace=False)
                 infect(who, day)
                 by_setting["imported"][day + 1] += len(who)
+                if by_city is not None:
+                    by_city[day + 1] += np.bincount(city[who], minlength=n_cities)
                 infections_by_age += np.bincount(band[who], minlength=21)
 
         out["infections"][day + 1] = len(new) + by_setting["imported"][day + 1]
+        if by_city is not None and len(new):
+            by_city[day + 1] += np.bincount(city[new], minlength=n_cities)
         out["symptomatic"][day + 1] = np.count_nonzero(symptomatic[new]) if len(new) else 0
 
         # Move people on: exposed become infectious, infectious recover or die.
@@ -359,7 +414,7 @@ def run_agents(pop: Population, r0: float = 2.5, latent_period: float = 3.0,
         np.arange(days + 1), out["susceptible"], out["exposed"], out["infectious"],
         out["recovered"], out["dead"], out["infections"], out["symptomatic"], out["vaccinated"],
         by_setting, infections_by_age, deaths_by_age, offspring, share,
-        int(np.argmax(out["infections"])), float(ever / n), int(out["dead"][-1]), n)
+        int(np.argmax(out["infections"])), float(ever / n), int(out["dead"][-1]), n, by_city)
 
 
 def calibrate(pop: Population, r0: float, cases: int = 1500, rounds: int = 4, seed: int = 0,

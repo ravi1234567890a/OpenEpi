@@ -190,6 +190,13 @@ class PolicySpec(Spec):
     reductions: dict[str, float] = {}
     isolation: float = Field(0, ge=0, le=1)
     isolation_delay: float = Field(1, ge=0, le=30)
+    #: Cities (by position in the list of cities) where the measure applies. Empty: everywhere.
+    cities: list[int] = Field([], max_length=50)
+
+
+class CitySpec(Spec):
+    name: str = Field(min_length=1, max_length=40)
+    share: float = Field(gt=0)
 
 
 class VaccinationSpec(Spec):
@@ -222,6 +229,15 @@ class PopulationSpec(Spec):
     vaccination: VaccinationSpec | None = None
     #: Transmission split between home, school, work and neighbourhood.
     weights: dict[str, float] = {}
+    #: Towns or cities, each with its share of the people. Empty: one place.
+    cities: list[CitySpec] = Field([], max_length=50)
+    #: Share of pupils and working-age people who study or work in another city.
+    commuting: float = Field(0.05, ge=0, le=1)
+    #: City the first infections are in; None spreads them over everyone.
+    seed_city: int | None = Field(None, ge=0)
+    #: Share of people ill at which contacts outside the home fall by half; None turns it off.
+    behaviour_threshold: float | None = Field(None, gt=0, le=0.5)
+    behaviour_steepness: float = Field(2, ge=0.5, le=10)
     runs: int = Field(3, ge=1, le=10)
     seed: int = Field(1, ge=0, lt=2**32)
 
@@ -235,6 +251,13 @@ class PopulationSpec(Spec):
         if self.weights and (sum(self.weights.values()) <= 0
                              or any(v < 0 for v in self.weights.values())):
             raise ValueError("Setting weights must be zero or more, and not all zero.")
+        if len(self.cities) == 1:
+            raise ValueError("Give at least two cities, or none.")
+        known = range(max(len(self.cities), 1))
+        if self.seed_city is not None and self.seed_city not in known:
+            raise ValueError("The first infections must start in one of the cities.")
+        if any(c not in known for p in self.policies for c in p.cities):
+            raise ValueError("A measure names a city that is not in the list.")
         return self
 
 
@@ -269,6 +292,11 @@ class PandemicSpec(Spec):
     rollout: RolloutSpec | None = None
     #: Leave empty for every country.
     only: list[str] = Field([], max_length=200)
+    #: Countries to split into their largest cities and the rest of the country.
+    split: list[str] = Field([], max_length=20)
+    cities_per_country: int = Field(5, ge=1, le=10)
+    #: Share of people travelling within a split country each day.
+    domestic_travel: float = Field(0.01, ge=0, le=0.2)
     seed: int = Field(1, ge=0, lt=2**32)
 
     @model_validator(mode="after")

@@ -5,8 +5,9 @@ import { ResultView } from '../results'
 import type { Countries, PopulationResult } from '../types'
 import { Check, NumberField, Save, Select, useRun, Workbench } from '../ui'
 
-interface Policy { start: number | null; end: number | null; closeSchools: boolean; closeWork: boolean; neighbourhood: number | null; isolation: number | null }
-const NEW: Policy = { start: 30, end: 120, closeSchools: true, closeWork: false, neighbourhood: 30, isolation: 50 }
+interface Policy { start: number | null; end: number | null; closeSchools: boolean; closeWork: boolean; neighbourhood: number | null; isolation: number | null; city: string }
+const NEW: Policy = { start: 30, end: 120, closeSchools: true, closeWork: false, neighbourhood: 30, isolation: 50, city: 'all' }
+interface City { name: string; share: number | null }
 
 export default function Population({ query }: { query: URLSearchParams }) {
   const world = useLoad(() => once<Countries>('/countries'), [])
@@ -19,6 +20,8 @@ export default function Population({ query }: { query: URLSearchParams }) {
   })
   const [country, setCountry] = useState('USA')
   const [policies, setPolicies] = useState<Policy[]>([])
+  const [cities, setCities] = useState<City[]>([])
+  const [town, setTown] = useState({ commuting: 5 as number | null, start: 'all', behaviour: false, threshold: 1 as number | null })
   const [vax, setVax] = useState({ on: false, start: 60 as number | null, rate: 0.5 as number | null, efficacy: 80 as number | null, oldest: true })
   const run = useRun<PopulationResult>('population')
   useEffect(() => { if (query.get('disease')) setDisease(query.get('disease')!) }, [query])
@@ -37,7 +40,11 @@ export default function Population({ query }: { query: URLSearchParams }) {
       closures: [...(p.closeSchools ? ['classroom'] : []), ...(p.closeWork ? ['workplace'] : [])],
       reductions: { neighbourhood: (p.neighbourhood ?? 0) / 100 },
       isolation: (p.isolation ?? 0) / 100,
+      cities: p.city === 'all' ? [] : [Number(p.city)],
     })),
+    cities: cities.map((c) => ({ name: c.name, share: c.share })), commuting: (town.commuting ?? 0) / 100,
+    seed_city: cities.length && town.start !== 'all' ? Number(town.start) : null,
+    behaviour_threshold: town.behaviour ? (town.threshold ?? 0) / 100 : null,
     vaccination: vax.on ? { start: vax.start, doses_per_day: (vax.rate ?? 0) / 100, efficacy: (vax.efficacy ?? 0) / 100, oldest_first: vax.oldest } : null,
   })
   return (
@@ -58,6 +65,22 @@ export default function Population({ query }: { query: URLSearchParams }) {
           {f('workplace_size', 'Workplace size', 2, 1000, undefined, undefined, true)}
           {f('neighbourhood_size', 'Neighbourhood size', 10, 5000, undefined, undefined, true)}
           {f('employment', 'Adults in work', 0, 100, '%')}
+          <Check label="People cut contacts when many are ill" value={town.behaviour} onChange={(behaviour) => setTown({ ...town, behaviour })} />
+          {town.behaviour && <NumberField label="Share ill at which contacts outside the home halve" unit="%" min={0.001} max={50} value={town.threshold} onChange={(threshold) => setTown({ ...town, threshold })} />}
+        </fieldset>
+        <fieldset><legend>Towns and cities</legend>
+          {cities.map((c, i) => <div className="row" key={i}>
+            <label>Name <input value={c.name} maxLength={40} onChange={(e) => setCities(cities.map((x, k) => (k === i ? { ...x, name: e.target.value } : x)))} /></label>
+            <NumberField label="Share of people" min={0} value={c.share} onChange={(share) => setCities(cities.map((x, k) => (k === i ? { ...x, share } : x)))} />
+            <button type="button" className="quiet" aria-label={`Remove ${c.name}`} onClick={() => setCities(cities.length > 2 ? cities.filter((_, k) => k !== i) : [])}>Remove</button>
+          </div>)}
+          {cities.length > 0 && <>
+            <NumberField label="Pupils and workers who travel to another city" unit="%" min={0} max={100} value={town.commuting} onChange={(commuting) => setTown({ ...town, commuting })} />
+            <Select label="Infections start in" value={town.start} onChange={(start) => setTown({ ...town, start })}
+              options={[['all', 'Every city'], ...cities.map((c, i) => [String(i), c.name] as [string, string])]} /></>}
+          {cities.length < 50 && <button type="button" onClick={() => setCities(cities.length
+            ? [...cities, { name: `City ${cities.length + 1}`, share: 1 }]
+            : [{ name: 'City 1', share: 2 }, { name: 'City 2', share: 1 }])}>Add a city</button>}
         </fieldset>
         <fieldset><legend>Measures</legend>
           {policies.map((p, i) => <div className="quantity" key={i}>
@@ -69,6 +92,8 @@ export default function Population({ query }: { query: URLSearchParams }) {
             <div className="row">
               <NumberField label="Cut neighbourhood contact" unit="%" min={0} max={100} value={p.neighbourhood} onChange={(v) => edit(i, { neighbourhood: v })} />
               <NumberField label="Stay home when ill" unit="%" min={0} max={100} value={p.isolation} onChange={(v) => edit(i, { isolation: v })} /></div>
+            {cities.length > 0 && <Select label="Applies in" value={p.city} onChange={(city) => edit(i, { city })}
+              options={[['all', 'Every city'], ...cities.map((c, k) => [String(k), c.name] as [string, string])]} />}
             <button type="button" className="quiet" onClick={() => setPolicies(policies.filter((_, k) => k !== i))}>Remove</button>
           </div>)}
           {policies.length < 8 && <button type="button" onClick={() => setPolicies([...policies, NEW])}>Add a measure</button>}

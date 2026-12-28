@@ -285,6 +285,9 @@ function Pop({ r }: { r: PopulationResult }) {
       {r.disease.changed.length > 0 && <p className="note">Changed from the catalogue: {r.disease.changed.map(word).join(', ')}.</p>}
       {r.runs && <p className="note">Charts show {r.run_shown}; the pale lines are the others.</p>}
       <Plot title="New infections each day" x="Day" y="People" traces={daily} layout={lay} />
+      {r.by_city && <Plot title="New infections in each city" x="Day" y="People" traces={(c: Colors) => r.by_city!.map((city, i) =>
+        line(r.days, city.infections, `${city.name} (${pct(city.attack_rate, 0)} infected)`, [c.blue, c.orange, c.aqua, c.yellow, c.magenta, c.green, c.violet, c.red][i % 8]))}
+        note="Infection reaches other cities through people who study or work there." />}
       <Plot title="Where infections happened" x="Day" y="Infections" traces={setting}
         note="Closing a setting moves infections elsewhere as well as preventing them." />
       <div className="pair">
@@ -312,7 +315,7 @@ function Pan({ r }: { r: PandemicResult }) {
     line(r.dates, y, code, [c.blue, c.orange, c.aqua, c.yellow, c.magenta, c.green, c.violet, c.red][i % 8])), [r])
   const protect = useMemo(() => (c: Colors) => [
     line(r.dates, r.immune_share, 'Share immune', c.aqua),
-    line(r.dates, r.measures_on, 'Countries with measures on', c.violet)], [r])
+    line(r.dates, r.measures_on, r.places.length ? 'Countries with measures on (split ones by share of people)' : 'Countries with measures on', c.violet)], [r])
   // The slim Plotly build has no histogram, so the countries are counted into ten-day bins here.
   const arrive = useMemo(() => (c: Colors) => {
     const days = r.countries.filter((x) => x.arrival_day >= 0).map((x) => x.arrival_day)
@@ -339,6 +342,9 @@ function Pan({ r }: { r: PandemicResult }) {
         <Plot title="The worst-hit countries" x="Date" y="New infections" traces={curves} height={300} />
         <Plot title="Immunity and measures" x="Date" y="Share" traces={protect} height={300} />
       </div>
+      {r.places.length > 0 && <Plot title="Cities and the rest of each split country" x="Date" y="New infections"
+        traces={(c: Colors) => r.places.map((p, i) => line(r.dates, p.infections, `${p.name}, ${p.country}`, [c.blue, c.orange, c.aqua, c.yellow, c.magenta, c.green, c.violet, c.red][i % 8]))}
+        note={`Measures were on for ${r.places.map((p) => `${p.name} ${p.measure_days} days`).join(', ')}.`} />}
       <div className="pair">
         <Plot title="When each country was reached" x="Day the country passed 100 infections" y="Countries" traces={arrive} height={280} legend={false} />
         <section><h3>Most deaths</h3>

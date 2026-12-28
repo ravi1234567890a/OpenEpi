@@ -8,6 +8,7 @@ match those published distributions.
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from dataclasses import dataclass
 
 import numpy as np
@@ -34,6 +35,11 @@ class Population:
     country: str
     year: int
     counts: dict[str, int]
+    #: The town or city each person lives in (all 0 when there is only one).
+    city: np.ndarray | None = None
+    city_names: tuple[str, ...] = ()
+    #: The city each person works or studies in, which differs from ``city`` for commuters.
+    work_city: np.ndarray | None = None
 
     def __len__(self) -> int:
         return len(self.age)
@@ -60,6 +66,9 @@ class Population:
             if self.counts["schools"] else 0.0,
             "mean_workplace_size": float(np.mean(np.bincount(self.workplace[self.workplace >= 0])))
             if self.counts["workplaces"] else 0.0,
+            "cities": [{"name": nm, "people": int((self.city == i).sum()),
+                        "commuting_out": int(((self.city == i) & (self.work_city != i)).sum())}
+                       for i, nm in enumerate(self.city_names)] if self.city_names else [],
         }
 
 
@@ -92,8 +101,15 @@ def make_population(people: int, country_code: str = "USA", year: int = 2025,
                     workplace_size: int = DEFAULTS["workplace_size"],
                     neighbourhood_size: int = DEFAULTS["neighbourhood_size"],
                     employment: float = 0.72, household_size: float | None = None,
-                    seed: int = 0) -> Population:
-    """Build a population of ``people`` with the age structure of a country in a year."""
+                    seed: int = 0, cities: Sequence[float] | None = None,
+                    commuting: float = 0.05,
+                    city_names: Sequence[str] | None = None) -> Population:
+    """Build a population of ``people`` with the age structure of a country in a year.
+
+    With ``cities`` (their shares of the people), homes, neighbourhoods, schools and workplaces
+    belong to cities, and a share ``commuting`` of pupils and working-age people study or work in
+    another city, which is how infection travels between them.
+    """
     if not 100 <= people <= 50_000_000:
         raise ValueError("Choose between 100 and 50 million people.")
     if not 2 <= school_size <= 5000 or not 2 <= workplace_size <= 5000:
@@ -123,44 +139,87 @@ def make_population(people: int, country_code: str = "USA", year: int = 2025,
     age = age[order]
     del adult, child, rest
 
-    # Pupils are sorted by age, split into schools, then into classes of one age within a school.
+    # Towns and cities: households are dealt out in blocks, so each city has its own homes.
+    n_cities = 1 if cities is None else len(cities)
+    if cities is not None:
+        shares_c = np.asarray(cities, dtype=float)
+        if n_cities < 2 or np.any(shares_c <= 0) or n_cities > 50:
+            raise ValueError("Give between 2 and 50 cities, each with a share above zero.")
+        if not 0 <= commuting <= 1:
+            raise ValueError("The share commuting to another city must be between 0 and 1.")
+        edges = np.cumsum(shares_c / shares_c.sum()) * len(sizes)
+        city_of_home = np.minimum(np.searchsorted(edges, np.arange(len(sizes)), side="right"),
+                                  n_cities - 1)
+        city = city_of_home[household].astype(np.int16)
+        names = tuple(city_names) if city_names else tuple(f"City {i + 1}" for i in range(n_cities))
+        if len(names) != n_cities:
+            raise ValueError("Give one name per city.")
+    else:
+        city = np.zeros(people, dtype=np.int16)
+        names = ()
+    # Commuters work and study in another city, chosen in proportion to its population (a
+    # gravity model without distance).
+    work_city = city.copy()
+    if n_cities > 1 and commuting > 0:
+        size_c = np.bincount(city, minlength=n_cities).astype(float)
+        movers = np.flatnonzero((age >= 5) & (age < 66) & (rng.random(people) < commuting))
+        for i in range(n_cities):
+            who = movers[city[movers] == i]
+            other = np.delete(np.arange(n_cities), i)
+            w = size_c[other] / size_c[other].sum()
+            work_city[who] = rng.choice(other, len(who), p=w)
+
+    # Pupils are sorted by age, split into schools, then into classes of one age within a school,
+    # inside the city where they study.
     school = np.full(people, -1, dtype=np.int32)
     classroom = np.full(people, -1, dtype=np.int32)
-    at_school = np.flatnonzero((age >= 5) & (age < 19))
-    n_schools = max(1, round(len(at_school) / school_size))
-    n_classes = 0
-    if len(at_school):
+    n_schools = n_classes = 0
+    for i in range(n_cities):
+        at_school = np.flatnonzero((age >= 5) & (age < 19) & (work_city == i))
+        if not len(at_school):
+            continue
+        k_schools = max(1, round(len(at_school) / school_size))
         by_age = at_school[np.argsort(age[at_school], kind="stable")]
-        school[by_age] = np.minimum((np.arange(len(by_age)) * n_schools) // len(by_age),
-                                    n_schools - 1)
+        school[by_age] = n_schools + np.minimum((np.arange(len(by_age)) * k_schools) // len(by_age),
+                                                k_schools - 1)
         key = school[by_age].astype(np.int64) * 100 + age[by_age]
         start = np.flatnonzero(np.concatenate([[True], key[1:] != key[:-1]]))
-        group = np.repeat(np.arange(len(start)), np.diff(np.append(start, len(by_age))))
+        lengths = np.diff(np.append(start, len(by_age)))
+        group = np.repeat(np.arange(len(start)), lengths)
         within = np.arange(len(by_age)) - start[group]
-        per_class = np.maximum(1, np.round(np.diff(np.append(start, len(by_age)))
-                                           / np.maximum(1, np.round(np.diff(np.append(start, len(by_age)))
-                                                                    / class_size))).astype(int))
-        offset = np.concatenate([[0], np.cumsum(np.ceil(np.diff(np.append(start, len(by_age)))
-                                                        / per_class).astype(int))])
-        classroom[by_age] = offset[group] + within // per_class[group]
+        per_class = np.maximum(1, np.round(lengths / np.maximum(1, np.round(lengths / class_size))
+                                           ).astype(int))
+        offset = np.concatenate([[0], np.cumsum(np.ceil(lengths / per_class).astype(int))])
+        classroom[by_age] = n_classes + offset[group] + within // per_class[group]
+        n_schools += k_schools
         n_classes = int(classroom.max()) + 1
 
     workplace = np.full(people, -1, dtype=np.int32)
     working_age = np.flatnonzero((age >= 19) & (age < 66))
     at_work = working_age[rng.random(len(working_age)) < employment]
-    n_work = max(1, round(len(at_work) / workplace_size))
-    if len(at_work):
-        workplace[at_work] = rng.integers(0, n_work, len(at_work))
+    n_work = 0
+    for i in range(n_cities):
+        here = at_work[work_city[at_work] == i]
+        if len(here):
+            k_work = max(1, round(len(here) / workplace_size))
+            workplace[here] = n_work + rng.integers(0, k_work, len(here))
+            n_work += k_work
 
-    # Neighbourhoods keep households together, so people living together share one.
+    # Neighbourhoods keep households together, so people living together share one, and never
+    # cross a city boundary.
     per = max(1, round(neighbourhood_size / max(sizes.mean(), 1)))
-    neighbourhood = (household // per).astype(np.int32)
+    home_city = city[np.concatenate([[0], np.cumsum(sizes)[:-1]])].astype(np.int64)
+    first_home = np.searchsorted(home_city, np.arange(n_cities))
+    local = np.arange(len(sizes)) - first_home[home_city]
+    hood = home_city * (len(sizes) // per + 2) + local // per
+    hood = np.unique(hood, return_inverse=True)[1].astype(np.int32)
+    neighbourhood = hood[household]
     return Population(age, household, school, classroom, workplace, neighbourhood, country_code,
                       year,
                       {"households": len(sizes), "classes": n_classes,
-                       "schools": n_schools if len(at_school) else 0,
-                       "workplaces": n_work if len(at_work) else 0,
-                       "neighbourhoods": int(neighbourhood.max()) + 1})
+                       "schools": n_schools, "workplaces": n_work,
+                       "neighbourhoods": int(neighbourhood.max()) + 1},
+                      city, names, work_city)
 
 
 def _group_counts(pop: Population, setting: str, bands: int):

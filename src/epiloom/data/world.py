@@ -72,3 +72,18 @@ def travel_matrix(codes: list[str]) -> np.ndarray:
 
 def sources() -> dict:
     return _world()["sources"]
+
+
+@cache
+def _cities() -> dict:
+    return json.loads((Path(__file__).parent / "files" / "cities.json").read_text())
+
+
+def cities_of(code: str) -> list[dict]:
+    """A country's largest cities, biggest first: name, region, lat, lon and people (Natural
+    Earth's approximate metropolitan population)."""
+    return list(_cities()["cities"].get(code, []))
+
+
+def cities_source() -> dict:
+    return _cities()["source"]

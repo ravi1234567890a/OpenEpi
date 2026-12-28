@@ -18,7 +18,7 @@ from functools import lru_cache
 
 import numpy as np
 
-from ..data.world import countries, country, travel_matrix
+from ..data.world import cities_of, countries, country, travel_matrix
 from .population import make_population, transmission_matrix
 
 BANDS = 21
@@ -138,6 +138,9 @@ class WorldResult:
     deaths_by_age: np.ndarray
     totals: dict
     settings: dict = field(default_factory=dict)
+    #: For countries split into cities: each place's name, country, daily infections and the days
+    #: its measures were on.
+    places: list = field(default_factory=list)
 
 
 def _allocation(codes, pops, how) -> np.ndarray:
@@ -156,11 +159,19 @@ def run_world(disease: dict, start: str = "2027-03-01", days: int = 540,
               travel_rate: float = 0.0015, trigger: Trigger | None = None,
               rollout: Rollout | None = None, seasonality: float = 0.15,
               susceptibility_by_age=None, reporting: float = 0.3,
-              only: list[str] | None = None, seed: int = 0) -> WorldResult:
+              only: list[str] | None = None, split: list[str] | None = None,
+              cities_per_country: int = 5, domestic_travel: float = 0.01,
+              seed: int = 0) -> WorldResult:
     """Run a pandemic forward from a date, across every country.
 
     ``disease`` holds r0, latent_period, infectious_period, asymptomatic_fraction,
     relative_infectiousness, immunity_years and fatality_by_age.
+
+    Countries in ``split`` are divided into their ``cities_per_country`` largest cities (Natural
+    Earth's approximate metropolitan populations) and the rest of the country. Each place mixes on
+    its own, triggers its own measures, and exchanges travellers with the other places of its
+    country (``domestic_travel``: share of people travelling each day, by a gravity model) and,
+    through the country's flights, with other countries.
     """
     start_date = date.fromisoformat(start)
     if not 1 <= days <= 3650:
@@ -184,7 +195,59 @@ def run_world(disease: dict, start: str = "2027-03-01", days: int = 540,
     gross = share * n[:, None]
     exchange = travel_rate * (gross + gross.T) / 2
     np.fill_diagonal(exchange, 0.0)
-    moving = exchange / np.maximum(n[:, None], 1.0)
+
+    # Places: a country, or one of its largest cities and the rest of it.
+    if not 0 <= domestic_travel <= 0.2:
+        raise ValueError("Domestic travel must be between 0 and 20% of people a day.")
+    if not 1 <= cities_per_country <= 10:
+        raise ValueError("Split a country into between 1 and 10 cities.")
+    split = {c.upper() for c in (split or [])}
+    unknown = split - set(codes)
+    if unknown:
+        raise ValueError(f"Cannot split {', '.join(sorted(unknown))}: not in this run.")
+    pc, ps, pnames, ppos = [], [], [], []
+    for ci, c in enumerate(codes):
+        info = countries()[c]
+        towns = cities_of(c)[:cities_per_country] if c in split else []
+        if c in split and not towns:
+            raise ValueError(f"There are no cities on file for {info['name']}.")
+        part = np.array([t["people"] for t in towns], dtype=float) / n[ci]
+        if part.sum() > 0.9:
+            part *= 0.9 / part.sum()
+        for t, f in zip(towns, part):
+            pc.append(ci)
+            ps.append(f)
+            pnames.append(t["name"])
+            ppos.append((t["lat"], t["lon"]))
+        pc.append(ci)
+        ps.append(1.0 - part.sum())
+        pnames.append(f"Rest of {info['name']}" if towns else info["name"])
+        ppos.append((info["lat"], info["lon"]))
+    pc, ps = np.array(pc), np.array(ps, dtype=float)
+    places = len(pc)
+    ppops = pops[pc] * ps[:, None]
+    pn = ppops.sum(axis=1)
+    # International travellers leave and arrive through a split country's cities (where the
+    # airports are), in proportion to their population; the rest of the country is reached by
+    # domestic travel.
+    gate = np.array([0.0 if (codes[pc[i]] in split and pnames[i].startswith("Rest of ")) else ps[i]
+                     for i in range(len(pc))])
+    gate = gate / np.bincount(pc, weights=gate, minlength=len(codes))[pc]
+    flows = exchange[pc][:, pc] * gate[:, None] * gate[None, :]
+    if split and domestic_travel > 0:
+        from .structure import gravity_travel
+
+        for c in split:
+            idx = np.flatnonzero(pc == codes.index(c))
+            w = gravity_travel(pn[idx] / pn[idx].sum(), 1.0, [ppos[i] for i in idx])
+            home = domestic_travel * pn[idx, None] * w
+            flows[np.ix_(idx, idx)] = (home + home.T) / 2
+    np.fill_diagonal(flows, 0.0)
+    moving = flows / np.maximum(pn[:, None], 1.0)
+
+    def by_country(x):
+        """Sum a value per place into a value per country."""
+        return np.bincount(pc, weights=x, minlength=len(codes))
 
     r0 = float(disease["r0"])
     latent = max(float(disease.get("latent_period", 3.0)), 0.1)
@@ -202,66 +265,78 @@ def run_world(disease: dict, start: str = "2027-03-01", days: int = 540,
     catching = (1 - asymptomatic) + asymptomatic * rel
     # The seed changes the sample population each country's mixing is worked out from, which is
     # the only randomness in this model; everything after it is deterministic.
-    matrices = np.stack([mixing(c, year, seed) for c in codes])
-    betas = np.array([r0 / (catching * infectious * mean_reach(m, pops[i] / n[i], sus))
-                      for i, m in enumerate(matrices)])
+    country_matrices = np.stack([mixing(c, year, seed) for c in codes])
+    country_betas = np.array([r0 / (catching * infectious * mean_reach(m, pops[i] / n[i], sus))
+                              for i, m in enumerate(country_matrices)])
     # The eigenvalue version of R0, reported so the difference is visible rather than hidden.
-    eigen = [float(betas[i] * catching * next_generation_r0(m, pops[i] / n[i], infectious, sus))
-             for i, m in enumerate(matrices)]
+    eigen = [float(country_betas[i] * catching * next_generation_r0(m, pops[i] / n[i], infectious, sus))
+             for i, m in enumerate(country_matrices)]
+    # A city mixes like the rest of its country.
+    matrices, betas = country_matrices[pc], country_betas[pc]
 
-    S = pops.copy()
+    S = ppops.copy()
     E = np.zeros_like(S)
     I = np.zeros_like(S)
     A = np.zeros_like(S)
     R = np.zeros_like(S)
     Dead = np.zeros_like(S)
     V = np.zeros_like(S)
-    start_i = codes.index(seed_country)
-    seed_share = pops[start_i] / n[start_i]
+    # The outbreak starts in the seed country's largest city, or the country if it is not split.
+    start_c = codes.index(seed_country)
+    start_i = int(np.flatnonzero(pc == start_c)[np.argmax(gate[pc == start_c])])
+    seed_share = ppops[start_i] / pn[start_i]
     E[start_i] += seed_infections * seed_share
     S[start_i] -= seed_infections * seed_share
 
     out = {k: np.zeros((days + 1, len(codes))) for k in
            ("infections", "deaths", "immune", "measures", "vaccinated")}
+    place_infections = np.zeros((days + 1, places)) if split else None
+    place_measures = np.zeros(places)
     infections_by_age = np.zeros(BANDS)
     deaths_by_age = np.zeros(BANDS)
     arrival = np.full(len(codes), -1)
-    measure_until = np.full(len(codes), -1.0)
-    ever_triggered = np.zeros(len(codes), dtype=bool)
-    recent = np.zeros((7, len(codes)))
+    measure_until = np.full(places, -1.0)
+    ever_triggered = np.zeros(places, dtype=bool)
+    recent = np.zeros((7, places))
     doses_share = _allocation(codes, n, rollout.allocation if rollout else "none")
     total_infections = np.zeros(len(codes))
 
     for day in range(days + 1):
-        out["immune"][day] = (R.sum(axis=1) + V.sum(axis=1)) / n
-        out["measures"][day] = (measure_until >= day).astype(float)
-        out["vaccinated"][day] = V.sum(axis=1) / n
+        out["immune"][day] = by_country(R.sum(axis=1) + V.sum(axis=1)) / n
+        on_now = (measure_until >= day).astype(float)
+        out["measures"][day] = by_country(on_now * pn) / n
+        place_measures += on_now
+        out["vaccinated"][day] = by_country(V.sum(axis=1)) / n
         if day == days:
             break
         season = 1.0 + seasonality * np.cos(2 * np.pi * (day + start_doy - 15) / 365.25)
 
-        on = (measure_until >= day).astype(float)
+        on = on_now
         after = np.where(ever_triggered & (measure_until < day), 1.0, 0.0)
         cut = 1.0
         if trigger is not None:
             cut = 1 - (on * trigger.reduction + after * trigger.afterwards)
         infectious_people = I + rel * A
         # force[c, a] = beta * sum_b contacts(a, b) * infectious share of band b
-        shares = infectious_people / np.maximum(pops, 1)
+        shares = infectious_people / np.maximum(ppops, 1)
         force = season * (betas * cut)[:, None] * np.einsum("cab,cb->ca", matrices, shares)
         new = S * -np.expm1(-force * sus[None, :])
         new = np.minimum(new, S)
 
         S -= new
         E += new
-        total_infections += new.sum(axis=1)
+        new_place = new.sum(axis=1)
+        new_country = by_country(new_place)
+        total_infections += new_country
         infections_by_age += new.sum(axis=0)
-        out["infections"][day + 1] = new.sum(axis=1)
-        recent[day % 7] = new.sum(axis=1)
+        out["infections"][day + 1] = new_country
+        if place_infections is not None:
+            place_infections[day + 1] = new_place
+        recent[day % 7] = new_place
 
-        # Travel: people fly abroad and the same number fly back, carrying whatever they have.
-        if travel_rate > 0:
-            # A country with measures in force cuts its travel, and so does travel towards it.
+        # Travel: people move and the same number move back, carrying whatever they have.
+        if travel_rate > 0 or (split and domestic_travel > 0):
+            # A place with measures in force cuts its travel, and so does travel towards it.
             open_now = 1 - np.where(on > 0, 0.6, 0.0)
             pairs = moving * np.minimum(open_now[:, None], open_now[None, :])
             leaving_share = pairs.sum(axis=1)[:, None]
@@ -281,7 +356,7 @@ def run_world(disease: dict, start: str = "2027-03-01", days: int = 540,
         died = recovering_i * fatality[None, :]
         Dead += died
         deaths_by_age += died.sum(axis=0)
-        out["deaths"][day + 1] = died.sum(axis=1)
+        out["deaths"][day + 1] = by_country(died.sum(axis=1))
         R += recovering_i - died + recovering_a
         if immunity:
             back = R / (immunity * 365.25)
@@ -289,7 +364,8 @@ def run_world(disease: dict, start: str = "2027-03-01", days: int = 540,
             S += back
 
         if rollout and day >= rollout.start_day and rollout.doses_per_day > 0:
-            doses = rollout.doses_per_day * n.sum() * doses_share
+            # Each country shares its doses between its places by population.
+            doses = rollout.doses_per_day * n.sum() * doses_share[pc] * ps
             for c in np.flatnonzero(doses > 0):
                 left = doses[c]
                 order = range(BANDS - 1, -1, -1) if rollout.oldest_first else range(BANDS)
@@ -303,13 +379,22 @@ def run_world(disease: dict, start: str = "2027-03-01", days: int = 540,
                     left -= give
 
         if trigger is not None:
-            weekly = recent.sum(axis=0) * reporting / n * 1e5
+            weekly = recent.sum(axis=0) * reporting / pn * 1e5
             fire = (weekly >= trigger.cases_per_100k) & (measure_until < day)
             measure_until[fire] = day + trigger.duration
             ever_triggered |= fire
         arrived = (total_infections >= 100) & (arrival < 0)
         arrival[arrived] = day
 
+    place_list = []
+    if split:
+        for i in range(places):
+            if codes[pc[i]] in split:
+                place_list.append({
+                    "name": pnames[i], "country": codes[pc[i]], "people": float(pn[i]),
+                    "infections": place_infections[:, i],
+                    "peak_day": int(np.argmax(place_infections[:, i])),
+                    "measure_days": int(place_measures[i])})
     totals = {
         "infections": float(total_infections.sum()),
         "deaths": float(Dead.sum()),
@@ -328,4 +413,5 @@ def run_world(disease: dict, start: str = "2027-03-01", days: int = 540,
         out["infections"], out["deaths"], out["immune"], out["measures"], out["vaccinated"],
         arrival, infections_by_age, deaths_by_age, totals,
         {"r0": r0, "start": start, "days": days, "seed_country": seed_country,
-         "travel_rate": travel_rate, "seasonality": seasonality})
+         "travel_rate": travel_rate, "seasonality": seasonality, "split": sorted(split)},
+        place_list)

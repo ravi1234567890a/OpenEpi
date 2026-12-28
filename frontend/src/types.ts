@@ -109,6 +109,7 @@ export interface PopulationResult {
   compartments: Record<string, number[]>; vaccinated: number[]
   by_setting: Record<string, number[]>; infections_by_age: number[]; deaths_by_age: number[]
   offspring_counts: number[]; top_fifth_share: number; died_out: number; note: string; run_shown: string
+  by_city: { name: string; infections: number[]; attack_rate: number }[] | null
   totals: { attack_rate: number; deaths: number; peak_day: number; peak_infections: number; people: number; deaths_per_100k: number }
 }
 export interface PandemicCountry {
@@ -124,6 +125,7 @@ export interface PandemicResult {
   countries: PandemicCountry[]; worst: { code: string; name: string; deaths: number }[]
   arrival_day: number[]; infections_by_age: number[]; deaths_by_age: number[]
   daily_by_country: Record<string, number[]>; measures_on: number[]; immune_share: number[]; note: string
+  places: { name: string; country: string; people: number; infections: number[]; peak_day: number; measure_days: number }[]
 }
 
 interface Range { median: number; lo: number; hi: number; q25: number; q75: number; mean: number }

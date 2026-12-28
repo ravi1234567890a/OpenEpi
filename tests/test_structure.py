@@ -240,3 +240,81 @@ def test_api_builds_and_runs_structured_models(client):
     bad = client.post("/api/run/simulate", json={"structure": {"regions": [{"name": "A",
                                                                              "share": 1}]}})
     assert bad.status_code == 422
+
+
+def test_cities_in_the_person_model_are_linked_only_by_commuting():
+    from epiloom.models import agents as ag
+    from epiloom.models.population import make_population
+
+    alone = make_population(30_000, "USA", 2025, seed=2, cities=[1, 1], commuting=0.0)
+    r = ag.run_agents(alone, days=150, seed=1, initial_infections=30, seed_city=0)
+    assert r.by_city[:, 1].sum() == 0 < r.by_city[:, 0].sum()
+    linked = make_population(30_000, "USA", 2025, seed=2, cities=[1, 1], commuting=0.05)
+    r = ag.run_agents(linked, days=200, seed=1, initial_infections=30, seed_city=0)
+    assert r.by_city[:, 1].sum() > 1000
+    assert np.argmax(r.by_city[:, 0]) < np.argmax(r.by_city[:, 1])
+    # Homes and neighbourhoods never cross a city boundary; commuters' workplaces are elsewhere.
+    for k in range(0, linked.neighbourhood.max() + 1, 7):
+        assert len(set(linked.city[linked.neighbourhood == k])) == 1
+    assert ((linked.work_city != linked.city) & (linked.workplace >= 0)).any()
+
+
+def test_one_city_population_is_unchanged_by_the_city_code():
+    from epiloom.models.population import make_population
+
+    a = make_population(5000, "GBR", 2025, seed=4)
+    assert a.city_names == () and np.all(a.city == 0) and a.describe()["cities"] == []
+
+
+def test_measures_can_apply_to_one_city_only():
+    from epiloom.models import agents as ag
+    from epiloom.models.population import make_population
+
+    pop = make_population(40_000, "USA", 2025, seed=3, cities=[1, 1], commuting=0.0)
+    hard = {"workplace": 0.9, "neighbourhood": 0.9, "classroom": 0.9}
+    free = ag.run_agents(pop, days=120, seed=5, initial_infections=40)
+    local = ag.run_agents(pop, days=120, seed=5, initial_infections=40,
+                          policies=(ag.Policy(0, 120, (), hard, 0.0, 1.0, (0,)),))
+    assert local.by_city[:, 0].sum() < 0.5 * free.by_city[:, 0].sum()
+    assert local.by_city[:, 1].sum() > 0.7 * free.by_city[:, 1].sum()
+    with pytest.raises(ValueError, match="not there"):
+        ag.run_agents(pop, days=5, policies=(ag.Policy(0, 5, cities=(3,)),))
+
+
+def test_behaviour_in_the_person_model_flattens_the_peak():
+    from epiloom.models import agents as ag
+    from epiloom.models.population import make_population
+
+    pop = make_population(30_000, "USA", 2025, seed=1)
+    a = ag.run_agents(pop, days=150, seed=2, initial_infections=30)
+    b = ag.run_agents(pop, days=150, seed=2, initial_infections=30, behaviour_threshold=0.005)
+    assert b.infections.max() < 0.5 * a.infections.max()
+
+
+def test_country_model_can_split_countries_into_cities():
+    from epiloom.models import world as w
+
+    disease = {"r0": 2.5, "latent_period": 3, "infectious_period": 5, "immunity_years": 2,
+               "fatality_by_age": np.full(21, 0.005)}
+    only = ["BRA", "ARG", "CHL"]
+    plain = w.run_world(disease, days=150, only=only, seed_country="BRA")
+    none = w.run_world(disease, days=150, only=only, seed_country="BRA", split=[])
+    assert np.array_equal(plain.infections, none.infections) and plain.places == []
+    cut = w.run_world(disease, days=300, only=only, seed_country="BRA", split=["BRA"],
+                      domestic_travel=0.0)
+    rest = [p for p in cut.places if p["name"].startswith("Rest of")][0]
+    assert len(cut.places) == 6 and rest["infections"].sum() == 0
+    linked = w.run_world(disease, days=300, only=only, seed_country="BRA", split=["BRA"],
+                         domestic_travel=0.001)
+    rest = [p for p in linked.places if p["name"].startswith("Rest of")][0]
+    sao = linked.places[0]
+    assert rest["infections"].sum() > 0 and rest["peak_day"] > sao["peak_day"]
+    assert linked.infections_by_country.shape[1] == plain.infections_by_country.shape[1] == 3
+
+
+def test_vector_borne_diseases_are_not_called_respiratory():
+    from epiloom.diseases import get_disease
+
+    for key in ("dengue", "zika", "malaria", "chikungunya", "yellow_fever", "west_nile"):
+        d = get_disease(key)
+        assert d.route == "vector" and not d.person_to_person

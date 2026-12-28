@@ -61,6 +61,7 @@ export default function Pandemic({ query }: { query: URLSearchParams }) {
   const [s, set] = useState<Record<string, number | null>>({
     days: 540, seed_infections: 100, travel: 0.15, seasonality: 15, reporting: 30, seed: 1 })
   const [trigger, setTrigger] = useState({ on: true, cases: 50 as number | null, reduction: 40 as number | null, duration: 60 as number | null, afterwards: 0 as number | null })
+  const [split, setSplit] = useState({ codes: [] as string[], cities: 5 as number | null, domestic: 1 as number | null })
   const [vax, setVax] = useState({ on: false, start: 120 as number | null, rate: 0.4 as number | null, efficacy: 80 as number | null, allocation: 'even' as 'even' | 'rich_first' })
   const run = useRun<PandemicResult>('pandemic')
   const f = (k: string, label: string, min: number, max: number, unit?: string, hint?: string, integer?: boolean) =>
@@ -69,6 +70,7 @@ export default function Pandemic({ query }: { query: URLSearchParams }) {
     disease, overrides, start, days: s.days, seed_country: from, seed_infections: s.seed_infections,
     travel_rate: (s.travel ?? 0) / 100, seasonality: (s.seasonality ?? 0) / 100,
     reporting: (s.reporting ?? 1) / 100, seed: s.seed,
+    split: split.codes, cities_per_country: split.cities, domestic_travel: (split.domestic ?? 0) / 100,
     trigger: trigger.on ? { cases_per_100k: trigger.cases, reduction: (trigger.reduction ?? 0) / 100, duration: trigger.duration, afterwards: (trigger.afterwards ?? 0) / 100 } : null,
     rollout: vax.on ? { start_day: vax.start, doses_per_day: (vax.rate ?? 0) / 100, efficacy: (vax.efficacy ?? 0) / 100, allocation: vax.allocation } : null,
   })
@@ -89,6 +91,16 @@ export default function Pandemic({ query }: { query: URLSearchParams }) {
           {f('travel', 'People flying abroad each day', 0, 5, '%', 'Spread between countries follows real airline routes.')}
           {f('seasonality', 'Seasonal swing', 0, 90, '%')}
           {f('reporting', 'Share of cases reported', 1, 100, '%', 'Only affects when measures are triggered.')}
+        </fieldset>
+        <fieldset><legend>Cities inside countries</legend>
+          <p className="hint">Split up to 20 countries into their largest cities and the rest of the country. Each place then mixes and triggers measures on its own, and flights arrive through the cities.</p>
+          {split.codes.map((c) => <div className="row" key={c}><span>{world.data?.countries.find((x) => x.code === c)?.name ?? c}</span>
+            <button type="button" className="quiet" aria-label={`Stop splitting ${c}`} onClick={() => setSplit({ ...split, codes: split.codes.filter((x) => x !== c) })}>Remove</button></div>)}
+          {split.codes.length < 20 && <Select label="Add a country to split" value="" onChange={(c) => c && setSplit({ ...split, codes: [...split.codes, c] })}
+            options={[['', 'Choose…'], ...(world.data?.countries ?? []).filter((c) => !split.codes.includes(c.code)).map((c) => [c.code, c.name] as [string, string])]} />}
+          {split.codes.length > 0 && <>
+            <NumberField label="Cities per country" integer min={1} max={10} value={split.cities} onChange={(cities) => setSplit({ ...split, cities })} />
+            <NumberField label="People travelling within the country each day" unit="%" min={0} max={20} value={split.domestic} onChange={(domestic) => setSplit({ ...split, domestic })} /></>}
         </fieldset>
         <fieldset><legend>Measures countries take</legend>
           <Check label="Act when cases rise" value={trigger.on} onChange={(on) => setTrigger({ ...trigger, on })} />

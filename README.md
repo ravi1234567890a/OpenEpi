@@ -31,8 +31,8 @@ There are no user accounts, so do not put it on the open internet as it is.
 | Page | Purpose |
 | --- | --- |
 | World | Three years of reported COVID-19 cases on a globe |
-| Pandemic | A new outbreak spreading across 196 countries along real flight routes, from any start date up to 2080 |
-| Population | Up to millions of people followed one by one, in real households, classrooms, workplaces and neighbourhoods |
+| Pandemic | A new outbreak spreading across 196 countries along real flight routes, from any start date up to 2080, with chosen countries split into their largest cities |
+| Population | Up to millions of people followed one by one, in real households, classrooms, workplaces and neighbourhoods, optionally in several cities linked by commuting, with measures that can differ by city |
 | Scenarios | Compare responses (closures, contact cuts, vaccination order and uptake) over hundreds of draws of the disease's uncertain numbers, with hospital demand against capacity, deaths averted with intervals, and which input matters most |
 | Outbreak | Line list in, epidemic curve, attack rates, every exposure tested against illness, incubation period, and stratified (Mantel-Haenszel) comparison. Four real line lists are bundled, including the 1940 Oswego outbreak |
 | Tables | 2x2 and stratified tables: risk and odds ratios, exact and mid-p tests, vaccine effectiveness, Mantel-Haenszel with a homogeneity test |
@@ -169,7 +169,8 @@ projected: UN World Population Prospects 2024 (CC BY 3.0 IGO). Household sizes: 
 Division 2019, via covasim (MIT). Airline routes: OpenFlights (ODbL 1.0; see
 [LICENSE-flights.txt](src/epiloom/data/files/LICENSE-flights.txt)). Income and life expectancy: Our
 World in Data (CC BY 4.0). Age contacts: POLYMOD (Mossong et al. 2008; data CC BY-NC 4.0, so
-that one file may not be used commercially), via socialmixr (MIT). COVID-19 cases: Johns Hopkins University CSSE (CC BY 4.0). Historical outbreaks: the `outbreaks` R package (MIT) and
+that one file may not be used commercially), via socialmixr (MIT). Cities: Natural Earth
+(public domain). COVID-19 cases: Johns Hopkins University CSSE (CC BY 4.0). Historical outbreaks: the `outbreaks` R package (MIT) and
 the papers cited with each dataset. Earth imagery: NASA, via `three-globe`
 ([details](frontend/public/textures/SOURCES.md)). Checksums of the bundled outbreak files and their
 sources: [docs/DATA_CHECKSUMS.md](docs/DATA_CHECKSUMS.md).

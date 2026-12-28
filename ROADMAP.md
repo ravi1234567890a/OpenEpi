@@ -6,22 +6,23 @@ code, such as an outside reviewer, and cannot be finished from here.
 
 ## 1. Model realism (from the Known limits section)
 
-- [ ] Add travel between regions. The person-by-person model has no movement inside a country. Add commuting or travel matrices so spread can jump between cities.
-  *Progress: every compartmental model can now be split into regions linked by a travel matrix (given, or a gravity model). The person-by-person model still has no travel.*
-- [ ] Add provinces or cities to the country model. It treats each country as one mixing pool, which hides local outbreaks.
+- [x] Add travel between regions. The person-by-person model has no movement inside a country. Add commuting or travel matrices so spread can jump between cities.
+  *Done: the person-by-person model can have several cities linked by commuting to school and work, and every compartmental model can be split into regions linked by a travel matrix (given, or a gravity model).*
+- [x] Add provinces or cities to the country model. It treats each country as one mixing pool, which hides local outbreaks.
+  *Done: up to 20 countries can be split into their largest cities and the rest (Natural Earth, public domain), each mixing and triggering measures on its own. Cities use the country's mixing pattern, and their populations are approximate.*
 - [x] Add hospitals and capacity. Hospital beds and ICU limits are the main reason many outbreaks are managed, and the models can't show them.
   *Done for every compartmental model: wards and intensive care with limited beds, and higher fatality without a bed (values are assumptions you set).*
 - [x] Add behaviour that changes over time. Let people reduce contact when cases rise, so the model can show a feedback loop instead of fixed numbers.
   *Done for every compartmental model: contacts fall as illness becomes common (Weitz et al. 2020 style).*
 - [ ] Add vector-borne diseases. Malaria, dengue and Zika need mosquito populations. Right now those diseases are in the catalogue but can't be modeled properly.
-  *Progress: "SEIR with mosquitoes" (Ross-Macdonald) is in, with illustrative values. Still to do: link malaria, dengue and Zika in the catalogue to it, with sourced mosquito values.*
+  *Progress: "SEIR with mosquitoes" (Ross-Macdonald) is in, with illustrative values, and nine catalogue diseases that were wrongly marked as respiratory are now marked as spread by mosquitoes, contact or animals. Still to do: sourced mosquito values for malaria, dengue and Zika, and age groups or regions for the mosquito model.*
 - [x] Add real age structure to every model. Only "SEIR by age" has age groups, and only three of them, with assumed mixing. Use real contact matrices (for example, from POLYMOD) and more age bands.
   *Done: any compartmental model can be split into eight ten-year bands with the country's population (UN WPP) and POLYMOD contacts (CC BY-NC 4.0). Not for the mosquito model yet.*
 - [x] Use gamma-shaped stage lengths in every compartmental model. Most still use exponential stage lengths. The README says this is the next check to make.
   *Done: any latent or infectious stage of any model can be split into steps; checked against the hand-written staged SEIR.*
 - [ ] Model errors that persist from week to week. Case counts are treated as independent, which overstates how precise the fits are.
-- [ ] Allow heterogeneous response. Scenarios assume every place responds the same way. Let users set different response levels by region.
-  *Progress: regions in the compartmental models can each follow measures to their own degree. The Scenarios page still uses one response.*
+- [x] Allow heterogeneous response. Scenarios assume every place responds the same way. Let users set different response levels by region.
+  *Done in three models: compartmental regions each follow measures to their own degree, person-by-person measures can apply to some cities only, and split countries' cities trigger their own measures. The Scenarios page still models one place.*
 - [ ] Replace the approximations. Farrington-style detection and quasi-Poisson growth intervals are noted as approximations. Replace them with the exact methods, or show how far off they are.
 - [x] Add vaccination with waning. The catalogue has vaccine efficacy and immunity duration, but the models should be able to run a vaccination campaign with immunity that fades over time.
   *Done for every model with an S compartment: a campaign with a leaky vaccine whose protection fades.*
