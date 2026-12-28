@@ -81,3 +81,41 @@ def test_every_r0_and_incubation_value_has_a_check_status():
         assert field in get_disease(key).parameters
     rows = [line for line in doc.splitlines() if "| R0 |" in line or "| Incubation (days) |" in line]
     assert len(rows) == 2 * len(list_diseases())
+
+
+def test_catalogue_rejects_entries_without_sources():
+    import copy
+    import json
+
+    from epiloom.diseases.catalog import FILE, problems
+
+    entries = json.loads(FILE.read_text())["diseases"]
+    assert all(problems(e) == [] for e in entries)
+    bad = copy.deepcopy(entries[0])
+    bad["parameters"]["r0"]["source"] = ""
+    assert any("has no source" in p for p in problems(bad))
+    bad = copy.deepcopy(entries[0])
+    bad["parameters"]["r0"]["evidence"] = "a friend told me"
+    assert any("evidence must be" in p for p in problems(bad))
+    bad = copy.deepcopy(entries[0])
+    bad["parameters"]["r0"].update(value=9.0, low=1.0, high=2.0)
+    assert any("outside its own range" in p for p in problems(bad))
+    bad = copy.deepcopy(entries[0])
+    del bad["parameters"]["infectious_period"]
+    assert any("'infectious_period' is missing" in p for p in problems(bad))
+    bad = copy.deepcopy(entries[0])
+    bad["parameters"]["r0"]["source"] = "No value for this was found in the sources above."
+    bad["parameters"]["r0"]["evidence"] = "curated"
+    assert any("not marked as an assumption" in p for p in problems(bad))
+
+
+def test_every_value_has_a_check_status():
+    from epiloom.diseases import list_diseases
+
+    seen = set()
+    for d in list_diseases():
+        for field, c in d.checks().items():
+            seen.add(c["status"])
+            if d.parameters[field]["evidence"] == "assumption":
+                assert c["status"] == "assumption"
+    assert seen == {"checked", "database", "assumption", "unverified"}

@@ -430,12 +430,19 @@ def from_reviews():
             hi = [x for x in g["parameter_uncertainty_upper_value"].dropna()]
             if field == "cfr":
                 lo, hi = [x / 100 for x in lo], [x / 100 for x in hi]
+            mid = round(statistics.median(vals), 4)
+            low = round(min(vals), 4) if not lo else round(statistics.median(lo), 4)
+            high = round(max(vals), 4) if not hi else round(statistics.median(hi), 4)
+            # The bounds come from the studies that report an interval, which can be a different
+            # set from those giving the point estimates; when their medians do not bracket the
+            # median estimate, use the spread of the estimates themselves.
+            if not low <= mid <= high:
+                low, high = round(min(vals), 4), round(max(vals), 4)
             fields[field] = v(
-                round(statistics.median(vals), 4),
+                mid,
                 f"epireview systematic review of {name} ({n_arts} articles reviewed); "
                 "median of extracted estimates. Imperial College London, MIT/CC0.",
-                round(min(vals), 4) if not lo else round(statistics.median(lo), 4),
-                round(max(vals), 4) if not hi else round(statistics.median(hi), 4),
+                low, high,
                 f"Median across {len(vals)} published estimates.",
                 kind="systematic review")
         if "r0" in fields:

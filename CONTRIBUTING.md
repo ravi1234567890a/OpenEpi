@@ -26,6 +26,11 @@ Add it to `scripts/build_datasets.py`, so anyone can rebuild it from the origina
 citation, a license that allows sharing, and notes on what the counts mean and what is wrong with
 them. Only use data with no information about identifiable people.
 
+## Adding a disease
+
+Follow [docs/ADDING_A_DISEASE.md](docs/ADDING_A_DISEASE.md). Every value needs a source or must be
+marked as an assumption, and the catalogue refuses to load an entry that breaks the rules.
+
 ## Adding images
 
 Use real, properly licensed files and record the source in `frontend/public/textures/SOURCES.md`. This

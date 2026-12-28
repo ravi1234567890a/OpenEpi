@@ -89,9 +89,11 @@ export interface Study {
 }
 
 export interface Value { value: number | null; low: number | null; high: number | null; source: string; evidence: string; note?: string }
+export interface Check { status: 'checked' | 'database' | 'assumption' | 'unverified'; label: string; against?: string; where?: string; says?: string; result: string; on?: string; also?: string }
 export interface DiseaseInfo {
   key: string; name: string; pathogen: string; route: string; route_description: string
   notes: string; person_to_person: boolean; parameters: Record<string, Value>
+  checks?: Record<string, Check>
   severity_by_age: [string, number, number, string] | null
 }
 export interface Diseases { diseases: DiseaseInfo[]; fields: Record<string, { low: number; high: number; label: string }>; warning: string }

@@ -34,9 +34,11 @@ code, such as an outside reviewer, and cannot be finished from here.
 ## 2. Parameter sources and evidence
 
 - [ ] Fill the assumption values with real sources. The catalogue's 156 assumptions (38%) are placeholders. Each one needs a source or a documented reason to stay.
-- [ ] Add a check status to every value. A recent commit already started this (c3c6bd2). Finish it so the Diseases page shows each value's status.
+- [x] Add a check status to every value. A recent commit already started this (c3c6bd2). Finish it so the Diseases page shows each value's status.
+  *Done: all 412 values have a status (28 checked by hand, 50 checked against the database after rebuilding every database value on 28 Dec 2026 with identical results, 158 assumptions, 176 cited but unverified), shown on the Diseases page and counted in docs/VALUE_CHECKS.md.*
 - [ ] Add uncertainty ranges to all catalogue values. Only some values have ranges. Ranges should flow into simulations so results show their uncertainty.
-- [ ] Add a "how to add a disease" guide. Make it easy for an epidemiologist to add a disease with sources, and have the code reject entries with missing sources.
+- [x] Add a "how to add a disease" guide. Make it easy for an epidemiologist to add a disease with sources, and have the code reject entries with missing sources.
+  *Done: docs/ADDING_A_DISEASE.md, and the catalogue now refuses to load an entry with a missing source, unknown evidence or route, a value outside its range, or a missing required quantity. Checking this found three epireview values (Ebola latent period, Lassa and MERS fatality) whose ranges did not contain their own median; the build now uses the spread of the estimates there.*
 - [ ] Include a systematic-review step for R0. Use the systematic-review medians where they exist, and state which review each one comes from.
 - [x] Add more outbreak datasets. Each dataset should come with its source, license and checksum. The project already has 11 files, so start there.
   *Done: four added (dengue on Yap and Fais 2011, Zika in Girardot and San Andres 2015), each rebuilt by `scripts/build_datasets.py` with its source URL, license and SHA-256, and listed in docs/DATA_CHECKSUMS.md. The first eleven rebuilt unchanged. More can follow the same way.*

@@ -671,8 +671,8 @@
     },
     "latent_period": {
      "value": 5.45,
-     "low": 7.41,
-     "high": 38.625,
+     "low": 4.9,
+     "high": 31.25,
      "source": "epireview systematic review of Ebola (516 articles reviewed); median of extracted estimates. Imperial College London, MIT/CC0.",
      "evidence": "systematic review",
      "note": "Median across 6 published estimates."
@@ -1294,8 +1294,8 @@
     },
     "cfr": {
      "value": 0.316,
-     "low": 0.1045,
-     "high": 0.173,
+     "low": 0.049,
+     "high": 1.0,
      "source": "epireview systematic review of Lassa fever (193 articles reviewed); median of extracted estimates. Imperial College London, MIT/CC0.",
      "evidence": "systematic review",
      "note": "Median across 75 published estimates."
@@ -1694,8 +1694,8 @@
     },
     "cfr": {
      "value": 0.3698,
-     "low": 0.146,
-     "high": 0.262,
+     "low": 0.066,
+     "high": 1.0,
      "source": "epireview systematic review of MERS (282 articles reviewed); median of extracted estimates. Imperial College London, MIT/CC0.",
      "evidence": "systematic review",
      "note": "Median across 32 published estimates."

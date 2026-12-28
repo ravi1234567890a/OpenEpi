@@ -19,23 +19,23 @@ a range but not that number.
 | Disease | Quantity | Catalogue | Status | Source | Where | Source says | Result |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Adenovirus | R0 | 2 | Assumption | None | | No source gives a value | Set from related values |
-| Adenovirus | Incubation (days) | 5.6 (5.6 to 5.6) | Checked against the database | epiparameterDB | Entry cited in the catalogue | Same value | Rebuilt from the database on 27 December 2026; identical; also matches Lessler et al. *Lancet Infect Dis* 2009, doi:10.1016/S1473-3099(09)70069-6, Table 3 |
+| Adenovirus | Incubation (days) | 5.6 (5.6 to 5.6) | Checked against the database | epiparameterDB | Entry cited in the catalogue | Same value | Rebuilt from the database on 28 December 2026; identical; also matches Lessler et al. *Lancet Infect Dis* 2009, doi:10.1016/S1473-3099(09)70069-6, Table 3 |
 | Chikungunya | R0 | 2 | Assumption | None | | No source gives a value | Set from related values |
-| Chikungunya | Incubation (days) | 3 (3 to 3) | Checked against the database | epiparameterDB | Entry cited in the catalogue | Same value | Rebuilt from the database on 27 December 2026; identical |
+| Chikungunya | Incubation (days) | 3 (3 to 3) | Checked against the database | epiparameterDB | Entry cited in the catalogue | Same value | Rebuilt from the database on 28 December 2026; identical |
 | Cholera | R0 | 2 (1.1 to 2.7) | Checked | Mukandavire et al. *PNAS* 2011;108:8767-8772 | Abstract; Table 2 | Provinces 1.11 to 2.72; Zimbabwe overall 1.15 | Range matches; 2.0 is this project's choice within it |
 | Cholera | Incubation (days) | 1.4 (0.5 to 5) | **Unverified** | WHO fact sheet (cited) | | Not checked | Treat with care |
 | Common Cold Coronavirus | R0 | 2 | Assumption | None | | No source gives a value | Set from related values |
-| Common Cold Coronavirus | Incubation (days) | 3.2 (3.2 to 3.2) | Checked against the database | epiparameterDB | Entry cited in the catalogue | Same value | Rebuilt from the database on 27 December 2026; identical |
+| Common Cold Coronavirus | Incubation (days) | 3.2 (3.2 to 3.2) | Checked against the database | epiparameterDB | Entry cited in the catalogue | Same value | Rebuilt from the database on 28 December 2026; identical |
 | COVID-19 (2020 virus) | R0 | 2.8 (2 to 3.6) | Checked | Liu, Gayle, Wilder-Smith, Rocklöv. *J Travel Med* 2020;27(2):taaa021 | Results | Median 2.79 of 12 estimates (IQR 1.16; range 1.4 to 6.49) | Citation fixed (was a severity paper). The 2.0 to 3.6 band is this project's choice |
 | COVID-19 (2020 virus) | Incubation (days) | 5.1 (4 to 7) | Checked | Lauer et al. *Ann Intern Med* 2020;172:577-582 | Abstract | Median 5.1 days | Citation fixed; value matches |
 | COVID-19 (Omicron) | R0 | 9.5 (5.5 to 24) | Checked | Liu, Rocklöv. *J Travel Med* 2022;29(3):taac037 | Main text | Average 9.5, range 5.5 to 24 (the abstract says 8.2) | Citation and range fixed. The paper is inconsistent |
 | COVID-19 (Omicron) | Incubation (days) | 3.42 (2 to 5) | Checked | Wu et al. *JAMA Netw Open* 2022;5(8):e2228008 | Results | 3.42 days (95% CI 2.88 to 3.96) | Citation and value fixed |
 | Dengue | R0 | 2 | Assumption | None | | No source gives a value | Set from related values |
-| Dengue | Incubation (days) | 5.97 (5.3 to 15) | Checked against the database | epiparameterDB | Entry cited in the catalogue | Same value | Rebuilt from the database on 27 December 2026; identical |
+| Dengue | Incubation (days) | 5.97 (5.3 to 15) | Checked against the database | epiparameterDB | Entry cited in the catalogue | Same value | Rebuilt from the database on 28 December 2026; identical |
 | Diphtheria | R0 | 2.6 (1.7 to 4.3) | Checked | Truelove et al. *Clin Infect Dis* 2020;71:89-97 | Abstract; Results | 1.7 to 4.3 across 23 outbreaks, median 2.6 | Matches |
 | Diphtheria | Incubation (days) | 1.4 (1 to 1.9) | Checked | Truelove et al. 2020 | Abstract; Results (Clinical Course) | Median 1.4 days (95% CrI 1.0 to 1.9) | Fixed from 3.0 days |
-| Ebola | R0 | 1.76 (1.29 to 2.05) | Checked against the database | epireview (Ebola) | Parameter file | Median across 91 published estimates. | Rebuilt from the database on 27 December 2026; identical |
-| Ebola | Incubation (days) | 9.5 (3 to 17) | Checked against the database | epireview (Ebola) | Parameter file | Median across 27 published estimates. | Rebuilt from the database on 27 December 2026; identical |
+| Ebola | R0 | 1.76 (1.29 to 2.05) | Checked against the database | epireview (Ebola) | Parameter file | Median across 91 published estimates. | Rebuilt from the database on 28 December 2026; identical |
+| Ebola | Incubation (days) | 9.5 (3 to 17) | Checked against the database | epireview (Ebola) | Parameter file | Median across 27 published estimates. | Rebuilt from the database on 28 December 2026; identical |
 | Hantavirus | R0 | 2 | Assumption | None | | No source gives a value | Set from related values |
 | Hantavirus | Incubation (days) | 4 | Assumption | None | | No source gives a value | Set from related values |
 | Hepatitis A | R0 | 2.5 (1.5 to 5) | **Unverified** | WHO fact sheet (cited) | | Not checked | Treat with care |
@@ -49,29 +49,29 @@ a range but not that number.
 | Influenza (seasonal) | R0 | 1.28 (1.19 to 1.37) | Checked | Biggerstaff et al. *BMC Infect Dis* 2014;14:480 | Abstract | Median 1.28 (IQR 1.19 to 1.37) | Matches |
 | Influenza (seasonal) | Incubation (days) | 1.9 (1 to 4) | Checked | Lessler et al. *Lancet Infect Dis* 2009, doi:10.1016/S1473-3099(09)70069-6 | Abstract, Table 3 | Influenza A 1.4 days (1.3 to 1.5); 1.9 (1.8 to 2.0) without one experimental study | Citation fixed (was a serial-interval review); value matches the second figure |
 | Japanese Encephalitis | R0 | 2 | Assumption | None | | No source gives a value | Set from related values |
-| Japanese Encephalitis | Incubation (days) | 8.4 (8.4 to 8.4) | Checked against the database | epiparameterDB | Entry cited in the catalogue | Same value | Rebuilt from the database on 27 December 2026; identical |
-| Lassa fever | R0 | 1.2534 (1.1299 to 1.395) | Checked against the database | epireview (Lassa fever) | Parameter file | Median across 4 published estimates. | Rebuilt from the database on 27 December 2026; identical |
-| Lassa fever | Incubation (days) | 10 (5 to 18) | Checked against the database | epireview (Lassa fever) | Parameter file | Median across 3 published estimates. | Rebuilt from the database on 27 December 2026; identical |
+| Japanese Encephalitis | Incubation (days) | 8.4 (8.4 to 8.4) | Checked against the database | epiparameterDB | Entry cited in the catalogue | Same value | Rebuilt from the database on 28 December 2026; identical |
+| Lassa fever | R0 | 1.2534 (1.1299 to 1.395) | Checked against the database | epireview (Lassa fever) | Parameter file | Median across 4 published estimates. | Rebuilt from the database on 28 December 2026; identical |
+| Lassa fever | Incubation (days) | 10 (5 to 18) | Checked against the database | epireview (Lassa fever) | Parameter file | Median across 3 published estimates. | Rebuilt from the database on 28 December 2026; identical |
 | Malaria | R0 | 50 (1 to 3000) | Checked | Smith et al. *PLoS Biol* 2007;5:e42 | Abstract; Results | Around 1 to more than 3,000; median 115 (IQR 30 to 815) | Range matches. Value capped at 50, the interface's maximum; these models have no mosquitoes |
 | Malaria | Incubation (days) | 12 (7 to 30) | **Unverified** | Smith DL, McKenzie FE, Snow RW, Hay SI (cited) | | Not checked | Treat with care |
 | Marburg | R0 | 2 | Assumption | None | | No source gives a value | Set from related values |
-| Marburg | Incubation (days) | 7 (7 to 7) | Checked against the database | epiparameterDB | Entry cited in the catalogue | Same value | Rebuilt from the database on 27 December 2026; identical |
+| Marburg | Incubation (days) | 7 (7 to 7) | Checked against the database | epiparameterDB | Entry cited in the catalogue | Same value | Rebuilt from the database on 28 December 2026; identical |
 | Measles | R0 | 15 (12 to 18) | Checked | Guerra et al. *Lancet Infect Dis* 2017;17:e420-e428 | Abstract | 58 estimates from 18 studies; they vary more than the often cited 12 to 18 | Matches the textbook range the review discusses; 15 is its middle, not a value from the review |
 | Measles | Incubation (days) | 12.5 (7 to 21) | Checked | Lessler et al. *Lancet Infect Dis* 2009, doi:10.1016/S1473-3099(09)70069-6; CDC Pink Book (online edition) ch. 13 | Lessler: abstract, Table 3. Pink Book: Clinical Features | Lessler: median 12.5 days (11.8 to 13.3). Pink Book: 11 to 12 days to prodrome, 14 to rash (7 to 21) | Fixed from 13 |
 | Meningococcal disease | R0 | 1.4 (1 to 2.5) | **Unverified** | WHO fact sheet (cited) | | Not checked | Treat with care |
 | Meningococcal disease | Incubation (days) | 4 (1 to 10) | Checked | CDC Pink Book (online edition) ch. 14 | Clinical Features | Typically 3 to 4 days (1 to 10) | Lower end fixed from 2 to 1 |
-| MERS | R0 | 0.78 (0.38 to 0.91) | Checked against the database | epireview (MERS) | Parameter file | Median across 24 published estimates. | Rebuilt from the database on 27 December 2026; identical |
-| MERS | Incubation (days) | 6.185 (5.595 to 7.5) | Checked against the database | epireview (MERS) | Parameter file | Median across 34 published estimates. | Rebuilt from the database on 27 December 2026; identical |
+| MERS | R0 | 0.78 (0.38 to 0.91) | Checked against the database | epireview (MERS) | Parameter file | Median across 24 published estimates. | Rebuilt from the database on 28 December 2026; identical |
+| MERS | Incubation (days) | 6.185 (5.595 to 7.5) | Checked against the database | epireview (MERS) | Parameter file | Median across 34 published estimates. | Rebuilt from the database on 28 December 2026; identical |
 | Mpox | R0 | 2 | Assumption | None | | No source gives a value | Set from related values |
-| Mpox | Incubation (days) | 8.245 (5.6 to 16.76) | Checked against the database | epiparameterDB | Entry cited in the catalogue | Same value | Rebuilt from the database on 27 December 2026; identical |
+| Mpox | Incubation (days) | 8.245 (5.6 to 16.76) | Checked against the database | epiparameterDB | Entry cited in the catalogue | Same value | Rebuilt from the database on 28 December 2026; identical |
 | Mumps | R0 | 11 (10 to 12) | **Unverified** | Anderson RM, May RM (cited) | | Not checked | Treat with care |
 | Mumps | Incubation (days) | 17 (12 to 25) | Checked | CDC Pink Book (online edition) ch. 15 | Clinical Features | Usually 16 to 18 days (12 to 25) | Matches |
-| Nipah | R0 | 0.3317 (0.145 to 0.495) | Checked against the database | epireview (Nipah) | Parameter file | Median across 4 published estimates. | Rebuilt from the database on 27 December 2026; identical |
-| Nipah | Incubation (days) | 9.4 (4 to 13) | Checked against the database | epireview (Nipah) | Parameter file | Median across 17 published estimates. | Rebuilt from the database on 27 December 2026; identical |
+| Nipah | R0 | 0.3317 (0.145 to 0.495) | Checked against the database | epireview (Nipah) | Parameter file | Median across 4 published estimates. | Rebuilt from the database on 28 December 2026; identical |
+| Nipah | Incubation (days) | 9.4 (4 to 13) | Checked against the database | epireview (Nipah) | Parameter file | Median across 17 published estimates. | Rebuilt from the database on 28 December 2026; identical |
 | Norovirus | R0 | 2.5 (1.1 to 7.2) | Checked | Gaythorpe et al. *Epidemiol Infect* 2018, doi:10.1017/S0950268817002692 | Discussion | 1.1 to 7.2; population-based estimates around 2 | Range matches; 2.5 is this project's choice within it |
 | Norovirus | Incubation (days) | 1.2 (0.5 to 2) | Checked | Lee et al. *BMC Infect Dis* 2013;13:446 | Abstract | Median 1.2 days (1.1 to 1.2) | Citation fixed (Gaythorpe et al. give none); value matches |
 | Parainfluenza | R0 | 2 | Assumption | None | | No source gives a value | Set from related values |
-| Parainfluenza | Incubation (days) | 2.6 (2.6 to 2.6) | Checked against the database | epiparameterDB | Entry cited in the catalogue | Same value | Rebuilt from the database on 27 December 2026; identical; also matches Lessler et al. *Lancet Infect Dis* 2009, doi:10.1016/S1473-3099(09)70069-6, Table 3 |
+| Parainfluenza | Incubation (days) | 2.6 (2.6 to 2.6) | Checked against the database | epiparameterDB | Entry cited in the catalogue | Same value | Rebuilt from the database on 28 December 2026; identical; also matches Lessler et al. *Lancet Infect Dis* 2009, doi:10.1016/S1473-3099(09)70069-6, Table 3 |
 | Whooping cough | R0 | 14 (12 to 17) | **Unverified** | Anderson RM, May RM (cited) | | Not checked | Treat with care |
 | Whooping cough | Incubation (days) | 9 (4 to 21) | Checked | CDC Pink Book (online edition) ch. 16 | Clinical Features | Commonly 7 to 10 days (4 to 21) | Lower end fixed from 5 to 4 |
 | Plague | R0 | 2 | Assumption | None | | No source gives a value | Set from related values |
@@ -79,17 +79,17 @@ a range but not that number.
 | Polio | R0 | 6 (5 to 7) | **Unverified** | Anderson RM, May RM (cited) | | Not checked | Treat with care |
 | Polio | Incubation (days) | 10 (7 to 21) | Checked | CDC Pink Book (online edition) ch. 18 | Clinical Features | 3 to 6 days nonparalytic; usually 7 to 21 to paralysis; no average | Range matches; 10 is this project's choice |
 | Rhinovirus | R0 | 2 | Assumption | None | | No source gives a value | Set from related values |
-| Rhinovirus | Incubation (days) | 1.9 (1.9 to 1.9) | Checked against the database | epiparameterDB | Entry cited in the catalogue | Same value | Rebuilt from the database on 27 December 2026; identical; also matches Lessler et al. *Lancet Infect Dis* 2009, doi:10.1016/S1473-3099(09)70069-6, Table 3 |
+| Rhinovirus | Incubation (days) | 1.9 (1.9 to 1.9) | Checked against the database | epiparameterDB | Entry cited in the catalogue | Same value | Rebuilt from the database on 28 December 2026; identical; also matches Lessler et al. *Lancet Infect Dis* 2009, doi:10.1016/S1473-3099(09)70069-6, Table 3 |
 | Rift Valley | R0 | 2 | Assumption | None | | No source gives a value | Set from related values |
-| Rift Valley | Incubation (days) | 4 (4 to 4) | Checked against the database | epiparameterDB | Entry cited in the catalogue | Same value | Rebuilt from the database on 27 December 2026; identical |
+| Rift Valley | Incubation (days) | 4 (4 to 4) | Checked against the database | epiparameterDB | Entry cited in the catalogue | Same value | Rebuilt from the database on 28 December 2026; identical |
 | Rotavirus | R0 | 5 (2 to 10) | **Unverified** | WHO fact sheet (cited) | | Not checked | Treat with care |
 | Rotavirus | Incubation (days) | 2 (1 to 3) | Checked | Lee et al. *BMC Infect Dis* 2013;13:446 | Abstract | Median 2.0 days (1.4 to 2.4) | Citation fixed (was a WHO fact sheet); value matches |
 | Rsv | R0 | 2 | Assumption | None | | No source gives a value | Set from related values |
-| Rsv | Incubation (days) | 4.41 (4.4 to 4.41) | Checked against the database | epiparameterDB | Entry cited in the catalogue | Same value | Rebuilt from the database on 27 December 2026; identical; also matches Lessler et al. *Lancet Infect Dis* 2009, doi:10.1016/S1473-3099(09)70069-6, Table 3 |
+| Rsv | Incubation (days) | 4.41 (4.4 to 4.41) | Checked against the database | epiparameterDB | Entry cited in the catalogue | Same value | Rebuilt from the database on 28 December 2026; identical; also matches Lessler et al. *Lancet Infect Dis* 2009, doi:10.1016/S1473-3099(09)70069-6, Table 3 |
 | Rubella | R0 | 6.5 (6 to 7) | **Unverified** | Anderson RM, May RM (cited) | | Not checked | Treat with care |
 | Rubella | Incubation (days) | 14 (12 to 23) | Checked | CDC Pink Book (online edition) ch. 20 | Clinical Features | Average 14 days (12 to 23) | Fixed from 17 |
-| SARS (review) | R0 | 2.16 (0.54 to 2.65) | Checked against the database | epireview (SARS (review)) | Parameter file | Median across 27 published estimates. | Rebuilt from the database on 27 December 2026; identical |
-| SARS (review) | Incubation (days) | 5 (2.3 to 9) | Checked against the database | epireview (SARS (review)) | Parameter file | Median across 44 published estimates. | Rebuilt from the database on 27 December 2026; identical |
+| SARS (review) | R0 | 2.16 (0.54 to 2.65) | Checked against the database | epireview (SARS (review)) | Parameter file | Median across 27 published estimates. | Rebuilt from the database on 28 December 2026; identical |
+| SARS (review) | Incubation (days) | 5 (2.3 to 9) | Checked against the database | epireview (SARS (review)) | Parameter file | Median across 44 published estimates. | Rebuilt from the database on 28 December 2026; identical |
 | SARS (2003) | R0 | 2.7 (2.2 to 3.7) | Checked | Riley et al. *Science* 2003;300:1961-1966 | p. 1963 | 2.7 (95% CI 2.2 to 3.7), excluding superspreading events | Matches |
 | SARS (2003) | Incubation (days) | 4 (2 to 10) | Checked | Lessler et al. *Lancet Infect Dis* 2009, doi:10.1016/S1473-3099(09)70069-6 | Abstract, Table 3 | Median 4.0 days (3.6 to 4.4) | Fixed from 5.0 (Riley et al. give no number) |
 | Smallpox | R0 | 5 (3.5 to 6) | Checked | Gani, Leach. *Nature* 2001;414:748-751 | Abstract | Between 3.5 and 6 | Upper end fixed from 7 to 6 |
@@ -103,11 +103,31 @@ a range but not that number.
 | Chickenpox | R0 | 11 (10 to 12) | **Unverified** | Anderson RM, May RM (cited) | | Not checked | Treat with care |
 | Chickenpox | Incubation (days) | 14 (10 to 21) | Checked | CDC Pink Book (online edition) ch. 22 | Clinical Features | 14 to 16 days (10 to 21) | Matches |
 | West Nile | R0 | 2 | Assumption | None | | No source gives a value | Set from related values |
-| West Nile | Incubation (days) | 2.9 (2.6 to 10.8) | Checked against the database | epiparameterDB | Entry cited in the catalogue | Same value | Rebuilt from the database on 27 December 2026; identical |
+| West Nile | Incubation (days) | 2.9 (2.6 to 10.8) | Checked against the database | epiparameterDB | Entry cited in the catalogue | Same value | Rebuilt from the database on 28 December 2026; identical |
 | Yellow Fever | R0 | 2 | Assumption | None | | No source gives a value | Set from related values |
-| Yellow Fever | Incubation (days) | 4.4 (4.4 to 4.4) | Checked against the database | epiparameterDB | Entry cited in the catalogue | Same value | Rebuilt from the database on 27 December 2026; identical |
-| Zika | R0 | 1.9472 (1.59 to 2.37) | Checked against the database | epireview (Zika) | Parameter file | Median across 125 published estimates. | Rebuilt from the database on 27 December 2026; identical |
-| Zika | Incubation (days) | 6 (4.395 to 8.5) | Checked against the database | epireview (Zika) | Parameter file | Median across 8 published estimates. | Rebuilt from the database on 27 December 2026; identical |
+| Yellow Fever | Incubation (days) | 4.4 (4.4 to 4.4) | Checked against the database | epiparameterDB | Entry cited in the catalogue | Same value | Rebuilt from the database on 28 December 2026; identical |
+| Zika | R0 | 1.9472 (1.59 to 2.37) | Checked against the database | epireview (Zika) | Parameter file | Median across 125 published estimates. | Rebuilt from the database on 28 December 2026; identical |
+| Zika | Incubation (days) | 6 (4.395 to 8.5) | Checked against the database | epireview (Zika) | Parameter file | Median across 8 published estimates. | Rebuilt from the database on 28 December 2026; identical |
+
+## Every value
+
+The same statuses for all values in the catalogue, by quantity. The Diseases page shows each
+value's status. Every value from epireview and epiparameterDB was rebuilt from the databases
+on 28 December 2026 with identical results.
+
+| Quantity | Checked | Checked against the database | Assumption | Unverified |
+| --- | --- | --- | --- | --- |
+| incubation period | 15 | 19 | 6 | 5 |
+| latent period | 0 | 2 | 20 | 23 |
+| infectious period | 0 | 3 | 19 | 23 |
+| r0 | 13 | 6 | 15 | 11 |
+| cfr | 0 | 6 | 16 | 23 |
+| asymptomatic fraction | 0 | 0 | 22 | 23 |
+| dispersion k | 0 | 7 | 14 | 24 |
+| vaccine efficacy | 0 | 0 | 23 | 22 |
+| immunity years | 0 | 0 | 23 | 22 |
+| serial interval | 0 | 7 | 0 | 0 |
+| **All** | **28** | **50** | **158** | **176** |
 
 ## Other corrections
 

@@ -17,6 +17,7 @@ from functools import cache
 from pathlib import Path
 
 FILE = Path(__file__).parent / "catalog.json"
+EVIDENCE = ("curated", "systematic review", "published study", "assumption")
 #: Quantities a simulation needs, with the range the interface allows.
 FIELDS = {
     "r0": (0.1, 50.0, "Basic reproduction number"),
@@ -72,16 +73,72 @@ class Disease:
             return np.clip(curve, 0, 1)
         return np.full(a.shape, float(new or 0.0))
 
+    def checks(self) -> dict:
+        """The check status of each value (see ``epiloom.diseases.checks``)."""
+        from .checks import status
+
+        return {f: status(self.key, f, p) for f, p in self.parameters.items()}
+
     def to_dict(self) -> dict:
         return {"key": self.key, "name": self.name, "pathogen": self.pathogen, "route": self.route,
                 "route_description": self.route_description, "notes": self.notes,
                 "person_to_person": self.person_to_person, "parameters": self.parameters,
-                "severity_by_age": self.severity_by_age}
+                "checks": self.checks(), "severity_by_age": self.severity_by_age}
+
+
+ROUTES = ("respiratory", "contact", "faecal_oral", "vector", "sexual", "animal")
+NEEDED = ("r0", "latent_period", "infectious_period", "incubation_period")
+
+
+def problems(entry: dict) -> list[str]:
+    """Everything wrong with one catalogue entry; empty when it can be used.
+
+    Every value needs a source and an evidence level. A value marked as coming from a source must
+    name it; an assumption must say so. Values must sit inside the range the interface allows and
+    inside their own low and high. See docs/ADDING_A_DISEASE.md.
+    """
+    out = []
+    key = entry.get("key") or "(no key)"
+    for f in ("key", "name", "route", "route_description", "parameters"):
+        if not entry.get(f):
+            out.append(f"{key}: '{f}' is missing.")
+    if entry.get("route") and entry["route"] not in ROUTES:
+        out.append(f"{key}: route '{entry['route']}' is not one of {', '.join(ROUTES)}.")
+    params = entry.get("parameters") or {}
+    for f in NEEDED:
+        if f not in params:
+            out.append(f"{key}: '{f}' is missing; every disease needs {', '.join(NEEDED)}.")
+    for f, p in params.items():
+        where = f"{key}.{f}"
+        if not isinstance(p, dict):
+            out.append(f"{where}: must be an object with value, low, high, source and evidence.")
+            continue
+        ev, src = p.get("evidence"), (p.get("source") or "").strip()
+        if ev not in EVIDENCE:
+            out.append(f"{where}: evidence must be one of {', '.join(EVIDENCE)}.")
+        if not src:
+            out.append(f"{where}: has no source. Cite where the number comes from, or mark it "
+                       "as an assumption and say how it was set.")
+        elif ev != "assumption" and src.startswith("No value for this was found"):
+            out.append(f"{where}: says no value was found but is not marked as an assumption.")
+        v, lo, hi = p.get("value"), p.get("low"), p.get("high")
+        if f in FIELDS and v is not None:
+            a, b, _ = FIELDS[f]
+            if not a <= v <= b:
+                out.append(f"{where}: {v} is outside {a} to {b}.")
+        if lo is not None and hi is not None and lo > hi:
+            out.append(f"{where}: low {lo} is above high {hi}.")
+        if v is not None and lo is not None and hi is not None and not lo <= v <= hi:
+            out.append(f"{where}: {v} is outside its own range {lo} to {hi}.")
+    return out
 
 
 @cache
 def _catalog() -> dict:
     raw = json.loads(FILE.read_text(encoding="utf-8"))
+    bad = [x for d in raw["diseases"] for x in problems(d)]
+    if bad:
+        raise ValueError("The disease catalogue has entries that cannot be used:\n" + "\n".join(bad))
     return {"warning": raw["warning"], "sources": raw["sources"],
             "diseases": {d["key"]: Disease(**d) for d in raw["diseases"]}}
 
@@ -100,9 +157,6 @@ def get_disease(key: str) -> Disease:
     except KeyError:
         raise ValueError(f"Unknown disease '{key}'. There are {len(_catalog()['diseases'])} in the "
                          "catalogue; see /api/diseases.") from None
-
-
-EVIDENCE = ("curated", "systematic review", "published study", "assumption")
 
 
 def evidence_counts() -> dict:

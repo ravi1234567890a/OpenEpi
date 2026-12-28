@@ -98,6 +98,8 @@ summary { cursor: pointer; font-weight: 550; color: var(--accent) } details ul {
 .tag { font-size: .78rem; padding: .1rem .4rem; border: 1px solid var(--line); white-space: nowrap }
 .tag.systematic-review, .tag.published { border-color: var(--real); color: var(--real) }
 .tag.assumption { border-color: var(--warn); color: var(--warn) }
+.tag.check-checked, .tag.check-database { border-color: var(--real); color: var(--real) }
+.tag.check-assumption, .tag.check-unverified { border-color: var(--warn); color: var(--warn) }
 td.source { font-size: .82rem; color: var(--soft); min-width: 18rem }
 .changed { color: var(--accent); font-style: normal; font-weight: 400; font-size: .8rem }
 .spread .globe.small { position: relative; height: 32rem; border-radius: 2px }
