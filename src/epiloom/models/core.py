@@ -41,6 +41,15 @@ class Reaction:
     infection: bool = False
     #: True when the event is a birth/import, so no compartment is depleted by it.
     source: bool = False
+    #: The compartment this reaction ends a stay in, when its rate is (share) x compartment /
+    #: (mean time there). Splitting that compartment into gamma-shaped steps needs to know this.
+    leaves: str = ""
+    #: How strongly an infection reaction follows control measures: 1 fully, 0 not at all. Lets
+    #: places respond differently to the same measure.
+    response: float = 1.0
+    #: True when the infection is of a vector (a mosquito), not a person. It still counts for R0
+    #: but not in the count of infections.
+    vector: bool = False
 
 
 @dataclass(frozen=True)
@@ -85,6 +94,17 @@ class CompartmentModel:
     strata: tuple[tuple[str, str], ...] = ()
     #: Extra check on a complete set of parameters; raises ValueError when they do not fit together.
     check: Callable[[Mapping[str, float]], None] | None = None
+    #: Named running totals of reactions (for example hospital admissions), reported by
+    #: ``simulate`` alongside infections and cases.
+    counters: Mapping[str, tuple[str, ...]] = field(default_factory=dict)
+    #: Days on which rates jump (a campaign starting, say), given the parameters. The solver
+    #: restarts there to stay accurate.
+    switches: Callable[[Mapping[str, float]], Sequence[float]] | None = None
+    #: Where people who start immune go: susceptible compartment -> recovered compartment.
+    immune_map: Mapping[str, str] | None = None
+    #: The compartments that hold people, when some do not (mosquitoes, say). Empty means all.
+    #: ``N`` counts only these.
+    people: tuple[str, ...] = ()
 
     @property
     def shown(self) -> tuple[str, ...]:
@@ -150,7 +170,11 @@ class CompartmentModel:
         if np.any(imm > 0) and not self.has("R"):
             raise ValueError(f"{self.key} has no recovered compartment, so nobody can start immune.")
         susceptible = self.susceptible(p)
-        if "R" in self.compartments:
+        if self.immune_map is not None:
+            for c, share in susceptible.items():
+                if c in self.immune_map:
+                    state[self.compartments.index(self.immune_map[c])] += immune * share
+        elif "R" in self.compartments:
             state[self.compartments.index("R")] += immune
         elif "R" in self.groups:
             # Immunity is spread over the groups in the same shares as susceptibility, so the
@@ -163,13 +187,38 @@ class CompartmentModel:
             state[self.compartments.index(c)] += i0 * share
         return state
 
-    def rates(self, state: np.ndarray, params: Mapping[str, float], modifier=1.0) -> np.ndarray:
+    def values(self, state, t=None) -> dict:
+        """The state as a dictionary that rate functions read: every compartment, every group's
+        total, ``N`` (everyone alive) and ``t`` (the day, or None for "no particular day", which
+        R0 uses so that seasons and campaigns do not change it)."""
         x = dict(zip(self.compartments, state))
+        for g, cs in self.groups.items():
+            if g not in x:
+                x[g] = sum(x[c] for c in cs)
         # Deceased people no longer mix, so they are left out of the contact denominator.
-        x["N"] = sum(v for c, v in zip(self.compartments, state) if c != "D")
+        x["N"] = sum(v for c, v in zip(self.compartments, state)
+                     if not is_dead(c) and (not self.people or c in self.people))
+        x["t"] = t
+        return x
+
+    def rates(self, state: np.ndarray, params: Mapping[str, float], modifier=1.0,
+              t=None) -> np.ndarray:
+        x = self.values(state, t)
         return np.array([
-            r.rate(x, params) * (modifier if r.infection else 1.0) for r in self.reactions
+            r.rate(x, params) * (_respond(modifier, r.response) if r.infection else 1.0)
+            for r in self.reactions
         ])
+
+
+def is_dead(compartment: str) -> bool:
+    """Deaths are kept in D, or in D with a group suffix such as D_a0."""
+    return compartment == "D" or compartment.startswith("D_")
+
+
+def _respond(modifier, response):
+    if response == 1.0:
+        return modifier
+    return 1.0 - response * (1.0 - modifier)
 
 
 @dataclass
@@ -183,6 +232,8 @@ class Trajectory:
     cumulative_infections: np.ndarray
     cumulative_cases: np.ndarray
     groups: Mapping[str, tuple[str, ...]] = field(default_factory=dict)
+    #: Running totals named by the model's counters, (time,) or (time, batch) each.
+    counts: Mapping[str, np.ndarray] = field(default_factory=dict)
 
     def __getitem__(self, compartment: str) -> np.ndarray:
         """One compartment, or the sum of a group of them (such as all infectious stages)."""
@@ -222,17 +273,21 @@ def simulate(
     if times.ndim != 1 or len(times) < 2 or np.any(np.diff(times) <= 0):
         raise ValueError("Times must be strictly increasing, with at least two values.")
     s = model.stoichiometry
-    inf = np.array([r.infection for r in model.reactions], dtype=float)
+    inf = np.array([r.infection and not r.vector for r in model.reactions], dtype=float)
     case = np.array([r.name in model.case_reactions for r in model.reactions], dtype=float)
-    # Two extra equations count infections and cases, so incidence is integrated, not differenced
-    # from a compartment that also loses people.
-    full = np.vstack([s, inf, case])
-    y0 = np.concatenate([state0, np.zeros((2,) + state0.shape[1:])])
+    names = [r.name for r in model.reactions]
+    counters = [np.array([n in members for n in names], dtype=float)
+                for members in model.counters.values()]
+    # Extra equations count infections, cases and the model's own counters, so incidence is
+    # integrated, not differenced from a compartment that also loses people.
+    full = np.vstack([s, inf, case, *counters])
+    y0 = np.concatenate([state0, np.zeros((full.shape[0] - len(state0),) + state0.shape[1:])])
     n = len(model.compartments)
 
     # Integrating piecewise between switches keeps the solver accurate across the jumps.
-    breaks = sorted({b for i in interventions for b in (i.start, i.end)
-                     if times[0] < b < times[-1]})
+    own = model.switches(p) if model.switches is not None else ()
+    breaks = sorted({float(b) for i in interventions for b in (i.start, i.end)} | set(map(float, own)))
+    breaks = [b for b in breaks if times[0] < b < times[-1]]
     edges = [times[0], *breaks, times[-1]]
     out = np.empty((len(times),) + y0.shape)
     out[0] = y0
@@ -240,13 +295,14 @@ def simulate(
     for a, b in zip(edges[:-1], edges[1:]):
         mod = transmission_modifier(interventions, a)
 
-        def rhs(_t, y, mod=mod):
-            return full @ model.rates(y[:n], p, mod)
+        def rhs(t, y, mod=mod):
+            return full @ model.rates(y[:n], p, mod, t)
 
         idx = np.where((times > a) & (times <= b))[0]
         grid = np.unique(np.concatenate([[a], times[idx], [b]]))
         seg = integrate(rhs, y, grid, method=method, dt=dt, rtol=rtol, atol=atol)
         out[idx] = seg[np.searchsorted(grid, times[idx])]
         y = seg[-1]
+    counts = {k: out[:, n + 2 + j] for j, k in enumerate(model.counters)}
     return Trajectory(model.key, times, out[:, :n], model.compartments, out[:, n], out[:, n + 1],
-                      model.groups)
+                      model.groups, counts)

@@ -40,7 +40,7 @@ There are no user accounts, so do not put it on the open internet as it is.
 | Growth | Growth rate and R from a growth rate (gamma and SEIR forms), delay distributions fitted to interval-censored data, and nowcasts for reporting delay |
 | Calculators | Sample size, herd immunity and final size, screening tests and Rogan-Gladen correction, age-standardised rates (direct and indirect) |
 | Diseases | 45 diseases with their starting values, each marked by where it came from, and all of them editable |
-| Models | Ten compartmental models (SIR, SEIR, SEIR with realistic stage lengths, SEIR by age, SEIRD, SEIAR, SIRS, SIS, births and deaths, two activity groups), with control measures and random runs |
+| Models | Eleven compartmental models (SIR, SEIR, SEIR with realistic stage lengths, SEIR by age, SEIRD, SEIAR, SIRS, SIS, births and deaths, two activity groups, mosquitoes), with control measures and random runs. Any of them can add gamma-shaped stages, eight age bands mixing as the POLYMOD survey measured, regions linked by travel, hospitals with limited beds, vaccination with fading protection, fading immunity, seasons, and people cutting contacts when cases rise |
 | Networks | Spread on random, small-world and hub-dominated contact networks, with targeted vaccination |
 | Data | Six historical outbreaks and 196 countries, plus checked CSV import |
 | Fit | Maximum likelihood with profile intervals, and Bayesian fits with convergence checks |
@@ -159,8 +159,7 @@ See [docs/METHODS.md](docs/METHODS.md) for the methods and their limits, [ROADMA
 
 ## Next steps
 
-Hospital data, the revised-data problem in forecasting, and a manuscript. Age structure and gamma-shaped
-stage lengths are now in the compartmental models; fitting with them is the next check to make.
+The improvement list and what is done are in [ROADMAP.md](ROADMAP.md).
 
 ## Credits
 
@@ -169,7 +168,8 @@ plus values read from the literature by hand and cited in the catalogue. Populat
 projected: UN World Population Prospects 2024 (CC BY 3.0 IGO). Household sizes: UN Population
 Division 2019, via covasim (MIT). Airline routes: OpenFlights (ODbL 1.0; see
 [LICENSE-flights.txt](src/epiloom/data/files/LICENSE-flights.txt)). Income and life expectancy: Our
-World in Data (CC BY 4.0). COVID-19 cases: Johns Hopkins University CSSE (CC BY 4.0). Historical outbreaks: the `outbreaks` R package (MIT) and
+World in Data (CC BY 4.0). Age contacts: POLYMOD (Mossong et al. 2008; data CC BY-NC 4.0, so
+that one file may not be used commercially), via socialmixr (MIT). COVID-19 cases: Johns Hopkins University CSSE (CC BY 4.0). Historical outbreaks: the `outbreaks` R package (MIT) and
 the papers cited with each dataset. Earth imagery: NASA, via `three-globe`
 ([details](frontend/public/textures/SOURCES.md)). Checksums of the bundled outbreak files and their
 sources: [docs/DATA_CHECKSUMS.md](docs/DATA_CHECKSUMS.md).

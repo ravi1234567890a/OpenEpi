@@ -7,17 +7,26 @@ code, such as an outside reviewer, and cannot be finished from here.
 ## 1. Model realism (from the Known limits section)
 
 - [ ] Add travel between regions. The person-by-person model has no movement inside a country. Add commuting or travel matrices so spread can jump between cities.
+  *Progress: every compartmental model can now be split into regions linked by a travel matrix (given, or a gravity model). The person-by-person model still has no travel.*
 - [ ] Add provinces or cities to the country model. It treats each country as one mixing pool, which hides local outbreaks.
-- [ ] Add hospitals and capacity. Hospital beds and ICU limits are the main reason many outbreaks are managed, and the models can't show them.
-- [ ] Add behaviour that changes over time. Let people reduce contact when cases rise, so the model can show a feedback loop instead of fixed numbers.
+- [x] Add hospitals and capacity. Hospital beds and ICU limits are the main reason many outbreaks are managed, and the models can't show them.
+  *Done for every compartmental model: wards and intensive care with limited beds, and higher fatality without a bed (values are assumptions you set).*
+- [x] Add behaviour that changes over time. Let people reduce contact when cases rise, so the model can show a feedback loop instead of fixed numbers.
+  *Done for every compartmental model: contacts fall as illness becomes common (Weitz et al. 2020 style).*
 - [ ] Add vector-borne diseases. Malaria, dengue and Zika need mosquito populations. Right now those diseases are in the catalogue but can't be modeled properly.
-- [ ] Add real age structure to every model. Only "SEIR by age" has age groups, and only three of them, with assumed mixing. Use real contact matrices (for example, from POLYMOD) and more age bands.
-- [ ] Use gamma-shaped stage lengths in every compartmental model. Most still use exponential stage lengths. The README says this is the next check to make.
+  *Progress: "SEIR with mosquitoes" (Ross-Macdonald) is in, with illustrative values. Still to do: link malaria, dengue and Zika in the catalogue to it, with sourced mosquito values.*
+- [x] Add real age structure to every model. Only "SEIR by age" has age groups, and only three of them, with assumed mixing. Use real contact matrices (for example, from POLYMOD) and more age bands.
+  *Done: any compartmental model can be split into eight ten-year bands with the country's population (UN WPP) and POLYMOD contacts (CC BY-NC 4.0). Not for the mosquito model yet.*
+- [x] Use gamma-shaped stage lengths in every compartmental model. Most still use exponential stage lengths. The README says this is the next check to make.
+  *Done: any latent or infectious stage of any model can be split into steps; checked against the hand-written staged SEIR.*
 - [ ] Model errors that persist from week to week. Case counts are treated as independent, which overstates how precise the fits are.
 - [ ] Allow heterogeneous response. Scenarios assume every place responds the same way. Let users set different response levels by region.
+  *Progress: regions in the compartmental models can each follow measures to their own degree. The Scenarios page still uses one response.*
 - [ ] Replace the approximations. Farrington-style detection and quasi-Poisson growth intervals are noted as approximations. Replace them with the exact methods, or show how far off they are.
-- [ ] Add vaccination with waning. The catalogue has vaccine efficacy and immunity duration, but the models should be able to run a vaccination campaign with immunity that fades over time.
-- [ ] Add seasonal forcing. Influenza, measles and RSV have clear seasonal patterns that the models ignore.
+- [x] Add vaccination with waning. The catalogue has vaccine efficacy and immunity duration, but the models should be able to run a vaccination campaign with immunity that fades over time.
+  *Done for every model with an S compartment: a campaign with a leaky vaccine whose protection fades.*
+- [x] Add seasonal forcing. Influenza, measles and RSV have clear seasonal patterns that the models ignore.
+  *Done for every compartmental model (yearly cosine). The country model already had it.*
 
 ## 2. Parameter sources and evidence
 

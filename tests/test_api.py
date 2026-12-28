@@ -22,7 +22,7 @@ def client(tmp_path):
 def test_catalogue(client):
     assert client.get("/api/health").json()["ok"]
     models = {m["key"]: m for m in client.get("/api/models").json()["models"]}
-    assert len(models) == 10
+    assert len(models) == 11
     # Stages and age groups are shown as S, E, I and R, so the interface treats them like SEIR.
     assert models["seir_gamma"]["compartments"] == models["seir_age"]["compartments"] == [
         "S", "E", "I", "R"]

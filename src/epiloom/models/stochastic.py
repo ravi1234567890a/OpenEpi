@@ -18,7 +18,7 @@ def _setup(model, params, state0, times):
     # Rounding must not create or lose people.
     x[0] += np.rint(np.sum(state0)) - np.sum(x)
     times = np.asarray(times, dtype=float)
-    inf = np.array([r.infection for r in model.reactions])
+    inf = np.array([r.infection and not r.vector for r in model.reactions])
     case = np.array([r.name in model.case_reactions for r in model.reactions])
     return model.complete(params), x, times, inf, case
 
@@ -32,10 +32,11 @@ def gillespie(model: CompartmentModel, params: Mapping[str, float], state0, time
     change = model.stoichiometry.T
     states = np.empty((len(times), len(x)))
     ci, cc = np.empty(len(times)), np.empty(len(times))
-    switches = sorted({b for i in interventions for b in (i.start, i.end)})
+    switches = sorted({b for i in interventions for b in (i.start, i.end)}
+                      | set(map(float, model.switches(p) if model.switches else ())))
     t, k, n_inf, n_case, events = times[0], 0, 0, 0, 0
     while k < len(times):
-        rates = model.rates(x, p, transmission_modifier(interventions, t))
+        rates = model.rates(x, p, transmission_modifier(interventions, t), t)
         total = rates.sum()
         next_t = t + rng.exponential(1 / total) if total > 0 else np.inf
         # Rates jump when an intervention switches, so restart the clock there. This is exact
@@ -71,14 +72,16 @@ def chain_binomial(model: CompartmentModel, params: Mapping[str, float], state0,
     source = [next((model.compartments.index(c) for c, d in r.change.items() if d < 0), None)
               for r in model.reactions]
     states = np.empty((len(times), len(x), runs))
-    counts = np.zeros((2, runs))
-    cum = np.zeros((len(times), 2, runs))
+    names = [r.name for r in model.reactions]
+    tally = [np.array([n in m for n in names]) for m in model.counters.values()]
+    counts = np.zeros((2 + len(tally), runs))
+    cum = np.zeros((len(times), 2 + len(tally), runs))
     states[0] = x
     for k, (a, b) in enumerate(zip(times[:-1], times[1:]), start=1):
         steps = max(1, int(np.ceil((b - a) / dt - 1e-9)))
         h = (b - a) / steps
         for s in range(steps):
-            rates = model.rates(x, p, transmission_modifier(interventions, a + s * h))
+            rates = model.rates(x, p, transmission_modifier(interventions, a + s * h), a + s * h)
             events = np.zeros((len(source), runs))
             for c in range(len(x)):
                 js = [j for j, src in enumerate(source) if src == c]
@@ -104,7 +107,9 @@ def chain_binomial(model: CompartmentModel, params: Mapping[str, float], state0,
             x = x + change @ events
             counts[0] += events[inf].sum(axis=0)
             counts[1] += events[case].sum(axis=0)
+            for i, m in enumerate(tally):
+                counts[2 + i] += events[m].sum(axis=0)
         states[k] = x
         cum[k] = counts
     return Trajectory(model.key, times, states, model.compartments, cum[:, 0], cum[:, 1],
-                      model.groups)
+                      model.groups, {k: cum[:, 2 + i] for i, k in enumerate(model.counters)})

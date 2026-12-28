@@ -45,8 +45,12 @@ function Sim({ r }: { r: SimResult }) {
       <Plot title="People in each state" x="Day" y="People" traces={states} />
       <Plot title="New cases per day" x="Day" y="New cases" traces={cases}
         note={st && `In ${pct(st.died_out)} of ${st.runs} random runs the outbreak stayed under a tenth of the predicted size. The equations cannot show that, because they only describe the average of a large outbreak.`} />
+      {r.hospital && <Plot title="Hospital patients against beds" x="Day" y="Patients" traces={(c: Colors) => [
+        line(r.t, r.hospital!.ward, 'On wards', c.orange), line(r.t, r.t.map(() => r.hospital!.ward_beds), 'Ward beds', c.orange, { line: { dash: 'dash', color: c.orange, width: 1.5 } }),
+        line(r.t, r.hospital!.icu, 'In intensive care', c.violet), line(r.t, r.t.map(() => r.hospital!.icu_beds), 'Intensive care beds', c.violet, { line: { dash: 'dash', color: c.violet, width: 1.5 } })]}
+        note={`${num(r.hospital.admissions)} admissions and ${num(r.hospital.deaths)} deaths in hospital. Wards were over capacity on ${r.hospital.days_over_ward_beds} days and intensive care on ${r.hospital.days_over_icu_beds}. The hospital values are assumptions you set.`} />}
       {r.by_group && <section>
-        <h3>By age group</h3>
+        <h3>By group</h3>
         <div className="scroll" tabIndex={0}><table>
           <thead><tr><th>Group</th><th>People</th><th>Ever infected</th><th>Most ill on day</th></tr></thead>
           <tbody>{r.by_group.map((g) => <tr key={g.label}><th scope="row">{g.label}</th>

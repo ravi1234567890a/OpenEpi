@@ -7,6 +7,11 @@ export interface Model {
   parameters: Parameter[]; reactions: { name: string; change: Record<string, number>; infection: boolean }[]
 }
 export interface Models { models: Model[]; extras: Record<string, string> }
+/** A model built with additions (POST /api/structure). */
+export interface ModelInfo {
+  key: string; compartments: string[]; size: number; groups: { label: string; key: string }[]
+  parameters: Parameter[]; assumptions: string[]
+}
 export interface DatasetInfo {
   key: string; name: string; disease: string; place: string; kind: 'incidence' | 'prevalence'
   interval: number; population: number; citation: string; notes: string
@@ -27,6 +32,9 @@ export interface SimResult {
   totals: { infections: number; cases: number; attack_rate: number; peak_day: number; peak_new_cases: number; deaths: Num }
   stochastic?: { runs: number; new_cases: Bands; examples: number[][]; final_infections: number[]; died_out: number }
   by_group?: { label: string; people: number; attack_rate: number; peak_day: number }[]
+  counts?: Record<string, number[]>
+  hospital?: { ward: number[]; icu: number[]; ward_beds: number; icu_beds: number; days_over_ward_beds: number
+    days_over_icu_beds: number; admissions: number; deaths: number }
 }
 export interface Profile { name: string; low: Num; high: Num; threshold: number; values: number[]; log_likelihood: number[] }
 export interface PostSummary { median: number; low: number; high: number; rhat: number; ess: number }

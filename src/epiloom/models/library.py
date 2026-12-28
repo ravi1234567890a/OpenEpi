@@ -32,7 +32,7 @@ SIR = CompartmentModel(
     "sir", "SIR", "Susceptible, infectious, recovered. The baseline epidemic model.",
     ("S", "I", "R"), ("I",), (_BETA, _INF),
     (Reaction("infection", _infect, {"S": -1, "I": 1}, infection=True),
-     Reaction("recovery", _recover, {"I": -1, "R": 1})),
+     Reaction("recovery", _recover, {"I": -1, "R": 1}, leaves="I")),
     ("infection",), {"I": 1.0},
     assumptions=(_MIXING, _EXP, _CLOSED, "Recovery gives permanent immunity.",
                  "People are infectious as soon as they are infected."),
@@ -42,7 +42,7 @@ SIS = CompartmentModel(
     "sis", "SIS", "Recovery gives no immunity, so infection can settle at a steady level.",
     ("S", "I"), ("I",), (_BETA, _INF),
     (Reaction("infection", _infect, {"S": -1, "I": 1}, infection=True),
-     Reaction("recovery", _recover, {"I": -1, "S": 1})),
+     Reaction("recovery", _recover, {"I": -1, "S": 1}, leaves="I")),
     ("infection",), {"I": 1.0},
     assumptions=(_MIXING, _EXP, _CLOSED, "Recovery gives no immunity."),
 )
@@ -51,8 +51,9 @@ SIRS = CompartmentModel(
     "sirs", "SIRS", "SIR with immunity that wears off, which allows repeated waves.",
     ("S", "I", "R"), ("I",), (_BETA, _INF, _WANE),
     (Reaction("infection", _infect, {"S": -1, "I": 1}, infection=True),
-     Reaction("recovery", _recover, {"I": -1, "R": 1}),
-     Reaction("waning", lambda x, p: x["R"] / p["immunity_duration"], {"R": -1, "S": 1})),
+     Reaction("recovery", _recover, {"I": -1, "R": 1}, leaves="I"),
+     Reaction("waning", lambda x, p: x["R"] / p["immunity_duration"], {"R": -1, "S": 1},
+              leaves="R")),
     ("infection",), {"I": 1.0},
     assumptions=(_MIXING, _EXP, _CLOSED, "Immunity is complete until it is lost."),
 )
@@ -61,8 +62,8 @@ SEIR = CompartmentModel(
     "seir", "SEIR", "Adds an exposed stage: infected, but not yet infectious.",
     ("S", "E", "I", "R"), ("E", "I"), (_BETA, _INC, _INF),
     (Reaction("infection", _infect, {"S": -1, "E": 1}, infection=True),
-     Reaction("onset", _progress, {"E": -1, "I": 1}),
-     Reaction("recovery", _recover, {"I": -1, "R": 1})),
+     Reaction("onset", _progress, {"E": -1, "I": 1}, leaves="E"),
+     Reaction("recovery", _recover, {"I": -1, "R": 1}, leaves="I")),
     ("onset",), {"I": 1.0},
     assumptions=(_MIXING, _EXP, _CLOSED, "Recovery gives permanent immunity.",
                  "Symptoms begin when infectiousness begins."),
@@ -74,9 +75,11 @@ SEIRD = CompartmentModel(
     (_BETA, _INC, _INF,
      Parameter("fatality", 0.02, 0.0, 1.0, "Share of infections that are fatal")),
     (Reaction("infection", _infect, {"S": -1, "E": 1}, infection=True),
-     Reaction("onset", _progress, {"E": -1, "I": 1}),
-     Reaction("recovery", lambda x, p: (1 - p["fatality"]) * _recover(x, p), {"I": -1, "R": 1}),
-     Reaction("death", lambda x, p: p["fatality"] * _recover(x, p), {"I": -1, "D": 1})),
+     Reaction("onset", _progress, {"E": -1, "I": 1}, leaves="E"),
+     Reaction("recovery", lambda x, p: (1 - p["fatality"]) * _recover(x, p), {"I": -1, "R": 1},
+              leaves="I"),
+     Reaction("death", lambda x, p: p["fatality"] * _recover(x, p), {"I": -1, "D": 1},
+              leaves="I")),
     ("onset",), {"I": 1.0},
     assumptions=(_MIXING, _EXP, "No births, unrelated deaths or migration.",
                  "Deaths happen at the same pace as recoveries.", "The dead do not transmit."),
@@ -93,10 +96,13 @@ SEIAR = CompartmentModel(
               lambda x, p: p["beta"] * x["S"]
               * (x["I"] + p["relative_infectiousness"] * x["A"]) / x["N"],
               {"S": -1, "E": 1}, infection=True),
-     Reaction("onset", lambda x, p: (1 - p["asymptomatic"]) * _progress(x, p), {"E": -1, "I": 1}),
-     Reaction("silent", lambda x, p: p["asymptomatic"] * _progress(x, p), {"E": -1, "A": 1}),
-     Reaction("recovery", _recover, {"I": -1, "R": 1}),
-     Reaction("silent_recovery", lambda x, p: x["A"] / p["infectious_period"], {"A": -1, "R": 1})),
+     Reaction("onset", lambda x, p: (1 - p["asymptomatic"]) * _progress(x, p), {"E": -1, "I": 1},
+              leaves="E"),
+     Reaction("silent", lambda x, p: p["asymptomatic"] * _progress(x, p), {"E": -1, "A": 1},
+              leaves="E"),
+     Reaction("recovery", _recover, {"I": -1, "R": 1}, leaves="I"),
+     Reaction("silent_recovery", lambda x, p: x["A"] / p["infectious_period"], {"A": -1, "R": 1},
+              leaves="A")),
     ("onset",), {"I": 1.0},
     assumptions=(_MIXING, _EXP, _CLOSED, "Only symptomatic infections are reported as cases."),
 )
@@ -107,7 +113,7 @@ SIR_DEMOGRAPHY = CompartmentModel(
     ("S", "I", "R"), ("I",),
     (_BETA, _INF, Parameter("lifespan", 70.0, 1.0, 100.0, "Mean lifespan", "years")),
     (Reaction("infection", _infect, {"S": -1, "I": 1}, infection=True),
-     Reaction("recovery", _recover, {"I": -1, "R": 1}),
+     Reaction("recovery", _recover, {"I": -1, "R": 1}, leaves="I"),
      Reaction("birth", lambda x, p: x["N"] / (365.25 * p["lifespan"]), {"S": 1}, source=True),
      Reaction("death_s", lambda x, p: x["S"] / (365.25 * p["lifespan"]), {"S": -1}),
      Reaction("death_i", lambda x, p: x["I"] / (365.25 * p["lifespan"]), {"I": -1}),
@@ -141,8 +147,10 @@ SIR_TWO_GROUP = CompartmentModel(
               {"Sh": -1, "Ih": 1}, infection=True),
      Reaction("infection_low", lambda x, p: _group_activity(p)[1] * x["Sl"] * _group_force(x, p),
               {"Sl": -1, "Il": 1}, infection=True),
-     Reaction("recovery_high", lambda x, p: x["Ih"] / p["infectious_period"], {"Ih": -1, "R": 1}),
-     Reaction("recovery_low", lambda x, p: x["Il"] / p["infectious_period"], {"Il": -1, "R": 1})),
+     Reaction("recovery_high", lambda x, p: x["Ih"] / p["infectious_period"], {"Ih": -1, "R": 1},
+              leaves="Ih"),
+     Reaction("recovery_low", lambda x, p: x["Il"] / p["infectious_period"], {"Il": -1, "R": 1},
+              leaves="Il")),
     ("infection_high", "infection_low"), {"Il": 1.0},
     susceptible=lambda p: {"Sh": p["high_fraction"], "Sl": 1 - np.asarray(p["high_fraction"])},
     assumptions=("Contacts are proportionate to activity.", _EXP, _CLOSED,
@@ -171,11 +179,14 @@ def staged_seir(latent_stages: int = 3, infectious_stages: int = 3) -> Compartme
 
     reactions = [Reaction("infection", infect, {"S": -1, es[0]: 1}, infection=True)]
     for a, b in zip(es[:-1], es[1:]):
-        reactions.append(Reaction(f"latent_{a}", step(a, "latent_period", m), {a: -1, b: 1}))
-    reactions.append(Reaction("onset", step(es[-1], "latent_period", m), {es[-1]: -1, is_[0]: 1}))
+        reactions.append(Reaction(f"latent_{a}", step(a, "latent_period", m), {a: -1, b: 1}, leaves=a))
+    reactions.append(Reaction("onset", step(es[-1], "latent_period", m), {es[-1]: -1, is_[0]: 1},
+                              leaves=es[-1]))
     for a, b in zip(is_[:-1], is_[1:]):
-        reactions.append(Reaction(f"infectious_{a}", step(a, "infectious_period", n), {a: -1, b: 1}))
-    reactions.append(Reaction("recovery", step(is_[-1], "infectious_period", n), {is_[-1]: -1, "R": 1}))
+        reactions.append(Reaction(f"infectious_{a}", step(a, "infectious_period", n), {a: -1, b: 1},
+                                  leaves=a))
+    reactions.append(Reaction("recovery", step(is_[-1], "infectious_period", n), {is_[-1]: -1, "R": 1},
+                              leaves=is_[-1]))
     groups = {g: cs for g, cs in (("E", es), ("I", is_)) if len(cs) > 1}
     cv = lambda k: f"{1 / np.sqrt(k):.2f}"  # noqa: E731
     return CompartmentModel(
@@ -244,9 +255,9 @@ def _age_reactions():
             Reaction(f"infection_{g}", lambda x, p, g=g: x[f"S_{g}"] * _age_force(x, p, g),
                      {f"S_{g}": -1, f"E_{g}": 1}, infection=True),
             Reaction(f"onset_{g}", lambda x, p, g=g: x[f"E_{g}"] / p["latent_period"],
-                     {f"E_{g}": -1, f"I_{g}": 1}),
+                     {f"E_{g}": -1, f"I_{g}": 1}, leaves=f"E_{g}"),
             Reaction(f"recovery_{g}", lambda x, p, g=g: x[f"I_{g}"] / p["infectious_period"],
-                     {f"I_{g}": -1, f"R_{g}": 1}),
+                     {f"I_{g}": -1, f"R_{g}": 1}, leaves=f"I_{g}"),
         ]
     return tuple(out)
 
@@ -283,8 +294,57 @@ SEIR_AGE = CompartmentModel(
 )
 
 
+def _bite(x, p):
+    """Bites on people per day, each person bitten equally often."""
+    return p["biting_rate"] / x["N"]
+
+
+VECTOR_SEIR = CompartmentModel(
+    "vector_seir", "SEIR with mosquitoes",
+    "People and mosquitoes infect each other through bites, as with dengue, Zika or malaria.",
+    ("S", "E", "I", "R", "Sv", "Ev", "Iv"), ("E", "I", "Ev", "Iv"),
+    (Parameter("biting_rate", 0.5, 0.01, 3.0, "Bites on people per mosquito per day", "per day"),
+     Parameter("bite_to_person", 0.4, 0.0, 1.0,
+               "Chance that a bite from an infectious mosquito infects the person"),
+     Parameter("bite_to_mosquito", 0.4, 0.0, 1.0,
+               "Chance that biting an infectious person infects the mosquito"),
+     Parameter("mosquitoes_per_person", 2.0, 0.01, 100.0, "Female mosquitoes per person"),
+     Parameter("mosquito_lifespan", 10.0, 1.0, 60.0, "Mean adult mosquito lifespan", "days"),
+     Parameter("extrinsic_incubation", 10.0, 1.0, 40.0,
+               "Mean time from a mosquito's infection until its bites are infectious", "days"),
+     _INC, _INF),
+    (Reaction("infection", lambda x, p: p["bite_to_person"] * _bite(x, p) * x["Iv"] * x["S"],
+              {"S": -1, "E": 1}, infection=True),
+     Reaction("onset", _progress, {"E": -1, "I": 1}, leaves="E"),
+     Reaction("recovery", _recover, {"I": -1, "R": 1}, leaves="I"),
+     Reaction("mosquito_infection",
+              lambda x, p: p["bite_to_mosquito"] * _bite(x, p) * x["Sv"] * x["I"],
+              {"Sv": -1, "Ev": 1}, infection=True, vector=True),
+     Reaction("mosquito_onset", lambda x, p: x["Ev"] / p["extrinsic_incubation"],
+              {"Ev": -1, "Iv": 1}),
+     Reaction("mosquito_birth", lambda x, p: (x["Sv"] + x["Ev"] + x["Iv"]) / p["mosquito_lifespan"],
+              {"Sv": 1}, source=True),
+     Reaction("mosquito_death_s", lambda x, p: x["Sv"] / p["mosquito_lifespan"], {"Sv": -1}),
+     Reaction("mosquito_death_e", lambda x, p: x["Ev"] / p["mosquito_lifespan"], {"Ev": -1}),
+     Reaction("mosquito_death_i", lambda x, p: x["Iv"] / p["mosquito_lifespan"], {"Iv": -1})),
+    ("onset",), {"I": 1.0},
+    susceptible=lambda p: {"S": 1.0, "Sv": p["mosquitoes_per_person"]},
+    people=("S", "E", "I", "R"),
+    assumptions=("Every person is bitten equally often, and mosquitoes bite at a fixed rate "
+                 "(Ross-Macdonald mixing).", _EXP,
+                 "The mosquito population is steady: births equal deaths.",
+                 "No transmission from person to person.",
+                 "Recovery gives permanent immunity.",
+                 "The default mosquito values are illustrative assumptions, not measurements "
+                 "for any one disease or place; set them for the vector you model.",
+                 "R0 counts one step (person to mosquito, or mosquito to person) as a "
+                 "generation, as the next-generation matrix does; the classic Ross-Macdonald "
+                 "number is its square (Smith et al. 2012, PLoS Pathog 8:e1002588)."),
+)
+
+
 MODELS = {m.key: m for m in (SIR, SEIR, SEIR_GAMMA, SEIRD, SEIAR, SIRS, SIS, SIR_DEMOGRAPHY,
-                                   SIR_TWO_GROUP, SEIR_AGE)}
+                                   SIR_TWO_GROUP, SEIR_AGE, VECTOR_SEIR)}
 
 
 def get_model(key: str) -> CompartmentModel:

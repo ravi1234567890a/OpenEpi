@@ -19,10 +19,62 @@ class Control(Spec):
     reduction: float = Field(ge=0, le=1)
 
 
+class AgeSpec(Spec):
+    """Split everyone into eight ten-year age bands that mix as the POLYMOD survey measured."""
+
+    country: str = Field("USA", min_length=3, max_length=3)
+    year: int = Field(2025, ge=2024, le=2080)
+    survey: str = "All"
+    #: How easily each band is infected, relative to the others (eight values).
+    susceptibility: list[float] | None = Field(None, min_length=8, max_length=8)
+
+
+class RegionSpec(Spec):
+    name: str = Field(min_length=1, max_length=40)
+    share: float = Field(gt=0)
+    #: How strongly infections here follow the control measures: 1 fully, 0 not at all.
+    response: float = Field(1, ge=0, le=1)
+    latitude: float | None = Field(None, ge=-90, le=90)
+    longitude: float | None = Field(None, ge=-180, le=180)
+
+
+class StructureSpec(Spec):
+    """Features added to the chosen model. Each one adds parameters; see /api/structure."""
+
+    latent_stages: int = Field(1, ge=1, le=10)
+    infectious_stages: int = Field(1, ge=1, le=10)
+    waning: bool = False
+    hospitals: bool = False
+    vaccination: bool = False
+    behaviour: bool = False
+    seasonality: bool = False
+    ages: AgeSpec | None = None
+    regions: list[RegionSpec] = Field([], max_length=12)
+    #: Share of people's time spent in other regions, split by population and distance.
+    travel_share: float = Field(0.02, ge=0, le=1)
+    #: Or the whole travel matrix: row a gives where region a's people spend their time.
+    travel: list[list[float]] | None = None
+    seed_region: int = Field(0, ge=0)
+
+    @model_validator(mode="after")
+    def _regions(self):
+        if len(self.regions) == 1:
+            raise ValueError("Give at least two regions, or none.")
+        if self.regions and self.seed_region >= len(self.regions):
+            raise ValueError("The first infection must start in one of the regions.")
+        if self.travel is not None and len(self.travel) != len(self.regions):
+            raise ValueError("The travel matrix needs one row per region.")
+        located = [r.latitude is not None and r.longitude is not None for r in self.regions]
+        if any(located) and not all(located):
+            raise ValueError("Give a position for every region, or for none.")
+        return self
+
+
 class SimulateSpec(Spec):
     """Solve a model, optionally with random runs alongside."""
 
     model: str = "seir"
+    structure: StructureSpec | None = None
     params: dict[str, float] = {}
     population: float = Field(100_000, ge=10, le=1e10)
     initial_infected: float = Field(10, gt=0)

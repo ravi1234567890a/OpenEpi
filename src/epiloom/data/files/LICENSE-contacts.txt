@@ -1,0 +1,14 @@
+contacts_polymod.json is derived from:
+
+  Mossong J, Hens N, Jit M, Beutels P, Auranen K, Mikolajczyk R, Massari M, Salmaso S,
+  Scalia Tomba G, Wallinga J, Heijne J, Sadkowska-Todys M, Rosinska M, Edmunds WJ (2017).
+  POLYMOD social contact data, version 1.1. Zenodo. doi:10.5281/zenodo.1157934
+
+  Study: Mossong J et al. (2008) Social contacts and mixing patterns relevant to the spread of
+  infectious diseases. PLoS Med 5(3): e74. doi:10.1371/journal.pmed.0050074
+
+The data are licensed under Creative Commons Attribution-NonCommercial 4.0 International
+(https://creativecommons.org/licenses/by-nc/4.0/). The file here keeps only mean contacts by
+ten-year age band and participant counts, computed by scripts/build_contacts.py from the copy
+bundled with the socialmixr R package. It may not be used for commercial purposes. The rest of
+Epiloom is under the MIT License.

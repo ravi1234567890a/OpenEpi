@@ -16,11 +16,17 @@ from epiloom.models.stochastic import chain_binomial, gillespie
 ALL = list(MODELS.values())
 
 
+def _people(m, states):
+    """Total people at each time (a model with mosquitoes keeps them apart)."""
+    idx = [i for i, c in enumerate(m.compartments) if not m.people or c in m.people]
+    return states[:, idx].sum(axis=1)
+
+
 @pytest.mark.parametrize("m", ALL, ids=lambda m: m.key)
 def test_people_are_conserved_and_never_negative(m):
     x0 = m.initial_state(10_000, 10)
     tr = simulate(m, None, x0, np.arange(301))
-    assert np.allclose(tr.states.sum(axis=1), 10_000, rtol=1e-6)
+    assert np.allclose(_people(m, tr.states), 10_000, rtol=1e-6)
     assert tr.states.min() > -1e-4
 
 
@@ -107,7 +113,7 @@ def test_chain_binomial_mean_follows_the_equations(m):
     assert np.all(mc.states >= 0)
     assert mc.cumulative_infections[-1].mean() == pytest.approx(ode.cumulative_infections[-1], rel=0.04)
     if m.key != "sir_demography":
-        assert np.all(mc.states.sum(axis=1) == 20_000)
+        assert np.all(_people(m, mc.states) == 20_000)
 
 
 def test_gillespie_extinction_probability():

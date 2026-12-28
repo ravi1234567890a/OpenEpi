@@ -37,6 +37,45 @@ States in 2025; the contact and mixing values are assumptions. The country model
 mixing built from synthetic households, schools and workplaces; this one is for quick what-ifs and
 for teaching.
 
+**Additions to any model** (`src/epiloom/models/structure.py`). Each addition takes a model and
+returns a new one, so they stack, work on every model in the catalogue, and keep the solver, random
+runs, fitting and R0 working unchanged. On the Simulate page they are under "Add to the model".
+
+- *Gamma-shaped stages.* Any compartment whose exits are marked can be split into *k* equal steps
+  (mean unchanged, coefficient of variation 1/sqrt(*k*)). A test checks that splitting plain SEIR
+  this way gives exactly the hand-written staged SEIR, and that R0 and the final size are kept.
+- *Age groups from measured contacts.* Eight ten-year bands (0 to 9 through 70 and over) with the
+  country's population by age (UN WPP 2024) and the contacts reported in the POLYMOD diary survey
+  (Mossong et al. 2008; data version 1.1, CC BY-NC 4.0, via socialmixr), for all eight countries
+  together or one of them. The reported matrix is made reciprocal for the modelled population,
+  c[a,b] = (m[a,b] N[a] + m[b,a] N[b]) / 2N[a], as socialmixr does. Transmission is divided by the
+  matrix's largest eigenvalue, so with equal susceptibility R0 is kept and only who infects whom
+  changes; susceptibility can be set per band. `scripts/build_contacts.py` rebuilds the file and
+  records the source's SHA-256. Using European contact patterns for another country is an
+  assumption.
+- *Regions linked by travel.* Each region's people spend set shares of their time in each region and
+  are infected where they are, among whoever is there (a commuting model in the style of
+  Sattenspiel and Dietz 1995). The matrix can be given or built by a gravity model (population, and
+  distance squared when positions are given; Viboud et al. 2006). Each region can follow control
+  measures to its own degree.
+- *Hospitals and beds.* A share of symptomatic people are admitted at the end of their infectious
+  period, a share of those to intensive care. Patients without a free bed die at a higher rate. Beds
+  are shared across age groups but not across regions. Every hospital value is an assumption.
+- *Vaccination with waning.* A campaign moves susceptible people to V at a daily rate between two
+  days. The vaccine is leaky (it cuts each person's chance of infection by its efficacy) and
+  protection fades after an exponential time.
+- *Waning immunity, seasons and behaviour.* Recovered people can lose immunity; transmission can
+  follow a yearly cosine (Dushoff et al. 2004); and contacts can fall as 1/(1 + (prevalence /
+  threshold)^steepness) when many people are ill, a version of the awareness feedback of Weitz et
+  al. (2020) driven by current illness. R0 is reported at the yearly average and with people
+  behaving as usual.
+
+**Mosquitoes.** "SEIR with mosquitoes" is a Ross-Macdonald model: people (S, E, I, R) and female
+mosquitoes (S, E, I) that are born and die at a steady rate. Its R0 from the next-generation matrix
+counts one step (person to mosquito or mosquito to person) as a generation, so it is the square root
+of the classic Ross-Macdonald number (Smith et al. 2012); a test checks the formula. Its mosquito
+values are illustrative assumptions. It cannot yet be split by age or region.
+
 **R0** is the spectral radius of the next-generation matrix FV⁻¹ (van den Driessche & Watmough 2002),
 computed numerically from the reactions.
 
@@ -158,12 +197,12 @@ long series already takes several minutes at the default size.
 ## Known limits
 
 - The person-by-person model has no travel inside a country, no hospitals, and no behaviour that
-  changes by itself.
+  changes by itself. The compartmental models now have all three as additions.
 - The country model has no provinces or cities, and treats a country as one mixing pool.
 - Catalogue values marked "assumption" were not found in the sources; they are placeholders.
-- Vector-borne diseases (malaria, dengue, Zika) have no mosquitoes in these models.
-- Only "SEIR by age" on the Models page has age groups, and only three, with assumed mixing values.
-- Most compartmental models still use exponential stage lengths; only the staged SEIR does not.
+- Mosquitoes are only in "SEIR with mosquitoes", with illustrative values, and it has no age groups
+  or regions yet.
+- Age groups use POLYMOD contacts, measured in eight European countries in 2005 and 2006.
 - Case counts are treated as independent given the model; real errors persist from week to week.
 - Scenarios assume homogeneous response within a setting; hospital figures are user assumptions.
 - Farrington-style detection and quasi-Poisson growth intervals are approximations, as noted above.
@@ -171,7 +210,13 @@ long series already takes several minutes at the default size.
 
 ## References
 
-- Barabási & Albert (1999) *Science* 286:509. Watts & Strogatz (1998) *Nature* 393:440.
+- Barabási & Albert (1999) *Science* 286:509.
+- Dushoff et al. (2004) *PNAS* 101:16915.
+- Mossong et al. (2008) *PLoS Med* 5:e74.
+- Sattenspiel & Dietz (1995) *Math Biosci* 128:71.
+- Smith et al. (2012) *PLoS Pathog* 8:e1002588.
+- Viboud et al. (2006) *Science* 312:447.
+- Weitz et al. (2020) *PNAS* 117:32764. Watts & Strogatz (1998) *Nature* 393:440.
 - Bracher et al. (2021) *PLoS Comput Biol* 17:e1008618.
 - Chowell et al. (2004) *J Theor Biol* 229:119.
 - Cori et al. (2013) *Am J Epidemiol* 178:1505.

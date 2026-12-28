@@ -99,6 +99,41 @@ def create_app(database_url: str | None = None, frontend: Path | None = None) ->
             "extras": EXTRAS,
         }
 
+    @app.get("/api/structure")
+    def structure_options():
+        """What can be added to a model, and the parameters each feature brings."""
+        from ..data import contacts
+        from ..models import structure as st
+
+        return {
+            "features": {
+                "hospitals": [asdict(p) for p in st._HOSPITAL],
+                "vaccination": [asdict(p) for p in st._VACCINE],
+                "waning": [asdict(st._WANE)],
+                "seasonality": [asdict(p) for p in st._SEASON],
+                "behaviour": [asdict(p) for p in st._BEHAVIOUR],
+            },
+            "age_bands": contacts.bands(), "surveys": contacts.surveys(),
+            "contact_source": contacts.source(),
+        }
+
+    @app.post("/api/structure")
+    def structure_preview(q: dict):
+        """The model a SimulateSpec's model and structure would build: its parameters,
+        compartments, assumptions and R0 at the defaults."""
+        from ..experiments.run import model_for
+        from ..experiments.specs import StructureSpec
+        from ..models.analysis import summary
+
+        spec = StructureSpec.model_validate(q.get("structure") or {})
+        m = model_for(str(q.get("model", "seir")), spec)
+        return to_json({
+            "key": m.key, "compartments": m.shown, "size": len(m.compartments),
+            "groups": [{"label": label, "key": k} for label, k in m.strata],
+            "parameters": [asdict(p) for p in m.parameters], "assumptions": m.assumptions,
+            "analysis": summary(m, m.defaults),
+        })
+
     @app.get("/api/datasets")
     def datasets():
         return {"bundled": [d.to_dict(series=False) for d in list_datasets()],

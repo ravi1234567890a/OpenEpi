@@ -61,7 +61,8 @@ def summary(model: CompartmentModel, params: Mapping[str, float]) -> dict:
     g = growth_rate(model, params)
     # The final size relation holds for any distribution of stage lengths (Ma & Earn 2006), so the
     # staged SEIR keeps it.
-    homogeneous = model.key in ("sir", "seir", "seir_gamma")
+    base, *added = model.key.split("+")
+    homogeneous = base in ("sir", "seir", "seir_gamma") and all(a.startswith("stages") for a in added)
     return {
         "r0": r0,
         "growth_rate": g,

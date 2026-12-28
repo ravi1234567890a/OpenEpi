@@ -16,7 +16,7 @@ from ..data import Dataset, get_dataset, validate
 from ..data.world import countries as all_countries
 from ..diseases import get_disease
 from ..forecast import evaluate_rolling, summarise
-from ..models import Intervention, get_model, simulate
+from ..models import CompartmentModel, Intervention, get_model, simulate
 from ..models import agents as ag
 from ..models import network as net
 from ..models import world as wd
@@ -82,8 +82,42 @@ def _disease_values(key: str, overrides: dict) -> tuple[object, dict, list[str]]
     return disease, values, changed
 
 
+#: Largest structured model a simulation may build (compartments).
+MAX_COMPARTMENTS = 600
+
+
+def model_for(model: str, structure) -> CompartmentModel:
+    """The catalogue model, with the features a StructureSpec asks for."""
+    if structure is None:
+        return get_model(model)
+    from ..models.structure import build_model, gravity_travel
+
+    st = structure
+    ages = None
+    if st.ages is not None:
+        sus = tuple(st.ages.susceptibility) if st.ages.susceptibility else None
+        ages = (st.ages.country.upper(), st.ages.year, st.ages.survey, sus)
+    regions = None
+    if st.regions:
+        shares = tuple(r.share for r in st.regions)
+        if st.travel is not None:
+            matrix = st.travel
+        else:
+            pos = ([(r.latitude, r.longitude) for r in st.regions]
+                   if st.regions[0].latitude is not None else None)
+            matrix = gravity_travel(shares, st.travel_share, pos).tolist()
+        regions = (tuple(r.name for r in st.regions), shares, tuple(map(tuple, matrix)),
+                   tuple(r.response for r in st.regions), st.seed_region)
+    m = build_model(model, st.latent_stages, st.infectious_stages, st.waning, st.hospitals,
+                    st.vaccination, st.behaviour, st.seasonality, ages, regions)
+    if len(m.compartments) > MAX_COMPARTMENTS:
+        raise ValueError(f"This combination makes {len(m.compartments)} compartments; keep it at "
+                         f"or below {MAX_COMPARTMENTS} (use fewer stages, regions or features).")
+    return m
+
+
 def run_simulate(s: SimulateSpec, _load) -> dict:
-    model = get_model(s.model)
+    model = model_for(s.model, s.structure)
     p = model.complete(s.params)
     x0 = model.initial_state(s.population, s.initial_infected, p, s.immune_fraction)
     t = np.arange(s.days + 1)
@@ -104,7 +138,35 @@ def run_simulate(s: SimulateSpec, _load) -> dict:
                    "peak_day": peak, "peak_new_cases": new[peak],
                    "deaths": tr["D"][-1] if model.has("D") else None},
     }
-    if model.strata:
+    if tr.counts:
+        out["counts"] = {k: v for k, v in tr.counts.items()
+                         if not any(k.endswith(f"_{g}") for _, g in model.strata)}
+    if model.has("H"):
+        n = s.population
+        out["hospital"] = {
+            "ward": tr["H"], "icu": tr["C"],
+            "ward_beds": p["hospital_beds"] * n / 1e5, "icu_beds": p["icu_beds"] * n / 1e5,
+            "days_over_ward_beds": int(np.sum(tr["H"] > p["hospital_beds"] * n / 1e5)),
+            "days_over_icu_beds": int(np.sum(tr["C"] > p["icu_beds"] * n / 1e5)),
+            "admissions": tr.counts["admissions"][-1],
+            "deaths": tr.counts["hospital_deaths"][-1],
+        }
+    if model.strata and f"infections_{model.strata[0][1]}" in model.counters:
+        # Ever infected in each group, from the group's own count of infections.
+        out["by_group"] = []
+        for label, k in model.strata:
+            members = [i for i, c in enumerate(model.compartments) if c.endswith(f"_{k}")]
+            people = float(x0[members].sum())
+            infected = (model.groups.get(f"I_{k}")
+                        or ((f"I_{k}",) if f"I_{k}" in model.compartments else None)
+                        or tuple(c for c in model.infected if c.endswith(f"_{k}")))
+            series = sum(tr.states[:, model.compartments.index(c)] for c in infected)
+            out["by_group"].append({
+                "label": label, "people": people,
+                "attack_rate": float(tr.counts[f"infections_{k}"][-1] / max(people, 1e-12)),
+                "peak_day": int(np.argmax(series)),
+            })
+    elif model.strata:
         # Ever infected in each group: those who have left the group's susceptible compartment,
         # out of everyone who started in the group.
         out["by_group"] = []
