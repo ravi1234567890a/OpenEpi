@@ -53,7 +53,7 @@ class Disease:
     def values(self) -> dict[str, float | None]:
         return {k: v["value"] for k, v in self.parameters.items()}
 
-    def age_fatality(self, ages, cfr: float | None = "catalogue") -> list[float]:
+    def age_fatality(self, ages, cfr: float | str | None = "catalogue"):
         """Deaths per infection at each age.
 
         With a fitted curve, deaths rise exponentially with age in the way the source describes.
@@ -64,7 +64,7 @@ class Disease:
         import numpy as np
         a = np.asarray(ages, dtype=float)
         base = self.value("cfr")
-        new = base if cfr == "catalogue" else cfr
+        new = base if isinstance(cfr, str) else cfr
         if self.severity_by_age and self.severity_by_age[0] == "exponential":
             _, scale, rate = self.severity_by_age[:3]
             curve = scale * np.exp(rate * a)

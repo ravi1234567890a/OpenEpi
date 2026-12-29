@@ -48,7 +48,7 @@ def population_by_band(code: str, year: int) -> np.ndarray:
     lower = _data()["lower"]
     out = np.zeros(len(lower))
     for i in range(len(five)):
-        out[min(np.searchsorted(lower, 5 * i, side="right") - 1, len(lower) - 1)] += five[i]
+        out[min(int(np.searchsorted(lower, 5 * i, side="right")) - 1, len(lower) - 1)] += five[i]
     return out
 
 

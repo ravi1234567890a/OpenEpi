@@ -22,6 +22,7 @@ from ..models import MODELS
 from ..stats.fitting import EXTRAS
 from .epi import router as epi_router
 from .extra import router as extra_router
+from .guard import Guard, Settings
 
 MAX_UPLOAD = 2_000_000
 ROOT = Path(__file__).resolve().parents[3]
@@ -54,8 +55,12 @@ class ImportRequest(BaseModel):
     dry_run: bool = False
 
 
-def create_app(database_url: str | None = None, frontend: Path | None = None) -> FastAPI:
+def create_app(database_url: str | None = None, frontend: Path | None = None,
+               settings: Settings | None = None) -> FastAPI:
     app = FastAPI(title="Epiloom", version=__version__)
+    settings = settings or Settings()
+    app.add_middleware(Guard, settings=settings)
+    app.state.settings = settings
     store = Store(database_url)
     app.state.store = store
 
@@ -83,7 +88,7 @@ def create_app(database_url: str | None = None, frontend: Path | None = None) ->
 
     @app.get("/api/health")
     def health():
-        return {"ok": True, "version": __version__}
+        return {"ok": True, "version": __version__, "access": settings.mode}
 
     @app.get("/api/models")
     def models():

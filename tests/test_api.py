@@ -161,3 +161,47 @@ def test_changing_the_fatality_changes_deaths(client):
 def test_sampler_work_is_capped(client):
     r = client.post("/api/run/fit", json={"free": FREE, "chains": 64, "iterations": 6000})
     assert r.status_code == 422 and "chains x iterations" in r.json()["detail"]
+
+
+def _app(tmp_path, **env):
+    from epiloom.api.guard import Settings
+
+    return create_app(f"sqlite:///{tmp_path}/g.db", frontend=tmp_path / "none",
+                      settings=Settings(env))
+
+
+def test_server_answers_only_this_machine_by_default(tmp_path):
+    far = TestClient(_app(tmp_path), client=("203.0.113.9", 5000))
+    assert far.get("/api/models").status_code == 403
+    near = TestClient(_app(tmp_path), client=("127.0.0.1", 5000))
+    assert near.get("/api/models").status_code == 200
+    assert near.get("/api/health").json()["access"] == "this machine only"
+    opened = TestClient(_app(tmp_path, EPILOOM_ALLOW_REMOTE="1"), client=("203.0.113.9", 5000))
+    assert opened.get("/api/models").status_code == 200
+
+
+def test_token_mode_for_a_trusted_group(tmp_path):
+    token = "a-long-shared-secret-123"
+    c = TestClient(_app(tmp_path, EPILOOM_TOKEN=token), client=("203.0.113.9", 5000))
+    assert c.get("/api/models").status_code == 401
+    assert c.get("/api/health").status_code == 200
+    assert c.get("/api/models", headers={"Authorization": f"Bearer {token}"}).status_code == 200
+    assert c.get("/?token=wrong", follow_redirects=False).status_code == 401
+    r = c.get(f"/?token={token}", follow_redirects=False)
+    assert r.status_code == 303 and "epiloom_token" in r.headers["set-cookie"]
+    assert c.get("/api/models").status_code == 200  # the cookie now carries the token
+    import pytest
+
+    from epiloom.api.guard import Settings
+    with pytest.raises(ValueError, match="16 characters"):
+        Settings({"EPILOOM_TOKEN": "short"})
+
+
+def test_body_size_and_rate_limits(tmp_path):
+    c = TestClient(_app(tmp_path, EPILOOM_MAX_BODY="2000", EPILOOM_RUNS_PER_MINUTE="2"))
+    big = {"model": "sir", "params": {}, "padding": "x" * 5000}
+    assert c.post("/api/run/simulate", json=big).status_code == 413
+    ok = {"model": "sir", "days": 10}
+    assert c.post("/api/run/simulate", json=ok).status_code == 200
+    assert c.post("/api/run/simulate", json=ok).status_code == 200
+    assert c.post("/api/run/simulate", json=ok).status_code == 429

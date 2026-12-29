@@ -19,7 +19,7 @@ dependencies = [
 ml = ["torch>=2.2"]
 postgres = ["psycopg[binary]>=3.1"]
 dev = ["pytest>=8", "httpx>=0.27", "ruff>=0.4", "matplotlib>=3.8", "pyreadr>=0.5",
-       "rdata>=1.1"]
+       "rdata>=1.1", "mypy>=1.10"]
 
 [project.scripts]
 epiloom = "epiloom.cli:main"
@@ -40,3 +40,33 @@ line-length = 100
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B"]
 ignore = ["E501", "E741", "B007", "B008", "B023", "B905"]
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true
+check_untyped_defs = false
+warn_unused_ignores = true
+
+# Modules that do not pass yet. They are checked as they are fixed; new modules must pass.
+[[tool.mypy.overrides]]
+module = [
+  "Found 129 errors in 19 files (checked 49 source files)",
+  "epiloom.api.epi",
+  "epiloom.epi.growth",
+  "epiloom.epi.linelist",
+  "epiloom.epi.samplesize",
+  "epiloom.epi.screening",
+  "epiloom.epi.surveillance",
+  "epiloom.epi.tables",
+  "epiloom.experiments.run",
+  "epiloom.experiments.specs",
+  "epiloom.models.agents",
+  "epiloom.models.core",
+  "epiloom.models.network",
+  "epiloom.models.population",
+  "epiloom.models.scenarios",
+  "epiloom.models.structure",
+  "epiloom.models.world",
+  "epiloom.stats.fitting",
+]
+ignore_errors = true

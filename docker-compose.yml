@@ -5,6 +5,9 @@ services:
     ports: ["127.0.0.1:8000:8000"]
     environment:
       EPILOOM_DATABASE_URL: postgresql+psycopg://epiloom:epiloom@db/epiloom
+      # The port is published on this machine only (127.0.0.1 above), so requests reaching the
+      # container come from this machine. Remove this and set EPILOOM_TOKEN to share it.
+      EPILOOM_ALLOW_REMOTE: "1"
     depends_on:
       db: { condition: service_healthy }
   db:

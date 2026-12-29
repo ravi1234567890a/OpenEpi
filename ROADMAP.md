@@ -85,7 +85,8 @@ code, such as an outside reviewer, and cannot be finished from here.
 
 - [ ] Document the API. Publish the endpoints with example requests and responses, generated from the code.
 - [ ] Version the API. So changes don't break scripts people have written against it.
-- [ ] Add type checking to CI. The CI runs ruff, but adding a type checker would catch more errors.
+- [x] Add type checking to CI. The CI runs ruff, but adding a type checker would catch more errors.
+  *Done: mypy runs in CI and the frontend's TypeScript is type-checked. 32 of 49 Python modules pass; the other 17 are listed in pyproject.toml to fix one by one, and new modules must pass.*
 - [ ] Split large modules. Review the models and API modules for size and separate them where it helps.
 - [ ] Reduce duplication between the national and person-by-person models. Share the common pieces.
 - [ ] Add more tests for the edge cases. Zero cases, very large populations, and extreme parameter values.
@@ -93,10 +94,14 @@ code, such as an outside reviewer, and cannot be finished from here.
 
 ## 8. Deployment and security
 
-- [ ] Add user accounts or a clear single-user mode. The Known limits section says there are no accounts, so the app must not be exposed to the internet. Either add accounts or make that restriction enforced in the code.
-- [ ] Add rate limits and input size limits to the API, in case it is ever run for a group.
-- [ ] Review the Docker image. Run as a non-root user, pin versions and scan for known vulnerabilities.
-- [ ] Add a deployment guide for a trusted group, including backups and updates.
+- [x] Add user accounts or a clear single-user mode. The Known limits section says there are no accounts, so the app must not be exposed to the internet. Either add accounts or make that restriction enforced in the code.
+  *Done: by default the server answers only its own machine (enforced in the code, not just documented); a shared access token opens it to a trusted group.*
+- [x] Add rate limits and input size limits to the API, in case it is ever run for a group.
+  *Done: request bodies are capped (5 MB by default) and each address may run 30 experiments a minute, both configurable.*
+- [x] Review the Docker image. Run as a non-root user, pin versions and scan for known vulnerabilities.
+  *Done: runs as a non-root user (it already did), installs exact versions from requirements.lock, has a health check, and CI audits the Python and frontend dependencies (none known vulnerable on 28 Dec 2026). Base images are pinned by version, not digest.*
+- [x] Add a deployment guide for a trusted group, including backups and updates.
+  *Done: docs/DEPLOYMENT.md (access modes, a small shared server behind HTTPS, backups, updates).*
 
 ## 9. Trust, documentation and reproducibility
 

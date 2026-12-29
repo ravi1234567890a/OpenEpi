@@ -252,7 +252,8 @@ long series already takes several minutes at the default size.
   cities and split countries in the other models can each respond differently. Hospital figures are
   user assumptions.
 - The published Farrington algorithm has not been compared number for number with the R package.
-- There are no user accounts. Run it for yourself or a trusted group, not on the open internet.
+- There are no user accounts. The server answers only its own machine unless a shared token is set
+  for a trusted group (docs/DEPLOYMENT.md); everyone with the token shares one workspace.
 
 ## References
 

@@ -25,7 +25,15 @@ def main(argv=None) -> int:
         import uvicorn
 
         from .api import create_app
-        uvicorn.run(create_app(a.database), host=a.host, port=a.port)
+        from .api.guard import Settings
+
+        settings = Settings()
+        if a.host not in ("127.0.0.1", "localhost", "::1") and settings.mode == "this machine only":
+            print(f"epiloom: listening on {a.host}, but only this machine will be answered. Set "
+                  "EPILOOM_TOKEN to share it with a trusted group (see docs/DEPLOYMENT.md).",
+                  file=sys.stderr)
+        print(f"epiloom: access is {settings.mode}.", file=sys.stderr)
+        uvicorn.run(create_app(a.database, settings=settings), host=a.host, port=a.port)
         return 0
     from .experiments import run
     from .experiments.run import environment, fingerprint

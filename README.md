@@ -24,7 +24,8 @@ pip install -e .
 epiloom serve               # then open http://localhost:8000
 ```
 
-There are no user accounts, so do not put it on the open internet as it is.
+There are no user accounts. By default the server answers only the machine it runs on; to share it
+with a trusted group, set an access token as described in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
 ## What it does
 
